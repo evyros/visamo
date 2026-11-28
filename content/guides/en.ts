@@ -1581,6 +1581,11 @@ export const guidesEn: Guides = {
           a: "Mostly not. Each document comes from the authority in your country that issues it, and it's usually you who has to request it. A lawyer can tell you what to get, but getting it, sending it to Israel and translating it stays with you.",
           link: { label: "Do we need a lawyer for the partner visa?", path: "/do-we-need-a-lawyer" },
         },
+        {
+          q: "We can't get one of the documents. What can we do?",
+          a: "Often there's another way, depending on the document and your case: for example, an accountant's confirmation instead of salary slips if you're self-employed, or an affidavit where a country doesn't issue a document. Visamo's chat knows the alternatives for each document: ask it about yours.",
+          signup: "Ask about your case, free",
+        },
       ],
       closing:
         "Gathering documents from two countries is hard, and it takes time. If it feels like a lot, that's because it is: for many couples, it's the longest part of the process. It's best to start with the documents from abroad, since they take the longest to get and to bring to Israel.",

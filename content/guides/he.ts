@@ -1397,11 +1397,11 @@ export const guidesHe: Guides = {
                 {
                   name: "[בקשה למעמד (טופס אש/6)](https://www.gov.il/BlobFolder/generalpage/visas_forms/he/AS6.pdf)",
                   tags: ["married"],
+                  note: "כולל תצהיר של כל אחד מכם, ותצהיר של בעל הדירה אם אתם שוכרים. כל תצהיר נחתם רק בפני עורך דין ישראלי, שמאשר אותו.",
                 },
                 {
                   name: "[תצהיר משותף](https://www.gov.il/BlobFolder/generalpage/visas_forms/he/5.2.0009_a.pdf)",
                   tags: ["commonLaw"],
-                  note: "שניכם חותמים עליו ושולחים אותו עם הבקשה אונליין. בפגישה הפקיד יכול לבקש שתחתמו עליו שוב.",
                 },
                 {
                   name: "[בקשה להיתר כניסה (טופס אש/1)](https://www.gov.il/BlobFolder/generalpage/visas_forms/he/AS1.pdf)",

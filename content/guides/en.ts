@@ -1412,11 +1412,11 @@ export const guidesEn: Guides = {
                 {
                   name: "[Status application (form AS/6)](https://www.gov.il/BlobFolder/generalpage/visas_forms/he/AS6.pdf)",
                   tags: ["married"],
+                  note: "It includes an affidavit from each of you, and one from your landlord if you rent. Each is signed only in front of an Israeli lawyer, who confirms it.",
                 },
                 {
                   name: "[Joint affidavit](https://www.gov.il/BlobFolder/generalpage/visas_forms/he/5.2.0009_a.pdf)",
                   tags: ["commonLaw"],
-                  note: "You both sign it and send it with the online application. At the appointment, the clerk may ask you to sign it again.",
                 },
                 {
                   name: "[Entry permit application (form AS/1)](https://www.gov.il/BlobFolder/generalpage/visas_forms/he/AS1.pdf)",

@@ -1257,7 +1257,7 @@ export const guidesEn: Guides = {
           heading: "Translation",
           body: [
             { heading: "Do you need a translation?" },
-            "By law, Misrad Hapnim accepts only **Hebrew and Arabic** without a translation. A document in any other language needs a **notarized translation** (תרגום נוטריוני).",
+            "According to the procedure, Misrad Hapnim accepts only Hebrew and Arabic without a translation, though in practice English is usually accepted too. A document in any other language needs a **notarized translation** (תרגום נוטריוני).",
             {
               figure: "languages",
               rows: [
@@ -1320,7 +1320,7 @@ export const guidesEn: Guides = {
         },
         {
           q: "Do English documents need a translation?",
-          a: "Not unless the clerk asks. By law they do: only Hebrew and Arabic are accepted without one. But in practice most clerks accept English documents, and if yours doesn't, they'll give you time to translate.",
+          a: "Not unless the clerk asks. According to the procedure they do: only Hebrew and Arabic are accepted without one. But in practice most clerks accept English documents, and if yours doesn't, they'll give you time to translate.",
         },
         {
           q: "Does the apostille need to be translated too?",
@@ -1564,7 +1564,7 @@ export const guidesEn: Guides = {
         },
         {
           q: "Do documents in English need a translation?",
-          a: "Not unless the clerk asks. By law they do: only Hebrew and Arabic are accepted without one. But in practice most clerks accept English documents. When you do translate, translate into Hebrew.",
+          a: "Not unless the clerk asks. According to the procedure they do: only Hebrew and Arabic are accepted without one. But in practice most clerks accept English documents. When you do translate, translate into Hebrew.",
         },
         {
           q: "My partner is abroad. How do they sign the documents?",

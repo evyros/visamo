@@ -13,6 +13,7 @@ export const guideSlugs = [
   "b1-visa",
   "a5-visa",
   "visiting-your-partner-in-israel",
+  "affidavits",
 ] as const;
 export type GuideSlug = (typeof guideSlugs)[number];
 
@@ -144,9 +145,12 @@ export type GuideFigure =
       caption?: GuideText;
     }
   | {
-      /** Two cases side by side: `when` it's this case, `then` what to do, and why. `art` draws the case. */
+      /**
+       * Cases one under the other: `when` it's this case, `then` what to do, and
+       * why. `art` draws the case; or `icon`, a small drawing for it.
+       */
       figure: "fork";
-      options: { art?: ForkArt; when: string; then: string; text: GuideText }[];
+      options: { art?: ForkArt; icon?: FigureIcon; when: string; then: string; text: GuideText }[];
       caption?: GuideText;
     }
   | {
@@ -159,6 +163,15 @@ export type GuideFigure =
       /** A way around, step by step. */
       figure: "detour";
       steps: GuideText[];
+      caption?: GuideText;
+    }
+  | {
+      /**
+       * An affidavit's page, with its three parts marked on it, in order: the
+       * statements, the signer's signature, and the confirmation.
+       */
+      figure: "affidavit";
+      parts: [AffidavitPart, AffidavitPart, AffidavitPart];
       caption?: GuideText;
     }
   | {
@@ -179,6 +192,9 @@ export type GuideFigure =
  */
 export const docTags = ["married", "commonLaw", "abroad"] as const;
 export type DocTag = (typeof docTags)[number];
+
+/** A part of an affidavit's page: its name, and what goes in it. */
+export type AffidavitPart = { title: string; text: GuideText };
 
 /** What a fork's case looks like: a paper document, or one that's only a file. */
 export type ForkArt = "paper" | "digital";
@@ -208,6 +224,9 @@ export const figureIcons = [
   "attached",
   "screen",
   "family",
+  "lawyer",
+  "court",
+  "stamp",
 ] as const;
 export type FigureIcon = (typeof figureIcons)[number];
 

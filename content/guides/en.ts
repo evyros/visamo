@@ -823,6 +823,7 @@ export const guidesEn: Guides = {
                 "At the appointment, the clerk fills in the office's section, and may ask you to sign it again in front of them.",
               ],
             },
+            "If the foreign partner's country doesn't issue a document of their status, an affidavit can take its place: [Affidavits for the partner visa](guide:affidavits#instead).",
           ],
         },
         {
@@ -1584,6 +1585,7 @@ export const guidesEn: Guides = {
         {
           q: "We can't get one of the documents. What can we do?",
           a: "Often there's another way, depending on the document and your case: for example, an accountant's confirmation instead of salary slips if you're self-employed, or an affidavit where a country doesn't issue a document. Visamo's chat knows the alternatives for each document: ask it about yours.",
+          link: { label: "When an affidavit replaces a document", path: "/guide/affidavits#instead" },
           signup: "Ask about your case, free",
         },
       ],
@@ -1771,6 +1773,191 @@ export const guidesEn: Guides = {
       cta: {
         title: "Ready to live together in Israel?",
         body: "When the visits aren't enough, start the partner visa the right way. See which documents your file needs, and check each one before you file. Start free.",
+      },
+    },
+
+    affidavits: {
+      metaTitle: "Israel Partner Visa Affidavits: Which You Need and When",
+      description:
+        "Which affidavits the Israel partner visa asks for, and when an affidavit replaces a document you can't get. Plus how to make one, and what it costs.",
+      facts: ["Which affidavits", "Who confirms them", "Instead of a missing document"],
+      title: "Affidavits for the Israel partner visa",
+      answer: [
+        "An **affidavit** (תצהיר) is a written statement you sign in front of someone the law authorizes to confirm it. It proves a fact no official document shows.",
+        "Most are confirmed by **an Israeli lawyer**. Some can also be confirmed by the magistrate's court, a notary or a consul.",
+        "**Fill it in, but never sign it before:** only in front of whoever confirms it.",
+      ],
+      updated: "2026-11-28",
+      sections: [
+        {
+          id: "what",
+          heading: "What an affidavit is",
+          body: [
+            "An affidavit is a written statement you swear or affirm is true, in front of someone the law authorizes to confirm it. They check who you are, and warn you that giving false information is punishable by law: signing one is a legal act. In the partner visa process, an affidavit proves a fact no official document shows.",
+            "It's written freely, as numbered statements, or it's part of an official form, where you fill in the details.",
+            {
+              figure: "affidavit",
+              parts: [
+                {
+                  title: "The statements",
+                  text: "Numbered, each one a fact you declare. On an official form they're printed, and you fill in your details.",
+                },
+                {
+                  title: "Your signature",
+                  text: "Left empty until you're in front of whoever confirms it. You sign only there.",
+                },
+                {
+                  title: "The confirmation",
+                  text: "Filled in by whoever confirms it: their details, signature and stamp.",
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: "which",
+          heading: "The affidavits in the partner visa",
+          body: [
+            {
+              marker: "page",
+              docs: [
+                {
+                  name: "[Your declarations in form AS/6](https://www.gov.il/BlobFolder/generalpage/visas_forms/he/AS6.pdf)",
+                  tags: ["married"],
+                  note: "Each of you signs your own, in front of an Israeli lawyer.",
+                },
+                {
+                  name: "The landlord's affidavit",
+                  tags: ["married"],
+                  note: "If you rent: your landlord signs it in front of a lawyer, and you attach a copy of their Teudat Zehut.",
+                },
+                {
+                  name: "[Joint affidavit](https://www.gov.il/BlobFolder/generalpage/visas_forms/he/5.2.0009_a.pdf)",
+                  tags: ["commonLaw"],
+                  note: "You both sign it and send it with the online application. No lawyer is needed: at the appointment, the clerk confirms it.",
+                },
+                {
+                  name: "Affidavit about children from previous relationships",
+                  tags: ["married"],
+                  note: "The foreign partner's: their children from before your relationship, and who has guardianship of them, or that they have none. Only they sign it, in front of a lawyer.",
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: "instead",
+          heading: "Instead of a document you can't get",
+          body: [
+            "An affidavit can also stand in for a document the foreign partner's country doesn't issue. Two cases come up most:",
+            {
+              figure: "fork",
+              options: [
+                {
+                  icon: "certificate",
+                  when: "When their country issues no document of their status",
+                  then: "An affidavit of their personal status",
+                  text: "Most countries issue an official document that shows someone's status. Where the country doesn't, or issues it only before the marriage, like the United Kingdom, the affidavit takes its place. It's signed in front of a notary or a consul.",
+                },
+                {
+                  icon: "family",
+                  when: "When their country issues no document of their children",
+                  then: "An affidavit about their children",
+                  text: "Most countries issue a document that shows someone's children, or that they have none. Where the country doesn't, the affidavit takes its place. It lists their children from before your relationship, and who has guardianship of them. It's best to make one affidavit about both their status and their children.",
+                },
+              ],
+            },
+            {
+              warning: true,
+              note: "Only where the country really doesn't issue the document. By the procedure, Misrad Hapnim (PIBA) doesn't have to accept an affidavit when the country issues one, and it knows which countries do.",
+            },
+          ],
+        },
+        {
+          id: "who",
+          heading: "Who can confirm an affidavit",
+          body: [
+            {
+              rows: true,
+              tips: [
+                { icon: "lawyer", text: "**An Israeli lawyer.** Any lawyer licensed in Israel. Most affidavits in the process are confirmed by one." },
+                {
+                  icon: "court",
+                  text: "**The magistrate's court** (בית משפט השלום). At its secretariat, or through its duty lawyer (עורך דין תורן). No appointment is needed.",
+                },
+                {
+                  icon: "stamp",
+                  text: "**An Israeli notary** (נוטריון). Only a notary can make a notarial affidavit (תצהיר נוטריוני): if you're asked for one, a lawyer's isn't enough.",
+                },
+                { icon: "consulate", text: "**A consul.** The foreign partner's country's consul in Israel, or an Israeli consul abroad." },
+                {
+                  icon: "plane",
+                  text: "**A local notary abroad.** Accepted with that country's apostille, or its legalization where there's no apostille.",
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: "how",
+          heading: "How to make one",
+          body: [
+            {
+              figure: "detour",
+              steps: [
+                "**Make sure you understand it.** If it isn't in a language you read, have it translated for you first. Best: Hebrew and English side by side, so both you and the clerk can read it.",
+                "**Fill it in, but leave the signature empty.** You sign only in front of whoever confirms it.",
+                "**Go to whoever confirms it,** with your Teudat Zehut or passport. At the magistrate's court, no appointment is needed.",
+                "**You're warned to tell the truth,** and that not doing so is punishable by law. Then you sign in front of them.",
+                "**They fill in the confirmation,** then sign and stamp it. Your affidavit is ready.",
+              ],
+            },
+            {
+              signup: {
+                title: "Which affidavits does your file need?",
+                text: "It depends on your case: married or common-law, where each of you is, and the foreign partner's country.",
+                points: ["Every affidavit your file needs", "Who signs each one, and in front of whom", "When to sign it"],
+                button: "Get your exact list, free",
+              },
+            },
+          ],
+        },
+      ],
+      faq: [
+        {
+          q: "How much does an affidavit cost?",
+          a: "Only confirming your signature: at the magistrate's court, a fixed fee of 49 NIS per signature. A private lawyer usually charges 200–250 NIS, plus VAT, and some do it for free. A notarial affidavit costs 200 NIS for the first signer and 80 NIS for each additional one, plus VAT. Writing the affidavit, or any other legal service, can cost more.",
+        },
+        {
+          q: "Can I sign the affidavit before I go?",
+          a: "No. Fill it in, but sign it only in front of whoever confirms it: they check who you are, and warn you to tell the truth, before you sign.",
+        },
+        {
+          q: "Does the affidavit have to be in Hebrew?",
+          a: "It's best in Hebrew and English side by side, so both you and the clerk can read it. One in English only can be accepted, but it's up to the clerk handling your file. If it's in Hebrew only and you don't read Hebrew, the lawyer translates it for you before you sign, and adds a line saying they did.",
+        },
+        {
+          q: "How should the affidavit be worded?",
+          a: "For an affidavit on an official form, like the joint affidavit, the wording is already printed: you only fill in your details. For any other affidavit, it's strongly recommended to have it written by an immigration lawyer or a notary who knows the gradual process procedure: they write the right one for your case, and you sign it in front of them.",
+        },
+        {
+          q: "Does the joint affidavit need a lawyer?",
+          a: "No. You both sign it and send it with the online application. At the appointment, the clerk fills in the office's section, and may ask you to sign it again in front of them.",
+        },
+        {
+          q: "Can the foreign partner sign an affidavit abroad?",
+          a: "Yes: in front of an Israeli consul. In practice, the affidavit about children is usually signed once they're in Israel, in front of an Israeli lawyer. Visamo shows you who signs each affidavit in your file, in front of whom, and when.",
+          signup: "See who signs what, free",
+        },
+        {
+          q: "Does the Israeli partner sign the affidavit about children too?",
+          a: "No. Only the foreign partner signs it.",
+        },
+      ],
+      related: ["partner-visa-documents", "apostille-and-translation"],
+      cta: {
+        title: "Get every affidavit right",
+        body: "See which affidavits your file needs, who signs each one and in front of whom, then check them before you file. Start free.",
       },
     },
   },

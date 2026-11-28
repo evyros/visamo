@@ -64,6 +64,14 @@ export const guideSources: Record<GuideSlug, string[]> = {
   "both-partners-abroad": ["both-abroad.md", "entry-permit.md"],
   "apostille-and-translation": ["certification.md"],
   "visiting-your-partner-in-israel": ["visiting.md", "deposit.md", "entry-permit.md", "application.md"],
+  affidavits: [
+    "certification.md",
+    "affidavits.md",
+    "documents/statusApplicationMarried.md",
+    "documents/affidavitCommonLaw.md",
+    "documents/previousChildrenAffidavit.md",
+    "documents/foreignCivilStatus.md",
+  ],
 };
 
 /**
@@ -82,6 +90,7 @@ export const guideIndex: {
         "partner-visa-israel",
         "partner-visa-documents",
         "apostille-and-translation",
+        "affidavits",
         "entry-permit",
         "partner-visa-timeline",
       ],
@@ -140,6 +149,8 @@ export function blockTexts(block: GuideBlock): string[] {
       return [...block.rows.flatMap((row) => [row.name, row.verdict, ...(row.text ? [row.text] : [])]), ...caption(block)];
     case "detour":
       return [...block.steps, ...caption(block)];
+    case "affidavit":
+      return [...block.parts.flatMap((part) => [part.title, part.text]), ...caption(block)];
   }
 }
 
@@ -203,11 +214,13 @@ export function blockShape(block: GuideBlock): string {
     case "journey":
       return `journey:${block.steps.map((step) => `${step.icon}@${step.section}${step.handoff ? "/handoff" : ""}`).join(",")}`;
     case "fork":
-      return `fork:${block.options.map((option) => option.art ?? "-").join(",")}`;
+      return `fork:${block.options.map((option) => option.art ?? option.icon ?? "-").join(",")}`;
     case "languages":
       return `languages:${block.rows.map((row) => `${row.script}/${row.tone}${row.text ? "+" : ""}`).join(",")}`;
     case "detour":
       return `detour:${block.steps.length}`;
+    case "affidavit":
+      return `affidavit:${block.parts.length}`;
   }
 }
 

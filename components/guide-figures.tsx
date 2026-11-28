@@ -63,6 +63,8 @@ export function GuideFigure({ figure, locale }: { figure: Figure; locale: Locale
         <LanguagesFigure figure={figure} locale={locale} />
       ) : figure.figure === "detour" ? (
         <DetourFigure figure={figure} locale={locale} />
+      ) : figure.figure === "affidavit" ? (
+        <AffidavitFigure figure={figure} locale={locale} />
       ) : (
         <MapFigure figure={figure} />
       )}
@@ -923,10 +925,12 @@ function ForkFigure({ figure, locale }: { figure: Extract<Figure, { figure: "for
     <ul className="divide-y divide-line-200">
       {figure.options.map((option, i) => (
         <li key={i} className="flex items-start gap-4 py-5 first:pt-1 last:pb-1">
-          {option.art && (
+          {option.art ? (
             <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-[#e9f4f1] ring-1 ring-teal-600/15 ring-inset">
               <ForkArtwork art={option.art} />
             </span>
+          ) : (
+            option.icon && <IconTile name={option.icon} className="size-16" />
           )}
           <div className="min-w-0 flex-1">
             <p className="text-sm leading-5 text-slate-500">{option.when}</p>
@@ -1130,6 +1134,120 @@ function DetourFigure({ figure, locale }: { figure: Extract<Figure, { figure: "d
   );
 }
 
+// ── An affidavit's page, and its parts ───────────────────────────────────────
+
+/**
+ * Each part's color, on the page and on its number: teal for what you write,
+ * amber for the signature you leave empty, navy for the confirmation. Amber
+ * takes a navy number, which keeps its contrast.
+ */
+const affidavitParts = [
+  { tint: C.teal100, pin: C.teal, digit: "#fff", y: 92, numeral: "bg-teal-600 text-white" },
+  { tint: C.amber100, pin: C.amber, digit: C.navy, y: 156, numeral: "bg-amber-500 text-navy-900" },
+  { tint: "#e8edf2", pin: C.navy, digit: "#fff", y: 211, numeral: "bg-navy-900 text-white" },
+] as const;
+
+/**
+ * The page on the start side, its parts numbered at its edge, and the parts
+ * named beside it in the same numbers and colors. On a phone the page stands
+ * over the list.
+ */
+function AffidavitFigure({ figure, locale }: { figure: Extract<Figure, { figure: "affidavit" }>; locale: Locale }) {
+  return (
+    <div className="grid items-center gap-6 sm:grid-cols-[minmax(0,224px)_minmax(0,1fr)] sm:gap-9">
+      <div className="mx-auto w-full max-w-[224px] rounded-2xl bg-sand-50 px-2.5 py-3.5 ring-1 ring-line-200 ring-inset">
+        <AffidavitPage />
+      </div>
+      <ol className="space-y-5">
+        {figure.parts.map((part, i) => (
+          <li key={i} className="flex gap-3.5">
+            <span
+              className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-full text-[13px] leading-none font-semibold tabular-nums ${affidavitParts[i].numeral}`}
+            >
+              {i + 1}
+            </span>
+            <div className="min-w-0">
+              <p className="font-display text-lg leading-7 font-semibold text-navy-900">{part.title}</p>
+              <p className="mt-0.5 text-[16px] leading-7">
+                <GuideText text={part.text} locale={locale} />
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/**
+ * An affidavit: a title, numbered statements, an empty box for the signature
+ * (it's signed only in front of whoever confirms it), and under a dashed line,
+ * the confirmation, signed and stamped. Mirrored in RTL, with its numbers
+ * turned back so they never read backwards.
+ */
+function AffidavitPage() {
+  const [statements, signature, confirmation] = affidavitParts;
+  return (
+    <svg viewBox="0 0 196 248" aria-hidden="true" className="flip-rtl pointer-events-none w-full select-none" fill="none">
+      {/* The page, lifted a little. */}
+      <rect x="18" y="15" width="148" height="228" rx="8" fill={C.navy} opacity="0.06" />
+      <rect x="14" y="10" width="148" height="228" rx="8" fill="#fff" stroke={C.line} strokeWidth="1.2" />
+
+      {/* Its title. */}
+      <rect x="30" y="27" width="62" height="6" rx="3" fill={C.navy} />
+      <rect x="30" y="39" width="92" height="3.4" rx="1.7" fill={C.slate300} />
+
+      {/* 1. The statements, numbered. */}
+      <rect x="24" y="54" width="128" height="76" rx="6" fill={statements.tint} />
+      {[64, 82, 100, 118].map((y, k) => (
+        <g key={y}>
+          <rect x="30" y={y - 3} width="6" height="6" rx="1.6" fill={C.teal} />
+          <rect x="42" y={y - 1.6} width={[96, 82, 90, 64][k]} height="3.2" rx="1.6" fill={C.navy} opacity="0.32" />
+        </g>
+      ))}
+
+      {/* 2. The signature, left empty, and the date beside it. */}
+      <rect x="24" y="137" width="128" height="38" rx="6" fill={signature.tint} />
+      <rect x="31" y="145" width="72" height="22" rx="4" fill="#fff" stroke={C.amber} strokeWidth="1.4" strokeDasharray="3.2 2.6" />
+      <rect x="112" y="157" width="32" height="2" rx="1" fill={C.slate300} />
+      <rect x="112" y="151" width="20" height="2.6" rx="1.3" fill={C.navy} opacity="0.32" />
+
+      {/* 3. Under a dashed line: the confirmation, signed and stamped. */}
+      <path d="M24 186h128" stroke={C.slate300} strokeWidth="1.2" strokeDasharray="3 3" />
+      <rect x="24" y="192" width="128" height="38" rx="6" fill={confirmation.tint} />
+      <rect x="30" y="198" width="52" height="3.4" rx="1.7" fill={C.navy} />
+      <rect x="30" y="206" width="64" height="2.6" rx="1.3" fill={C.slate300} />
+      <path d="M31 221c3.5-6 5.5 2.6 8.6-.9s3.5-4.8 6.5-.9 3 2.2 5.2 0" stroke={C.navy800} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <g transform="rotate(-7 125 211)">
+        <rect x="105" y="200" width="40" height="22" rx="3" stroke={C.teal} strokeWidth="1.6" />
+        <rect x="110" y="205.5" width="30" height="2.4" rx="1.2" fill={C.teal} />
+        <rect x="113" y="211" width="24" height="1.8" rx="0.9" fill={C.teal} opacity="0.7" />
+        <rect x="110" y="215.5" width="30" height="1.8" rx="0.9" fill={C.teal} opacity="0.7" />
+      </g>
+
+      {/* The numbers at the page's edge, each on a short line to its part. */}
+      {affidavitParts.map((part, i) => (
+        <g key={i}>
+          <path d={`M152 ${part.y}h16`} stroke={part.pin} strokeWidth="1.4" />
+          <circle cx="178" cy={part.y} r="10" fill={part.pin} />
+          <text
+            x="178"
+            y={part.y}
+            textAnchor="middle"
+            dominantBaseline="central"
+            fill={part.digit}
+            fontSize="11.5"
+            fontWeight="700"
+            className="flip-rtl origin-center font-sans [transform-box:fill-box]"
+          >
+            {i + 1}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 // ── The guide's sections as tiles ────────────────────────────────────────────
 
 function MapFigure({ figure }: { figure: Extract<Figure, { figure: "map" }> }) {
@@ -1282,6 +1400,38 @@ const planeShape = (
 const heart = "M22 35.5c-.6-.4-11-6.6-11-14.2A5.9 5.9 0 0 1 22 18.4a5.9 5.9 0 0 1 11 2.9c0 7.6-10.4 13.8-11 14.2Z";
 
 const icons: Record<FigureIcon, ReactNode> = {
+  // A lawyer: head and shoulders, a white collar and a tie.
+  lawyer: (
+    <>
+      <circle cx="24" cy="15" r="6" fill={C.navy} />
+      <path d="M11 39v-4.5a8.5 8.5 0 0 1 8.5-8.5h9a8.5 8.5 0 0 1 8.5 8.5V39Z" fill={C.navy} />
+      <path d="M19.8 26 24 31.2l4.2-5.2Z" fill="#fff" />
+      <path d="M23 30.4h2l1 6.2-2 2.2-2-2.2Z" fill={C.amber} />
+    </>
+  ),
+  // A court: the scales of justice.
+  court: (
+    <>
+      <rect x="23" y="12" width="2.2" height="23" rx="1.1" fill={C.navy} />
+      <rect x="10" y="14.6" width="28" height="2.2" rx="1.1" fill={C.navy} />
+      <circle cx="24.1" cy="11.5" r="2.4" fill={C.amber} />
+      <path d="m13 16.6-4.4 10.4M13 16.6l4.4 10.4M35 16.6l-4.4 10.4M35 16.6l4.4 10.4" stroke={C.navy} strokeWidth="1" strokeLinecap="round" />
+      <path d="M7.6 27h10.8a5.4 5.4 0 0 1-10.8 0Z" fill={C.amber} />
+      <path d="M29.6 27h10.8a5.4 5.4 0 0 1-10.8 0Z" fill={C.teal} />
+      <rect x="16" y="35" width="16" height="3.4" rx="1.7" fill={C.navy} />
+    </>
+  ),
+  // A notary's rubber stamp, and its print.
+  stamp: (
+    <>
+      <circle cx="24" cy="10.5" r="4.4" fill={C.navy} />
+      <rect x="21.6" y="13.5" width="4.8" height="8.5" rx="1.2" fill={C.navy} />
+      <rect x="13" y="21.5" width="22" height="6" rx="2" fill={C.navy} />
+      <rect x="14.5" y="27.5" width="19" height="2.8" rx="1" fill={C.amber} />
+      <rect x="11" y="33.5" width="26" height="7" rx="1.6" stroke={C.teal} strokeWidth="1.4" fill="none" />
+      <rect x="15" y="36.3" width="18" height="1.4" rx="0.7" fill={C.teal} />
+    </>
+  ),
   // A document as issued: signed, with a stamp.
   document: (
     <>

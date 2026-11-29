@@ -1879,7 +1879,7 @@ export const guidesEn: Guides = {
               ],
             },
             {
-              note: "It's common, and recommended, to declare both their status and their children in the same affidavit: it saves delays, and a later request from the office.",
+              note: "It's common, and recommended, to declare both personal status and children in the same affidavit: it saves delays, and a later request from the office.",
             },
             {
               warning: true,

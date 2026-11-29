@@ -933,8 +933,18 @@ function ForkFigure({ figure, locale }: { figure: Extract<Figure, { figure: "for
             option.icon && <IconTile name={option.icon} className="size-16" />
           )}
           <div className="min-w-0 flex-1">
-            {option.when && <p className="mb-1 text-sm leading-5 text-slate-500">{option.when}</p>}
-            <p className="font-display text-lg leading-snug font-semibold text-balance text-navy-900">{option.then}</p>
+            {option.when && (
+              <p className="mb-1 text-sm leading-5 text-slate-500">
+                <span className="sr-only"> </span>
+                {option.when}
+                <span className="sr-only">.</span>
+              </p>
+            )}
+            <p className="font-display text-lg leading-snug font-semibold text-balance text-navy-900">
+              <span className="sr-only"> </span>
+              {option.then}
+              <span className="sr-only">. </span>
+            </p>
             <p className="mt-1.5 text-[16px] leading-7">
               <GuideText text={option.text} locale={locale} />
             </p>
@@ -1378,17 +1388,27 @@ const directional = new Set<FigureIcon>(["plane", "send"]);
 
 /**
  * Who an affidavit is signed in front of, after what it is: a quiet label, then
- * each of them on its own line, with its drawing in a small tile.
+ * each of them on its own line, with its drawing beside it. Hidden
+ * punctuation makes it read as one sentence without its layout (to search
+ * engines, AI crawlers and screen readers): "Signed in front of one of these:
+ * Israeli notary, Their country's consul in Israel."
  */
 export function ConfirmedBy({ by, label, className = "" }: { by: Confirmer[]; label: string; className?: string }) {
   return (
     <div className={className}>
-      <p className="text-[13.5px] leading-5 font-medium text-slate-500">{label}</p>
+      <p className="text-[13.5px] leading-5 font-medium text-slate-500">
+        <span className="sr-only"> </span>
+        {label}
+      </p>
       <ul className="mt-2 space-y-1.5">
         {by.map((who, i) => (
-          <li key={i} className="flex items-center gap-2.5">
-            <IconTile name={who.icon} className="size-8" />
-            <span className="text-[15px] leading-6 font-medium text-navy-900">{who.label}</span>
+          <li key={i} className="flex items-center gap-2">
+            <IconMark name={who.icon} />
+            <span className="text-[15px] leading-6 font-medium text-navy-900">
+              <span className="sr-only">{i > 0 ? ", " : " "}</span>
+              {who.label}
+              {i === by.length - 1 && <span className="sr-only">.</span>}
+            </span>
           </li>
         ))}
       </ul>
@@ -1400,6 +1420,19 @@ export function ConfirmedBy({ by, label, className = "" }: { by: Confirmer[]; la
 export function signedBeforeLabel(locale: Locale, count: number) {
   const words = getGuides(locale).labels.signedBefore;
   return count > 1 ? words.many : words.one;
+}
+
+/** A small drawing on its own, without its tile, cropped to the drawing. */
+function IconMark({ name }: { name: FigureIcon }) {
+  return (
+    <svg
+      viewBox="6 6 36 36"
+      aria-hidden="true"
+      className={`pointer-events-none size-6 shrink-0 select-none ${directional.has(name) ? "flip-rtl" : ""}`}
+    >
+      {icons[name]}
+    </svg>
+  );
 }
 
 export function IconTile({ name, className }: { name: FigureIcon; className: string }) {

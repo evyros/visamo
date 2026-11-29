@@ -1138,7 +1138,7 @@ export const guidesEn: Guides = {
         "A **notarized translation** for a document that isn't in Hebrew or Arabic, the only languages Misrad Hapnim accepts without one. In practice, English is usually accepted.",
         "**Bring the originals:** copies aren't accepted.",
       ],
-      updated: "2026-11-28",
+      updated: "2026-11-29",
       intro: [
         {
           figure: "journey",
@@ -1274,6 +1274,17 @@ export const guidesEn: Guides = {
               ],
             },
             "**What's translated:** the document, and the apostille or legalization on it too. An apostille in English, or that includes English, usually needs no translation.",
+            { heading: "Documents that usually need a notarized translation" },
+            "The official documents from abroad, when they aren't in Hebrew, Arabic or English:",
+            {
+              list: [
+                "Birth certificate",
+                "Personal status document, and whether there are children",
+                "Police certificate",
+                "Marriage certificate, from a marriage abroad",
+                "Proof of divorce, if there was a previous marriage",
+              ],
+            },
             {
               signup: {
                 title: "Which documents do you need, exactly?",

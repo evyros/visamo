@@ -238,6 +238,25 @@ front of an Israeli consul abroad. It also accepts a notarial affidavit made
 abroad in front of a local notary, with that country's apostille, or its
 legalization where there's no apostille.
 
+**Which one, for each affidavit in the process:**
+
+- **Your declarations in form AS/6, and the landlord's affidavit:** an
+  Israeli lawyer.
+- **The joint affidavit:** you both sign it and send it with the online
+  application. At the appointment, the clerk confirms it.
+- **The affidavit about children from previous relationships:** an Israeli
+  lawyer. Abroad, an Israeli consul, or a local notary with that country's
+  apostille.
+- **An affidavit that replaces the document of their personal status:** only
+  a notarial or consular one (5.2.0008 and 5.2.0009, §ד.2.ה): an Israeli
+  notary, their country's consul in Israel, an Israeli consul abroad, or a
+  local notary abroad with that country's apostille. An affidavit in front of
+  a lawyer isn't enough: when one was filed, the office asked for the
+  certificate again.
+- **An affidavit that adds to a document,** like their status since a past
+  date, or another country they lived in: in practice, one in front of a
+  lawyer has been accepted.
+
 Sign it only in front of whoever confirms it, never before. You must
 understand what it says: if it isn't in a language you read, have it
 translated for you first. How to make one, step by step, and what it costs:

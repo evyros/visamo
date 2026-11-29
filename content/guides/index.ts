@@ -144,7 +144,15 @@ export function blockTexts(block: GuideBlock): string[] {
         ...caption(block),
       ];
     case "fork":
-      return [...block.options.flatMap((option) => [option.when, option.then, option.text]), ...caption(block)];
+      return [
+        ...block.options.flatMap((option) => [
+          ...(option.when ? [option.when] : []),
+          option.then,
+          option.text,
+          ...(option.by ?? []).map((who) => who.label),
+        ]),
+        ...caption(block),
+      ];
     case "languages":
       return [...block.rows.flatMap((row) => [row.name, row.verdict, ...(row.text ? [row.text] : [])]), ...caption(block)];
     case "detour":
@@ -174,6 +182,9 @@ function plainBlockTexts(block: Exclude<GuideBlock, string | GuideFigure>): stri
   if ("docs" in block) return block.docs.flatMap((doc) => [doc.name, ...(doc.note ? [doc.note] : [])]);
   return block.cards.flatMap((card) => [card.title, card.text]);
 }
+
+/** Who confirms an affidavit, by their drawings: the same in both languages. */
+const by = (confirmers: { icon: string }[] | undefined) => (confirmers ? `@${confirmers.map((who) => who.icon).join("+")}` : "");
 
 /** A block's kind and size, and a drawing's numbers: the same in both languages. */
 export function blockShape(block: GuideBlock): string {
@@ -214,7 +225,7 @@ export function blockShape(block: GuideBlock): string {
     case "journey":
       return `journey:${block.steps.map((step) => `${step.icon}@${step.section}${step.handoff ? "/handoff" : ""}`).join(",")}`;
     case "fork":
-      return `fork:${block.options.map((option) => option.art ?? option.icon ?? "-").join(",")}`;
+      return `fork:${block.options.map((option) => (option.art ?? option.icon ?? "-") + (option.when ? "" : "/nowhen") + by(option.by)).join(",")}`;
     case "languages":
       return `languages:${block.rows.map((row) => `${row.script}/${row.tone}${row.text ? "+" : ""}`).join(",")}`;
     case "detour":

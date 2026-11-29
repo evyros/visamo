@@ -146,11 +146,13 @@ export type GuideFigure =
     }
   | {
       /**
-       * Cases one under the other: `when` it's this case, `then` what to do, and
-       * why. `art` draws the case; or `icon`, a small drawing for it.
+       * Cases one under the other: `when` it's this case (left out where the
+       * text says it), `then` what to do, and why. `art` draws the case; or
+       * `icon`, a small drawing for it. `by`: who it's signed in front of, for
+       * an affidavit, after the text.
        */
       figure: "fork";
-      options: { art?: ForkArt; icon?: FigureIcon; when: string; then: string; text: GuideText }[];
+      options: { art?: ForkArt; icon?: FigureIcon; when?: string; then: string; by?: Confirmer[]; text: GuideText }[];
       caption?: GuideText;
     }
   | {
@@ -192,6 +194,9 @@ export type GuideFigure =
  */
 export const docTags = ["married", "commonLaw", "abroad"] as const;
 export type DocTag = (typeof docTags)[number];
+
+/** Who an affidavit is signed in front of: a small drawing of them, and a few words. */
+export type Confirmer = { icon: FigureIcon; label: string };
 
 /** A part of an affidavit's page: its name, and what goes in it. */
 export type AffidavitPart = { title: string; text: GuideText };
@@ -269,6 +274,8 @@ export type Guides = {
     readingTime: string;
     /** The words on a document's tags. */
     docTags: Record<DocTag, string>;
+    /** Before who an affidavit is signed in front of: with one of them, or several. */
+    signedBefore: { one: string; many: string };
   };
   index: {
     metaTitle: string;

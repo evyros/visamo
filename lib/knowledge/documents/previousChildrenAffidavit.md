@@ -35,7 +35,10 @@ their children, like the statement below. If their country issues strong
 proof of their children, or that they have none, an affidavit about the
 children alone is enough. It doesn't replace the document of their civil
 status: only if their country doesn't issue one can this one affidavit
-declare their status instead.
+declare their status instead. Then it's signed in front of a notary or a
+consul, not a lawyer: in Israel, a notary or their country's consul; abroad,
+an Israeli consul or a local notary, with that country's apostille (see
+[certification.md](../certification.md)).
 
 ## What it should include
 
@@ -44,15 +47,17 @@ declare their status instead.
   children, a statement that they have none.
 - **The foreign partner's full name and passport number**, their signature,
   and the date.
-- **The lawyer's confirmation**, with their stamp and signature.
+- **The lawyer's confirmation**, with their stamp and signature: the
+  notary's or consul's, if it declares their status instead of the
+  document.
 
 Children who move to Israel also need their own documents (see
 [children.md](../children.md)).
 
 **The statement.** Fill in the details in square brackets, and leave the
-signature empty until the foreign partner is in front of the lawyer: only
-they sign it, not the Israeli partner. It's written for a
-foreign partner without children. With children, replace the line "I don't
+signature empty until the foreign partner is in front of whoever confirms
+it: only they sign it, not the Israeli partner. It's written for a foreign
+partner without children. With children, replace the line "I don't
 have any children" with each child and their details: their full name, date
 of birth, and who has guardianship of them.
 

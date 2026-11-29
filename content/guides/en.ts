@@ -14,6 +14,7 @@ export const guidesEn: Guides = {
       commonLaw: "Common-law couples only",
       abroad: "Apostille required",
     },
+    signedBefore: { one: "Signed in front of:", many: "Signed in front of one of these:" },
   },
   index: {
     metaTitle: "Guides to the Israel Partner Visa",
@@ -1795,10 +1796,10 @@ export const guidesEn: Guides = {
       title: "Affidavits for the Israel partner visa",
       answer: [
         "An **affidavit** (תצהיר) is a written statement you sign in front of someone the law authorizes to confirm it. It proves a fact no official document shows.",
-        "Most are confirmed by **an Israeli lawyer**. Some can also be confirmed by the magistrate's court, a notary or a consul.",
+        "Most are confirmed by **an Israeli lawyer**. One that replaces the document of their personal status needs **a notary or a consul**.",
         "**Fill it in, but never sign it before:** only in front of whoever confirms it.",
       ],
-      updated: "2026-11-28",
+      updated: "2026-11-29",
       sections: [
         {
           id: "what",
@@ -1827,7 +1828,7 @@ export const guidesEn: Guides = {
         },
         {
           id: "which",
-          heading: "The affidavits in the partner visa",
+          heading: "The affidavits in Misrad Hapnim's forms",
           body: [
             {
               marker: "page",
@@ -1847,11 +1848,6 @@ export const guidesEn: Guides = {
                   tags: ["commonLaw"],
                   note: "You both sign it and send it with the online application. No lawyer is needed: at the appointment, the clerk confirms it.",
                 },
-                {
-                  name: "Affidavit about children from previous relationships",
-                  tags: ["married"],
-                  note: "The foreign partner's: their children from before your relationship, and who has guardianship of them, or that they have none. Only they sign it, in front of a lawyer.",
-                },
               ],
             },
           ],
@@ -1860,52 +1856,34 @@ export const guidesEn: Guides = {
           id: "instead",
           heading: "Instead of a document you can't get",
           body: [
-            "An affidavit can also stand in for a document the foreign partner's country doesn't issue. Two cases come up most:",
+            "An affidavit can also stand in for a document the foreign partner's country **doesn't issue**. Two cases come up most:",
             {
               figure: "fork",
               options: [
                 {
                   icon: "certificate",
-                  when: "When their country issues no document of their status",
                   then: "An affidavit of their personal status",
-                  text: "Most countries issue an official document that shows someone's status. Where the country doesn't, or issues it only before the marriage, like the United Kingdom, the affidavit takes its place. It's signed in front of a notary or a consul.",
+                  text: "Most countries issue an official document that shows someone's status: married, divorced, single and so on. Where the country doesn't, or issues it only before the marriage, like the United Kingdom, the affidavit takes its place. One signed in front of a lawyer isn't enough here. A local notary's confirmation also needs that country's apostille.",
+                  by: [
+                    { icon: "stamp", label: "Israeli notary" },
+                    { icon: "consulate", label: "Their country's consul in Israel" },
+                    { icon: "plane", label: "Abroad: Israeli consul or local notary" },
+                  ],
                 },
                 {
                   icon: "family",
-                  when: "When their country issues no document of their children",
                   then: "An affidavit about their children",
-                  text: "Most countries issue a document that shows someone's children, or that they have none. Where the country doesn't, the affidavit takes its place. It lists their children from before your relationship, and who has guardianship of them. It's best to make one affidavit about both their status and their children.",
+                  text: "Misrad Hapnim commonly asks couples to show the foreign partner's children from before your relationship, or that they have none. If the country doesn't issue a document that lists them, this affidavit takes its place: it lists the foreign partner's children and who has guardianship of them, or states that they have none, and only they sign it.",
+                  by: [{ icon: "lawyer", label: "Israeli lawyer" }, { icon: "plane", label: "Abroad: Israeli consul or local notary" }],
                 },
               ],
+            },
+            {
+              note: "It's common, and recommended, to declare both their status and their children in the same affidavit: it saves delays, and a later request from the office.",
             },
             {
               warning: true,
-              note: "Only where the country really doesn't issue the document. By the procedure, Misrad Hapnim (PIBA) doesn't have to accept an affidavit when the country issues one, and it knows which countries do.",
-            },
-          ],
-        },
-        {
-          id: "who",
-          heading: "Who can confirm an affidavit",
-          body: [
-            {
-              rows: true,
-              tips: [
-                { icon: "lawyer", text: "**An Israeli lawyer.** Any lawyer licensed in Israel. Most affidavits in the process are confirmed by one." },
-                {
-                  icon: "court",
-                  text: "**The magistrate's court** (בית משפט השלום). At its secretariat, or through its duty lawyer (עורך דין תורן). No appointment is needed.",
-                },
-                {
-                  icon: "stamp",
-                  text: "**An Israeli notary** (נוטריון). Only a notary can make a notarial affidavit (תצהיר נוטריוני): if you're asked for one, a lawyer's isn't enough.",
-                },
-                { icon: "consulate", text: "**A consul.** The foreign partner's country's consul in Israel, or an Israeli consul abroad." },
-                {
-                  icon: "plane",
-                  text: "**A local notary abroad.** Accepted with that country's apostille, or its legalization where there's no apostille.",
-                },
-              ],
+              note: "You can use an affidavit only where the country really doesn't issue the document. By the procedure, Misrad Hapnim (PIBA) doesn't have to accept an affidavit when the country issues one, and it usually knows which countries do.",
             },
           ],
         },
@@ -1957,7 +1935,7 @@ export const guidesEn: Guides = {
         },
         {
           q: "Can the foreign partner sign an affidavit abroad?",
-          a: "Yes: in front of an Israeli consul. In practice, the affidavit about children is usually signed once they're in Israel, in front of an Israeli lawyer. Visamo shows you who signs each affidavit in your file, in front of whom, and when.",
+          a: "Yes: in front of an Israeli consul. In practice, an affidavit only about their children is usually signed once they're in Israel, in front of an Israeli lawyer. Visamo shows you who signs each affidavit in your file, in front of whom, and when.",
           signup: "See who signs what, free",
         },
         {

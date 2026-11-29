@@ -629,8 +629,10 @@ apostille. If you can't get one, use the affidavit (below).
 
 **The statement.** For a foreign partner who isn't married. Fill in the
 details in square brackets, and leave the signature empty until they're in
-front of the lawyer or notary. Line c is for a country that can only show
-their status up to a past date: leave it out if the country issues nothing.
+front of whoever confirms it. Where the affidavit replaces the document of
+their status, that's a notary or a consul, not a lawyer (see above). Line c
+is for a country that can only show their status up to a past date: leave it
+out if the country issues nothing.
 Divorced or widowed, replace line b with the date the last marriage ended
 (the divorce decree or death certificate is still a document of its own).
 With children, replace line d with each child: their full name, date of

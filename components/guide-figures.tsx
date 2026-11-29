@@ -1,6 +1,6 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
-import type { FigureIcon, GuideFigure as Figure } from "@/content/guides";
-import type { ForkArt, LanguageScript } from "@/content/guides/types";
+import { getGuides, type FigureIcon, type GuideFigure as Figure } from "@/content/guides";
+import type { Confirmer, ForkArt, LanguageScript } from "@/content/guides/types";
 import type { Locale } from "@/i18n/config";
 import { GuideText } from "./guide";
 import { Icon } from "./icons";
@@ -933,11 +933,14 @@ function ForkFigure({ figure, locale }: { figure: Extract<Figure, { figure: "for
             option.icon && <IconTile name={option.icon} className="size-16" />
           )}
           <div className="min-w-0 flex-1">
-            <p className="text-sm leading-5 text-slate-500">{option.when}</p>
-            <p className="mt-1 font-display text-lg leading-snug font-semibold text-balance text-navy-900">{option.then}</p>
+            {option.when && <p className="mb-1 text-sm leading-5 text-slate-500">{option.when}</p>}
+            <p className="font-display text-lg leading-snug font-semibold text-balance text-navy-900">{option.then}</p>
             <p className="mt-1.5 text-[16px] leading-7">
               <GuideText text={option.text} locale={locale} />
             </p>
+            {option.by && (
+              <ConfirmedBy by={option.by} label={signedBeforeLabel(locale, option.by.length)} className="mt-3.5" />
+            )}
           </div>
         </li>
       ))}
@@ -1372,6 +1375,32 @@ function TriageFigure({ figure, locale }: { figure: Extract<Figure, { figure: "t
 
 /** The ones that point somewhere, mirrored in RTL. */
 const directional = new Set<FigureIcon>(["plane", "send"]);
+
+/**
+ * Who an affidavit is signed in front of, after what it is: a quiet label, then
+ * each of them on its own line, with its drawing in a small tile.
+ */
+export function ConfirmedBy({ by, label, className = "" }: { by: Confirmer[]; label: string; className?: string }) {
+  return (
+    <div className={className}>
+      <p className="text-[13.5px] leading-5 font-medium text-slate-500">{label}</p>
+      <ul className="mt-2 space-y-1.5">
+        {by.map((who, i) => (
+          <li key={i} className="flex items-center gap-2.5">
+            <IconTile name={who.icon} className="size-8" />
+            <span className="text-[15px] leading-6 font-medium text-navy-900">{who.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** The words before who an affidavit is signed in front of: for one of them, or a choice. */
+export function signedBeforeLabel(locale: Locale, count: number) {
+  const words = getGuides(locale).labels.signedBefore;
+  return count > 1 ? words.many : words.one;
+}
 
 export function IconTile({ name, className }: { name: FigureIcon; className: string }) {
   return (

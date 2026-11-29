@@ -1,21 +1,21 @@
 {
   "partner-visa-israel": {
-    "sources": "9fa5840071cf898831c7be8cdacee12fdf4558a46bec8c4b7aa378ddd2d394f2",
+    "sources": "86a64276f851aeebbe03e3cafcaea2e2fa25ef49f0a14c3c6384e41677775f2f",
     "en": "903e6fa28f72755f8e2d9deea1957fc3f6f331cca00040544eae607cbfeccb32",
     "he": "98877117d863840400a5502c55102ecb913ce1caba500b0766350645159622ef"
   },
   "partner-visa-timeline": {
-    "sources": "52c6ea277710a67dff98807c2a8badd5a49a829750a6896c34c64944d7549ec3",
+    "sources": "bb241c1f62a65008084018016f21989440f9c4a7dd4f44d4a80403b4163680cd",
     "en": "76b5c4341c941937167cbfd3d86597a2853ee10d5960541707a56c86beeb8c84",
     "he": "1e0ab4db7e2a850c3aad1e4595313440988cb37e1e190bab1ed30f1624ceecf8"
   },
   "partner-visa-documents": {
-    "sources": "502115263a12b9b9733d3f01bc164490bcac35c390ccfd338b8ccf51e204f834",
+    "sources": "dc95dffe44311a0554c153d89a5da1d7c28bd95d8a85c91c5b9d6511708ded7e",
     "en": "1060777d30c999b88165afffdeeae34bd05256b82caf51e69b5dda68b3d52041",
     "he": "0c22015916b4f43e4862fd87fdc09377e4bab54c08f0a0b6ababe3bbcabb9787"
   },
   "common-law-couples": {
-    "sources": "e11855b7a7f239ab0c85700cb02cc1916f9b4619ac4854e6748780765ce1a20a",
+    "sources": "dbe6d5e8deac2b7adc5df5d384a4c0d0b557ce12cad5523bba277fda8e16bf16",
     "en": "71810f0060622d4c3d0d65f36485b21907f4ea555dfd55a950442dadb3a6b229",
     "he": "5c16c544316291a0fda2d61f073794500c5c714f0f04163c1190bbafc9e084dc"
   },
@@ -30,7 +30,7 @@
     "he": "bb8cb64107c21979a57faea066dbc5a55d5cd18865e1517b74262a5fe9be43ad"
   },
   "apostille-and-translation": {
-    "sources": "9752f03452c0dc144ef126d6f750708d970d3413bb500b1a99caa39b0a929c4c",
+    "sources": "53963784c73de6665a34db8f5f1df0c37136a4cf346ac7efeb4c46a43ac10c0d",
     "en": "37fe6890992dd1ef3af53298d965075bff69d02a0ba1416a0cc28c3c410eba31",
     "he": "a3fd8a896234315c9540882aabaeab2b73c6f5c86372c5cf1727b9d4d20c77e5"
   },
@@ -50,8 +50,8 @@
     "he": "0b277b15bf3d85f53a7174ed8f799e9274b244862dd03272216429b84268d4db"
   },
   "affidavits": {
-    "sources": "fe9b99e2cf3641082739b4adadc7427feff9d79c2a9c23bc7d4eba8ef79d04fa",
-    "en": "0f360a281bde252e60c9f6b653394e2b47bd3bfe63d8f0ad95a676b7f5e71f23",
-    "he": "f9326289578ce53ee8246977027874faf94559fa4a69e5bbedbd79b8ebc60c42"
+    "sources": "36ef377768e8dbddfce3bf9118f480cebdef1412c870da884d356ce72686f0d8",
+    "en": "c598b205dac682d7c941dc51125c2266570d4b6d47fe826f80636a924be35ada",
+    "he": "64d85d446b61337615e0e3251333d2baaa1ac17655d572bb5b34a78c7e78d931"
   }
 }

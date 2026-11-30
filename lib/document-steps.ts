@@ -83,7 +83,28 @@ function signingText(step: Extract<Step, { kind: "sign" }>, id: DocumentId, poin
  * What the case adds to a step's words: what the item has to show
  * (points.ts), and the partners' names, for a step they do themselves.
  */
-export type StepCase = { points?: readonly Point[]; foreign?: string; israeli?: string };
+export type StepCase = { points?: readonly Point[]; foreign?: string; israeli?: string; foreignInIsrael?: boolean };
+
+/**
+ * Who an affidavit about the civil status is signed in front of, by where the foreign partner is:
+ * in Israel, only the options there; abroad (or not known), all of them.
+ */
+const affidavitWhere = (c: StepCase) => (c.foreignInIsrael ? "inIsrael" : "abroad");
+
+/**
+ * What to do with a document an affidavit can replace (`affidavitInstead`), for the couple's case:
+ * the card's title for it ("Can't get this document?"), and its text under it.
+ */
+export const affidavitInsteadText = (t: Labels, c: StepCase = {}) => ({
+  title: t.affidavitInstead.title,
+  text: t.affidavitInstead[affidavitWhere(c)],
+});
+
+/** The same in one line, for the chat's and the check's view of a document. */
+export function affidavitInsteadInWords(t: Labels, c: StepCase = {}) {
+  const { title, text } = affidavitInsteadText(t, c);
+  return `${title} ${text}`;
+}
 
 /** What a step is, as the short title over its line: "Where to get it", "Apostille". */
 export type StepLabel = keyof Labels["steps"]["labels"];
@@ -124,8 +145,9 @@ function stepLine(
   id: DocumentId,
   t: Labels,
   locale: Locale,
-  { points = [], foreign = "", israeli = "" }: StepCase,
+  c: StepCase,
 ): { text: string; details?: StepDetails } {
+  const { points = [], foreign = "", israeli = "" } = c;
   const s = t.steps;
   switch (step.kind) {
     case "obtain": {
@@ -206,7 +228,7 @@ function stepLine(
       };
     case "affidavit":
       // In place of a document the country doesn't issue: what the country has, then who signs it.
-      return { text: s.affidavit, details: withCountry(countryTexts(t, id, step.from)?.details, s.affidavitDetails) };
+      return { text: s.affidavit, details: withCountry(countryTexts(t, id, step.from)?.details, s.affidavitDetails[affidavitWhere(c)]) };
   }
 }
 

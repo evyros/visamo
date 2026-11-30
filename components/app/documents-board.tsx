@@ -97,7 +97,12 @@ export type DocumentItem = {
   tool?: { label: string; url: string };
   /** What to do to it before uploading it, in order: certification, sending, translation, signing. */
   steps: StepItem[];
-  /** After the steps: what can replace the document if it can't be had, and where else one affidavit goes. */
+  /**
+   * After the steps, in a box that opens: what can replace the document if it can't be had, and
+   * where else that affidavit goes (`tip`).
+   */
+  instead?: { title: string; text: string; tip?: string };
+  /** After the steps: where else one affidavit goes, when there's no box for it. */
   notes: string[];
   /** Only if it applies to the couple (the description says when). */
   optional: boolean;
@@ -940,6 +945,7 @@ function DocumentCard({
                   <StepRow key={`${step.kind}-${i}`} step={step} last={i === item.steps.length - 1} />
                 ))}
               </ol>
+              {item.instead && <InsteadBox {...item.instead} />}
               {item.notes.map((note) => (
                 <p key={note} className="mt-2 text-[15px] text-slate-700">
                   {note}
@@ -2636,6 +2642,43 @@ const stepGlyph: Record<StepKind, StepGlyphName> = {
   signByEmail: "send",
   affidavit: "sign",
 };
+
+/**
+ * What can replace the document if it can't be had, under the steps: the other way, off the route,
+ * in a soft sand box with no border (a dashed one would compete with the uploads' box), with the
+ * route's fork in teal (not amber: that reads as a warning), with no circle, and the question
+ * beside it.
+ * Closed at first: most couples get the document itself. Opened, its text goes under the question,
+ * and the tip (one affidavit for the children too) under a line.
+ */
+function InsteadBox({ title, text, tip }: { title: string; text: string; tip?: string }) {
+  const [open, setOpen] = useState(false);
+  const textId = useId();
+  return (
+    <div className="mt-4 rounded-lg bg-sand-50">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={textId}
+        onClick={() => setOpen((o) => !o)}
+        className="group flex w-full items-center gap-2 rounded-lg px-4 py-3 text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+      >
+        <span aria-hidden="true" className="text-teal-700">
+          <StepGlyph name="alternative" className="size-4" />
+        </span>
+        <span className="min-w-0 flex-1 text-[15px] font-semibold text-navy-900">{title}</span>
+        <Icon
+          name="chevronDown"
+          className={`size-4 shrink-0 text-slate-500 transition-transform group-hover:text-navy-900 ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      <div id={textId} hidden={!open} className="-mt-1 ps-10 pe-4 pb-4 text-[15px] text-slate-700">
+        <p>{text}</p>
+        {tip && <p className="mt-3 border-t border-line-200 pt-3">{tip}</p>}
+      </div>
+    </div>
+  );
+}
 
 /**
  * A step on the card, as a stop on a route: a glyph in a circle, joined to the

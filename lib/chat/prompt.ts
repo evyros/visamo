@@ -2,6 +2,7 @@ import "server-only";
 import { loadMessages } from "@/i18n/messages";
 import { regionInSentence, regionName, todayInIsrael } from "@/i18n/format";
 import { caseDetails, caseFiles, listOf } from "@/lib/case-documents";
+import { inIsrael } from "@/lib/case-options";
 import type { Owner } from "@/lib/documents/catalog";
 import { documentBullets } from "@/lib/documents/titles";
 import { awaitingDecision, awaitingEntryPermit, stageDefinitions, trackOf, type DatedStage, type Stage } from "@/lib/stages";
@@ -10,7 +11,7 @@ import { branchLoad, branchLoadText } from "@/lib/branch-load";
 import { findingText, type CheckFinding } from "@/lib/checks/result";
 import { caseChecks } from "@/lib/checks/store";
 import { loadKnowledge } from "@/lib/knowledge-base";
-import { stepsInWords } from "@/lib/document-steps";
+import { affidavitInsteadInWords, stepsInWords } from "@/lib/document-steps";
 
 // What the assistant is told before the conversation: who it is and its
 // rules, the knowledge base, and the couple's file. The first two are the
@@ -140,6 +141,7 @@ export async function casePrompt(caseId: string, userId: string) {
     details.israeli.residence === "abroad"
       ? "done once you're both in Israel with the entry permit, not before"
       : "done once the foreign partner is in Israel with the entry permit, not before: the online application is filed without it";
+  const stepCase = { foreign: details.foreign.name, israeli: details.israeli.name, foreignInIsrael: inIsrael(details.foreign.location) };
   const documents = list
     .map((d) => {
       const text = t.app.documents.items[d.id];
@@ -149,8 +151,8 @@ export async function casePrompt(caseId: string, userId: string) {
       const flags = [
         d.optional && "optional",
         d.copies && `bring ${d.copies} copies`,
-        d.steps.length > 0 && `what to do to it: ${stepsInWords(d.steps, d.id, t.app.documentsPage, { points: d.points, foreign: details.foreign.name, israeli: details.israeli.name })}`,
-        d.affidavitInstead && t.app.documentsPage.affidavitInstead,
+        d.steps.length > 0 && `what to do to it: ${stepsInWords(d.steps, d.id, t.app.documentsPage, { ...stepCase, points: d.points })}`,
+        d.affidavitInstead && affidavitInsteadInWords(t.app.documentsPage, stepCase),
         d.oneAffidavit && "one affidavit can declare both the civil status and the children: then it's uploaded to both",
         d.later && later,
         uploaded.has(d.key) ? "uploaded" : "not uploaded yet",

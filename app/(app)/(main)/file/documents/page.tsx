@@ -5,7 +5,8 @@ import { locales } from "@/i18n/config";
 import { regionInSentence, regionName } from "@/i18n/format";
 import { format } from "@/i18n/messages";
 import { caseDocuments, caseFiles } from "@/lib/case-documents";
-import { stepText } from "@/lib/document-steps";
+import { inIsrael } from "@/lib/case-options";
+import { affidavitInsteadText, stepText } from "@/lib/document-steps";
 import { caseChecks, checkBalance } from "@/lib/checks/store";
 import { checkView } from "@/lib/checks/view";
 import { formUrls, type Owner } from "@/lib/documents/catalog";
@@ -84,6 +85,8 @@ export default async function DocumentsPage() {
   const catalog = messages.app.documents;
   const israeli = people.find((p) => p.isIsraeli)?.name ?? "";
   const foreign = people.find((p) => !p.isIsraeli)?.name ?? "";
+  // Who an affidavit about the civil status is signed in front of depends on where the foreign partner is.
+  const foreignInIsrael = inIsrael(details.foreign.location);
   const ownerTitle: Record<Owner, string> = {
     couple: t.groups.couple,
     israeli: format(t.groups.israeli, { name: israeli }),
@@ -111,6 +114,13 @@ export default async function DocumentsPage() {
 
   const item = (d: (typeof list)[number]) => {
     const text = catalog.items[d.id];
+    // Where else one affidavit for the civil status and the children goes.
+    const oneAffidavit =
+      d.oneAffidavit && d.id === "foreignCivilStatus"
+        ? format(t.oneAffidavit.civilStatus, { document: catalog.items.previousChildrenAffidavit.shortTitle })
+        : d.oneAffidavit && d.id === "previousChildrenAffidavit"
+          ? t.oneAffidavit.children
+          : null;
     const country = d.country ? regionName(d.country, locale) : "";
     const check = checks.get(d.key);
     const title = format(text.shortTitle, { country });
@@ -128,15 +138,13 @@ export default async function DocumentsPage() {
       ...(d.form && { form: { name: t.formNames[d.form], url: formUrls[d.form] } }),
       ...(d.id === "recommendationLetters" && { tool: { label: t.askFriends, url: letterTool.toString() } }),
       // What to do to it, in the order it takes time: certification, sending, translation, signing.
-      steps: d.steps.map((step) => ({ kind: step.kind, ...stepText(step, d.id, t, locale, { points: d.points, foreign, israeli }) })),
-      // What can replace it, and where else one affidavit for the civil status and the children goes.
-      notes: [
-        ...(d.affidavitInstead ? [t.affidavitInstead] : []),
-        ...(d.oneAffidavit && d.id === "foreignCivilStatus"
-          ? [format(t.oneAffidavit.civilStatus, { document: catalog.items.previousChildrenAffidavit.shortTitle })]
-          : []),
-        ...(d.oneAffidavit && d.id === "previousChildrenAffidavit" ? [t.oneAffidavit.children] : []),
-      ],
+      steps: d.steps.map((step) => ({ kind: step.kind, ...stepText(step, d.id, t, locale, { points: d.points, foreign, israeli, foreignInIsrael }) })),
+      // What can replace it, in a box of its own that opens, with the one affidavit's note in it:
+      // it's about that affidavit. Without the box, the note goes under the steps.
+      ...(d.affidavitInstead && {
+        instead: { ...affidavitInsteadText(t, { foreignInIsrael }), ...(oneAffidavit && { tip: oneAffidavit }) },
+      }),
+      notes: oneAffidavit && !d.affidavitInstead ? [oneAffidavit] : [],
       optional: d.optional,
       check: {
         checkable: check?.checkable ?? false,

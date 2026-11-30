@@ -2,7 +2,7 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { regionInSentence, regionName } from "@/i18n/format";
 import { format, type Messages } from "@/i18n/messages";
-import type { BranchCode, CaseDetails, PersonInput } from "@/lib/case-options";
+import { inIsrael, type BranchCode, type CaseDetails, type PersonInput } from "@/lib/case-options";
 import { lines, personLines, relationshipLines } from "@/lib/case-prompt";
 import type { ContentPart, ModelMessage } from "@/lib/chat/openrouter";
 import type { RequiredDocument } from "@/lib/documents/build";
@@ -14,7 +14,7 @@ import type { DismissReason, FindingKind } from "./dismissals";
 import { checkLines, type CheckLine } from "./lines";
 import type { CheckFinding } from "./result";
 import { loadCheckKnowledge } from "@/lib/knowledge-base";
-import { stepsInWords } from "@/lib/document-steps";
+import { affidavitInsteadInWords, stepsInWords } from "@/lib/document-steps";
 
 // What the document checker is told: its rules and the part of the knowledge
 // base for the document's group (the same for every check in the group, so
@@ -111,6 +111,7 @@ export function checkContext(details: CaseDetails, branch: BranchCode | null, it
   const where = item.country ? regionName(item.country, "en") : "";
   const auth = item.certification?.authentication;
   const page = t.app.documentsPage;
+  const stepCase = { points: item.points, foreign: details.foreign.name, israeli: details.israeli.name, foreignInIsrael: inIsrael(details.foreign.location) };
   const document = lines([
     ["Name", format(text.title, { country: where })],
     ["What it is", [format(text.description, { country: item.country ? regionInSentence(item.country, "en") : "" }), ...documentBullets(text)].join(" ")],
@@ -120,10 +121,10 @@ export function checkContext(details: CaseDetails, branch: BranchCode | null, it
     ["Certification", auth && auth !== "none" ? AUTHENTICATION[auth] : "none needed"],
     ["No certification if issued up to", item.certification?.exemptIfIssuedUntil],
     ["Signing", item.signing ? SIGNING[item.signing] : null],
-    ["In its place", item.affidavitInstead ? page.affidavitInstead : null],
+    ["In its place", item.affidavitInstead ? affidavitInsteadInWords(page, stepCase) : null],
     ["Translation", TRANSLATION[item.translation]],
     // As the couple's card shows them: who issues it, who certifies it, the affidavits that go with it.
-    ["Steps", item.steps.length ? stepsInWords(item.steps, item.id, page, { points: item.points, foreign: details.foreign.name, israeli: details.israeli.name }) : null],
+    ["Steps", item.steps.length ? stepsInWords(item.steps, item.id, page, stepCase) : null],
   ]);
 
   return `The document\n${document}\n\nThe couple\n${person(details.israeli)}\n\n${person(details.foreign)}\n\n${couple}`;

@@ -40,7 +40,7 @@ export type RequiredDocument = {
   signing?: Signing;
   /** What to do to it before it's ready, in order (see steps.ts). */
   steps: Step[];
-  /** An affidavit about the civil status can replace it if it can't be had (see steps.ts): said with its description. */
+  /** An affidavit about the civil status can replace it if it can't be had (see steps.ts): said under its steps, in a box that opens. */
   affidavitInstead: boolean;
   /**
    * The civil status may be proved by an affidavit, which can declare the children too: one

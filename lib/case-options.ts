@@ -19,6 +19,9 @@ export type PreviousMarriages = (typeof previousMarriages)[number];
 export const locations = ["israelValid", "israelInvalid", "abroad"] as const;
 export type Location = (typeof locations)[number];
 
+/** The foreign partner is in Israel now, with a valid visa or not. */
+export const inIsrael = (location: Location | null) => location === "israelValid" || location === "israelInvalid";
+
 /** Where the Israeli side lives now. */
 export const residences = ["israel", "abroad"] as const;
 export type Residence = (typeof residences)[number];

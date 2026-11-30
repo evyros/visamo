@@ -1,4 +1,4 @@
-import type { OtherParent, PersonInput, RelationshipInput } from "../case-options";
+import { inIsrael, type OtherParent, type PersonInput, type RelationshipInput } from "../case-options";
 import { FORMER_USSR, SECURITY_CHECK } from "./countries";
 
 // The first layer: a couple's answers turned into named facts about the case.
@@ -96,7 +96,7 @@ export function profileOf({ relationship: r, people }: CaseSnapshot): CaseProfil
       israeliDivorced: divorced(israeli),
       israeliWidowed: widowed(israeli),
 
-      foreignInIsrael: foreign.location === "israelValid" || foreign.location === "israelInvalid",
+      foreignInIsrael: inIsrael(foreign.location),
       foreignInIsraelWithoutVisa: foreign.location === "israelInvalid",
       foreignAbroad: foreign.location === "abroad",
       foreignLivedElsewhere: lived.length > 0,

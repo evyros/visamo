@@ -103,7 +103,7 @@ const kindOf = (item: StepsItem): IssuerKind => item.issuerKind ?? (item.orAffid
 
 /**
  * Whether an affidavit about the civil status can replace the document if it
- * can't be had. Not a step: the card says it with the document's description.
+ * can't be had. Not a step: the card says it under the steps, in a box that opens.
  */
 export const affidavitInsteadOf = (item: StepsItem): boolean => kindOf(item) === "documentOrAffidavit";
 

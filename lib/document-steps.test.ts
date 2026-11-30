@@ -4,7 +4,7 @@ import he from "../i18n/messages/he.json";
 import { readFileSync } from "node:fs";
 import { chainLinks } from "./documents/countries";
 import { COUNTRY_LANGUAGES, NOTARY_LANGUAGES } from "./documents/languages";
-import { stepsInWords, stepText } from "./document-steps";
+import { affidavitInsteadInWords, affidavitInsteadText, stepsInWords, stepText } from "./document-steps";
 import type { Issuer } from "./documents/certification";
 import type { English } from "./documents/issuers";
 import type { Point } from "./documents/points";
@@ -323,12 +323,22 @@ describe("the foreign partner's signature by email", () => {
 describe("an affidavit in the chat's and the check's view", () => {
   it("says who confirms it, which the line alone doesn't", () => {
     expect(stepsInWords([{ kind: "affidavit" }], "foreignCivilStatus", t)).toBe(
-      `1. ${t.steps.labels.affidavit}: ${t.steps.affidavit}. ${t.steps.affidavitDetails}`,
+      `1. ${t.steps.labels.affidavit}: ${t.steps.affidavit}. ${t.steps.affidavitDetails.abroad}`,
     );
     // With what the country has first, then who confirms it.
     expect(stepsInWords([{ kind: "affidavit", from: "IN" }], "foreignCivilStatus", t)).toBe(
-      `1. ${t.steps.labels.affidavit}: ${t.steps.affidavit}. ${t.issuers.foreignCivilStatus.IN.details} ${t.steps.affidavitDetails}`,
+      `1. ${t.steps.labels.affidavit}: ${t.steps.affidavit}. ${t.issuers.foreignCivilStatus.IN.details} ${t.steps.affidavitDetails.abroad}`,
     );
+  });
+
+  it("gives only the options in Israel when the foreign partner is there, and all of them otherwise", () => {
+    expect(stepsInWords([{ kind: "affidavit" }], "foreignCivilStatus", t, { foreignInIsrael: true })).toBe(
+      `1. ${t.steps.labels.affidavit}: ${t.steps.affidavit}. ${t.steps.affidavitDetails.inIsrael}`,
+    );
+    expect(affidavitInsteadText(t, { foreignInIsrael: true }).text).toBe(t.affidavitInstead.inIsrael);
+    expect(affidavitInsteadText(t, { foreignInIsrael: false }).text).toBe(t.affidavitInstead.abroad);
+    expect(affidavitInsteadText(t).text).toBe(t.affidavitInstead.abroad);
+    expect(affidavitInsteadInWords(t, { foreignInIsrael: true })).toBe(`${t.affidavitInstead.title} ${t.affidavitInstead.inIsrael}`);
   });
 });
 

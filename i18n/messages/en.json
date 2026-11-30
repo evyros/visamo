@@ -2462,9 +2462,16 @@
           "sentence": "{name} signs the applicants' declaration (הצהרת המבקשים)"
         },
         "affidavit": "About the civil status",
-        "affidavitDetails": "Signed in front of a notary in Israel, an Israeli consul abroad, that country's consul in Israel, or a notary in that country, with its apostille or legalization."
+        "affidavitDetails": {
+          "inIsrael": "Signed in front of a notary in Israel, or this country's consul in Israel.",
+          "abroad": "Signed in front of a notary in Israel, this country's consul in Israel, an Israeli consul abroad, or a notary in this country. Signed in front of a notary there, it also needs an apostille or legalization."
+        }
       },
-      "affidavitInstead": "If you can't get this document, sign an affidavit about civil status instead. Sign it in front of a notary in Israel.",
+      "affidavitInstead": {
+        "title": "Can't get this document?",
+        "inIsrael": "If this country doesn't issue a document that shows the current marital status, an affidavit can take its place. Sign it in front of a notary in Israel, or this country's consul in Israel.",
+        "abroad": "If this country doesn't issue a document that shows the current marital status, an affidavit can take its place. Sign it in front of a notary in Israel, this country's consul in Israel, an Israeli consul abroad, or a notary in this country. Signed in front of a notary there, it also needs an apostille or legalization."
+      },
       "issuers": {
         "foreignBirthCertificate": {
           "AR": {

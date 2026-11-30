@@ -37,9 +37,12 @@ export const guidesEn: Guides = {
         "How the foreign partner of an Israeli gets status: the gradual process, B/1 to A/5, how long it takes for married and common-law couples, and who can apply.",
       facts: ["B/1 → A/5 → permanent status", "Married & common-law"],
       title: "The Israel partner visa: how it works",
-      answer:
-        "The foreign partner of an Israeli gets status in Israel through the **gradual process** (ההליך המדורג): a few years on temporary visas before permanent status. The foreign partner usually starts on a **B/1** visa, which lets them live and work in Israel, moves up to **A/5** temporary residency, and at the end gets citizenship or permanent residency. Married and common-law couples, same-sex couples included, can all apply.",
-      updated: "2026-10-22",
+      answer: [
+        "The foreign partner of an Israeli gets status in Israel through the **gradual process** (ההליך המדורג): a few years on temporary visas, then permanent status.",
+        "They usually start on a **B/1** visa, which lets them live and work in Israel, move up to **A/5** temporary residency, and at the end get citizenship or permanent residency.",
+        "**Married and common-law couples** can apply, same-sex couples included.",
+      ],
+      updated: "2026-11-30",
       sections: [
         {
           id: "how-long",
@@ -112,6 +115,7 @@ export const guidesEn: Guides = {
           heading: "The steps, in order",
           body: [
             {
+              figure: "detour",
               steps: [
                 "**Gather the documents,** starting with the ones from abroad: they take the longest. A document from abroad needs an apostille or consular legalization from the country that issued it, and often a translation. [The full list of documents](guide:partner-visa-documents)",
                 "**File the application online.** The Israeli partner logs in with the government's identification system, you upload the documents, and pay the fee for opening the file: 1,085 NIS in 2026.",
@@ -122,7 +126,14 @@ export const guidesEn: Guides = {
                 "**The A/5 visa,** and after it, permanent status.",
               ],
             },
-            "[See the steps for your situation](/guide/partner-visa-process): answer three questions, and get the whole process for you, with what to watch for at each step.",
+            {
+              process: {
+                title: "The steps for your situation",
+                text: "The steps change with your situation. Answer 3 questions, and see your whole process, with what to watch for at each step.",
+                questions: ["Married or not?", "Where do you each live?", "Have you lived together?"],
+                button: "See your steps",
+              },
+            },
             {
               note: "If the foreign partner is abroad, don't move to Israel as a tourist before the entry permit: coming as a tourist to stay goes against Israel's immigration policy. If you both live abroad, you start at the Israeli consulate in your country instead, and file after you arrive. [When you both live abroad](guide:both-partners-abroad)",
             },
@@ -133,10 +144,20 @@ export const guidesEn: Guides = {
           heading: "Who can sponsor",
           body: [
             {
-              list: [
-                "**An Israeli citizen.** A married partner of a different sex ends the process with a choice of citizenship or permanent residency. A common-law partner, or a married partner of the same sex, gets permanent residency first, and can then apply for citizenship.",
-                "**A permanent resident** (תושב קבע). The foreign partner ends with permanent residency, not citizenship, and the check that your life is centered in Israel is usually stricter.",
-                "**A temporary resident (A/5)** generally can't sponsor a partner.",
+              checks: [
+                {
+                  title: "Can sponsor a partner",
+                  verdict: "yes",
+                  items: [
+                    "**An Israeli citizen.** A married partner of a different sex ends the process with a choice of citizenship or permanent residency. A common-law partner, or a married partner of the same sex, gets permanent residency first, and can then apply for citizenship.",
+                    "**A permanent resident** (תושב קבע). The foreign partner ends with permanent residency, not citizenship, and the check that your life is centered in Israel is usually stricter.",
+                  ],
+                },
+                {
+                  title: "Can't sponsor a partner",
+                  verdict: "no",
+                  items: ["**A temporary resident (A/5)** generally can't sponsor a partner."],
+                },
               ],
             },
           ],
@@ -146,10 +167,16 @@ export const guidesEn: Guides = {
           heading: "Who this process isn't for",
           body: [
             {
-              list: [
-                "**A foreign partner who can immigrate under the Law of Return** (Jewish, or with a Jewish parent or grandparent) does that instead: a different and faster route.",
-                "**Residents of the Palestinian territories, and citizens of Iran, Iraq, Syria and Lebanon,** fall under the Citizenship and Entry into Israel Law. Most can't use the gradual process.",
-                "**Someone who has publicly called for a boycott of Israel,** denied the Holocaust or the October 7, 2023 massacre, or supported prosecuting Israeli soldiers or security personnel abroad or in an international court for their service: the Entry into Israel Law bars them from status in Israel.",
+              checks: [
+                {
+                  title: "Not through the gradual process",
+                  verdict: "no",
+                  items: [
+                    "**A foreign partner who can immigrate under the Law of Return** (Jewish, or with a Jewish parent or grandparent) does that instead: a different and faster route.",
+                    "**Residents of the Palestinian territories, and citizens of Iran, Iraq, Syria and Lebanon,** fall under the Citizenship and Entry into Israel Law. Most can't use the gradual process.",
+                    "**Someone who has publicly called for a boycott of Israel,** denied the Holocaust or the October 7, 2023 massacre, or supported prosecuting Israeli soldiers or security personnel abroad or in an international court for their service: the Entry into Israel Law bars them from status in Israel.",
+                  ],
+                },
               ],
             },
           ],
@@ -171,6 +198,15 @@ export const guidesEn: Guides = {
         },
       ],
       faq: [
+        {
+          q: "Where do we start?",
+          a: "By collecting your documents, before you submit the online form, starting with the ones from abroad, since they take the longest to get. Which documents you need depends on your case. Visamo's free guide shows you which ones your file needs, and how to get each one.",
+          signup: "See which documents you need, free",
+        },
+        {
+          q: "What is the gradual process?",
+          a: "The gradual process (ההליך המדורג) is how the foreign partner of an Israeli gets status in Israel: a few years on temporary visas, B/1 and then A/5, before permanent status. Married couples are on B/1 for up to 6 months and on A/5 for 4 years. Common-law couples are on B/1 for 3 years and on A/5 for 4 years.",
+        },
         {
           q: "How long does the entry permit take?",
           a: "If the Israeli partner lives in Israel, it depends on your branch's backlog, how complete your file is, and the foreign partner's country. The faster branches usually grant it within a few weeks, and busy branches take a few months. It can't be predicted: plan for a few months.",

@@ -1135,8 +1135,13 @@ function DetourFigure({ figure, locale }: { figure: Extract<Figure, { figure: "d
           {i < n - 1 && (
             <span aria-hidden="true" className="absolute start-[13px] top-8 -bottom-0.5 border-s-2 border-dotted border-slate-300" />
           )}
-          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-navy-900 text-[13px] leading-none font-semibold text-white tabular-nums">
+          {/* The <ol> numbers the steps for screen readers; this is the visible one. */}
+          <span
+            aria-hidden="true"
+            className="grid size-7 shrink-0 place-items-center rounded-full bg-navy-900 text-[13px] leading-none font-semibold text-white tabular-nums"
+          >
             {i + 1}
+            <span className="sr-only">. </span>
           </span>
           <p className="min-w-0 flex-1 pt-px text-[16px] leading-7">
             <GuideText text={step} locale={locale} />
@@ -1175,6 +1180,7 @@ function AffidavitFigure({ figure, locale }: { figure: Extract<Figure, { figure:
         {figure.parts.map((part, i) => (
           <li key={i} className="flex gap-3.5">
             <span
+              aria-hidden="true"
               className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-full text-[13px] leading-none font-semibold tabular-nums ${affidavitParts[i].numeral}`}
             >
               {i + 1}

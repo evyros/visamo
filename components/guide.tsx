@@ -70,7 +70,7 @@ export function GuideAnswer({ answer, locale }: { answer: string | string[]; loc
     <ol className="mt-3 space-y-3">
       {answer.map((line, i) => (
         <li key={i} className="flex gap-3.5 text-[17px] leading-8">
-          <Numeral n={i + 1} className="mt-0.5 size-7 rounded-full bg-navy-900 text-[13px]" />
+          <Numeral n={i + 1} inList className="mt-0.5 size-7 rounded-full bg-navy-900 text-[13px]" />
           <span className="min-w-0">
             <GuideText text={line} locale={locale} />
           </span>
@@ -80,10 +80,14 @@ export function GuideAnswer({ answer, locale }: { answer: string | string[]; loc
   );
 }
 
-/** A number in a circle, for steps and counted rules. */
-export function Numeral({ n, className }: { n: number; className: string }) {
+/**
+ * A number in a circle, for steps and counted rules. `inList`: an item's number
+ * in an <ol>, which already numbers it, so screen readers skip this one.
+ */
+export function Numeral({ n, className, inList }: { n: number; className: string; inList?: boolean }) {
   return (
     <span
+      aria-hidden={inList || undefined}
       className={`grid shrink-0 place-items-center font-sans leading-none font-semibold text-white tabular-nums ${className}`}
     >
       {n}
@@ -300,7 +304,7 @@ export function GuideBlocks({ blocks, locale }: { blocks: GuideBlock[]; locale: 
             <ol key={i} className="space-y-6 pt-1">
               {block.cards.map((card, j) => (
                 <li key={j} className="flex gap-3.5">
-                  <Numeral n={j + 1} className="mt-0.5 size-7 rounded-full bg-teal-600 text-[13px]" />
+                  <Numeral n={j + 1} inList className="mt-0.5 size-7 rounded-full bg-teal-600 text-[13px]" />
                   <div className="min-w-0">
                     <p className="font-display text-lg leading-7 font-semibold text-navy-900">{card.title}</p>
                     <p className="mt-1 text-[16px] leading-7">

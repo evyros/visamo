@@ -469,11 +469,12 @@ export const checks = {
   recommendationLetters: {
     required: [
       "There are at least 3 letters, from different writers.",
-      "Each is a letter about the couple's relationship, written in Hebrew by an Israeli family member or friend, not by either partner.",
+      "Each is a letter about the couple's relationship, written in Hebrew by a family member or friend, not by either partner.",
       "Each is signed by its writer, and gives their contact details.",
-      "A copy of each writer's Teudat Zehut is uploaded with their letter.",
+      "A copy of each writer's Teudat Zehut, driver's license, or any other identification id is uploaded with their letter.",
     ],
     recommended: [
+      "All the letters are written by Israelis. In practice, Misrad Hapnim doesn't count a letter from a writer who isn't Israeli: it's only for a couple with no Israeli at all who could write one, and Misrad Hapnim may still not accept it.",
       "Each says how the writer knows the couple, and for how long, and describes what they've seen of the relationship, their first impression, not only general praise.",
       "If the file says the couple never lived together, the letters say the writers saw them together.",
       "Each is about 2-3 paragraphs long. If the file shows a short relationship (a recent year of moving in) or that the couple never lived together, the letters are longer and more detailed.",

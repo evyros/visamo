@@ -16,10 +16,11 @@ friends early, and follow up until each one has written theirs.
 
 ## How to get it
 
-Ask family members and friends who know you as a couple to write one, in
-Hebrew. Israelis are highly preferred. Each writer signs their letter, and
-gives you a copy of their ID to attach: their Teudat Zehut, or any official
-ID for a writer who isn't Israeli.
+Ask Israeli family members and friends who know you as a couple to write
+one, in Hebrew. The writers need to be Israeli: in practice, Misrad Hapnim
+doesn't count letters from people who aren't Israeli (see below). Each writer
+signs their letter, and gives you a copy of their ID to attach: their Teudat
+Zehut, or any official ID for a writer who isn't Israeli.
 
 Visamo has a free tool that makes this easier: you create one link and send
 it to your friends. Each friend writes their own letter with a short guide,
@@ -35,9 +36,11 @@ https://www.visamo.co.il/he/tools/recommendation-letter.
 - **At least 3 letters,** from different writers. It's recommended to ask
   different kinds of people: family members, close and further, and friends
   from different circles.
-- **From Israelis, highly preferred:** family members or friends who are
-  Israeli. A letter from someone who isn't Israeli but has seen you together
-  is also accepted.
+- **From Israelis:** family members or friends who are Israeli. The
+  procedure only says family and friends, but in practice Misrad Hapnim
+  doesn't count a letter from someone who isn't Israeli. Make every effort
+  to find Israeli writers: an Israeli you're not close to, who has seen you
+  together, is better than a close friend who isn't Israeli.
 - **In Hebrew,** also from a writer who isn't Israeli: it's strongly
   preferred.
 - **Who the writer is,** and how they know you.
@@ -58,14 +61,19 @@ https://www.visamo.co.il/he/tools/recommendation-letter.
 
 **If you can't find people to write them, or don't know enough people:**
 ask Israelis further out who have seen you together: neighbours, colleagues,
-friends you're less close with. What matters is that they've seen you as a
-couple, not how close they are to you. If you still can't reach 3, ask
-people who aren't Israeli but have seen you together. Their letters need the
-same things: a signature, their contact details and a copy of their ID.
-Hebrew is strongly preferred.
+friends you're less close with, and their families. What matters is that
+they're Israeli and have seen you as a couple, not how close they are to you.
+
+**Only if there's no Israeli at all who can write one:** ask people who
+aren't Israeli but have seen you together. Know that Misrad Hapnim may still
+not accept their letters. They need the same things: a signature, their
+contact details and a copy of their ID, and Hebrew is strongly preferred.
 
 ## Questions
 
 **Are the letters really needed?**
 Yes. In practice, Misrad Hapnim insists on them. If you can't get them from
 the people closest to you, ask others who have seen you together (see above).
+
+**Can a writer attach a copy of their driver's license instead of their Teudat Zehut?**
+Yes. A driver's license is also accepted as the copy of the writer's ID.

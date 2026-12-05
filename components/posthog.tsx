@@ -11,8 +11,8 @@ import { withoutShareTokens } from "@/lib/app-paths";
 // so a visit that moves from visamo.co.il to app.visamo.co.il stays one
 // session.
 //
-// Requests go to /ingest on our own host, and next.config.ts forwards them to
-// PostHog, so ad blockers drop fewer of them.
+// Requests go to sy.visamo.co.il, PostHog's managed reverse proxy on our own
+// domain (a DNS record in Vercel), so ad blockers drop fewer of them.
 //
 // The app passes the signed-in user, and PostHog files the session under their
 // account with their email and name.
@@ -91,7 +91,7 @@ export function PostHog({ user }: { user?: PostHogUser | null }) {
     if (!posthog.__loaded) {
       if (hidden) return;
       posthog.init(TOKEN, {
-        api_host: "/ingest",
+        api_host: "https://sy.visamo.co.il",
         ui_host: "https://eu.posthog.com",
         defaults: "2026-08-30",
         person_profiles: "identified_only",

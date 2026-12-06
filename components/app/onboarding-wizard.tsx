@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { usePathname } from "next/navigation";
 import { createCase } from "@/app/(app)/(onboarding)/onboarding/actions";
 import type { Messages } from "@/i18n/messages";
@@ -25,7 +26,7 @@ import {
 } from "@/lib/case-options";
 import { onboardingTrack, stagesOnceStarted, type Stage } from "@/lib/stages";
 import { AuthHeading } from "./auth-heading";
-import { Field, Notice, Select, SubmitButton, describe, inputClass } from "./auth-ui";
+import { Field, Notice, Select, SubmitButton, describe, errorTextClass, inputClass } from "./auth-ui";
 import {
   emptyRole,
   useOnboarding,
@@ -176,6 +177,13 @@ export function OnboardingWizard({
   // A step the user hasn't reached yet: a refresh or a pasted link past step 1.
   const ahead = step > reached;
   const [errors, setErrors] = useState<Errors>({});
+  // Errors belong to the visit to a step they were shown on: any step change,
+  // by the wizard's buttons or the browser's, clears them.
+  const [errorsStep, setErrorsStep] = useState(step);
+  if (errorsStep !== step) {
+    setErrorsStep(step);
+    setErrors({});
+  }
   const [pending, setPending] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -252,10 +260,20 @@ export function OnboardingWizard({
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const next = validate();
-    setErrors(next);
     const first = Object.keys(next)[0];
+    // Render the errors now, still inside the click: the field is then read out
+    // with its error, and iOS opens the keyboard only for a focus during a tap.
+    flushSync(() => setErrors(next));
     if (first) {
-      formRef.current?.querySelector<HTMLElement>(`[data-field="${first}"]`)?.focus();
+      const field = formRef.current?.querySelector<HTMLElement>(`[data-field="${first}"]`);
+      // The question may be far down the page. Bring it to the middle, legend
+      // and all, or its top when it's taller than the screen less the room the
+      // page keeps above a scroll target (scroll-padding-top in globals.css).
+      const question = field?.closest("fieldset") ?? field;
+      const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const tall = !!question && question.getBoundingClientRect().height > window.innerHeight - padding;
+      question?.scrollIntoView({ block: tall ? "start" : "center" });
+      field?.focus({ preventScroll: true });
       return;
     }
     if (step < STEPS.length - 1) forward(step + 1);
@@ -263,13 +281,11 @@ export function OnboardingWizard({
   }
 
   function forward(to: number) {
-    setErrors({});
     setReached((r) => Math.max(r, to));
     window.history.pushState(null, "", onboardingPaths[to]);
   }
 
   function back() {
-    setErrors({});
     // Steps are only reached in order, so the previous history entry is the previous step.
     window.history.back();
   }
@@ -279,8 +295,16 @@ export function OnboardingWizard({
   const last = step === STEPS.length - 1;
   // Renewals aren't supported yet: the wizard stops there, with a notice.
   const renewal = step === STAGE && !!answers.started && answers.stage === RENEWAL;
-  // Continue stays off until every field in the step is answered.
-  const complete = Object.keys(validate()).length === 0 && !renewal;
+  // Continue is always on, so a click on it says what's missing. A question
+  // stays red only while its error is still the one shown: once answered, or
+  // once a name goes from "Required" to too short, the error is dropped, and
+  // the question isn't red again before the next click. A follow-up that
+  // appears after the click isn't red either.
+  const missing = validate();
+  const outdated = (Object.keys(errors) as FieldName[]).filter((key) => key !== "form" && errors[key] !== missing[key]);
+  if (outdated.length) {
+    setErrors((e) => Object.fromEntries(Object.entries(e).filter(([key]) => !outdated.includes(key as FieldName))));
+  }
 
   // The page title and intro show on the first step only. After that the step
   // name is the page's main heading.
@@ -406,8 +430,8 @@ export function OnboardingWizard({
           <SubmitButton
             pending={pending}
             pendingLabel={t.creating}
-            disabled={pending || !complete}
-            aria-disabled={pending || !complete}
+            disabled={pending || renewal}
+            aria-disabled={pending || renewal}
           >
             {last ? t.finish : t.next}
           </SubmitButton>
@@ -484,11 +508,6 @@ export function PersonFields({
                 onChange("name", e.target.value);
                 // Clear a shown error as soon as the name is fixed.
                 if (errors.name && !nameError(e.target.value, t)) setErrors((x) => ({ ...x, name: undefined }));
-              }}
-              // Continue stays off while the name is too short; say why once the user moves on.
-              onBlur={(e) => {
-                const error = e.target.value ? nameError(e.target.value, t) : undefined;
-                setErrors((x) => ({ ...x, name: error }));
               }}
               className={inputClass}
               {...describe("name", errors.name)}
@@ -864,7 +883,7 @@ function CountryList({
         );
       })}
       {error && (
-        <p id="countriesLived-error" className="text-sm font-medium text-terracotta-600">
+        <p id="countriesLived-error" className={errorTextClass}>
           {error}
         </p>
       )}
@@ -944,7 +963,7 @@ function CardGroup({
       <legend className="text-[15px] font-semibold text-navy-900">{legend}</legend>
       <div className={`mt-2 grid gap-2 ${gridColumns[columns]}`}>{children}</div>
       {error ? (
-        <p id={`${id}-error`} className="mt-1.5 text-sm font-medium text-terracotta-600">
+        <p id={`${id}-error`} className={`mt-1.5 ${errorTextClass}`}>
           {error}
         </p>
       ) : (

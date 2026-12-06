@@ -4,9 +4,12 @@ import { Icon } from "@/components/icons";
 // Building blocks shared by the app's forms.
 
 const boxClass =
-  "w-full rounded-[10px] border border-line-200 bg-white px-3.5 py-2.5 text-[16px] text-navy-900 transition focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 aria-invalid:border-terracotta-600";
+  "w-full rounded-[10px] border border-line-200 bg-white px-3.5 py-2.5 text-[16px] text-navy-900 transition focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 aria-invalid:border-crimson-600";
 
 export const inputClass = `mt-1.5 ${boxClass}`;
+
+/** A field's error message, under the field: crimson, a stronger red than the terracotta notices. */
+export const errorTextClass = "text-sm font-medium text-crimson-600";
 
 /** A native select with its own chevron, inset from the edge like the text padding. */
 export function Select({ className = "", children, ...props }: ComponentProps<"select">) {
@@ -50,7 +53,7 @@ export function Field({
       </label>
       {children}
       {error ? (
-        <p id={`${id}-error`} className="mt-1.5 text-sm font-medium text-terracotta-600">
+        <p id={`${id}-error`} className={`mt-1.5 ${errorTextClass}`}>
           {error}
         </p>
       ) : (

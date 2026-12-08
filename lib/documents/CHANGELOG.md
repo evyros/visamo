@@ -3,6 +3,36 @@
 Every change to what any couple's document list contains, newest first. The
 version is `CATALOG_VERSION` in `catalog.ts`; the format is in `CLAUDE.md`.
 
+## v63 — 2026-12-08
+
+**What changed:** New `ZA` (South Africa) entry for the marriage certificate
+in `issuers.ts`, with its guide section and messages: the unabridged marriage
+certificate from the Department of Home Affairs, with DIRCO's apostille. The
+birth certificate's, civil status's and police certificate's messages and
+guide sections (no change to their entries) now name DIRCO for each
+apostille, say it's on the original only and never on a laminated one, and
+that through the embassy Home Affairs sends the certificate to DIRCO when
+asked in writing. The civil status: only Home Affairs' head office issues the
+letter of no impediment (a regional office's can't get the apostille), and
+a notary's affidavit gets its apostille from the High Court where the notary
+practises. The police certificate: fingerprints at the embassy in Israel, the
+certificate collected in South Africa, apostilled while under 6 months old.
+The old processing times are gone.
+
+**Why:** a marriage in South Africa got the general steps, which don't say
+that the marriage officer's certificate can't be apostilled. The other
+sections had 2022 processing times, said the letter of no impediment comes
+from a branch, and gave no apostille office for the birth certificate.
+
+**Source:** dirco.gov.za, Legalisation Services, and its information sheet
+on Department of Home Affairs documents (May 2026); saps.gov.za, Applying for
+a Police Clearance Certificate; the South African Embassy in Tel Aviv,
+Consular Services; the South African Embassy in Astana, Application for
+confirmation of marital status (letter of no impediment).
+
+**Lists that changed:** none by key (no scenario has a South African
+partner).
+
 ## v62 — 2026-11-27
 
 **What changed:** New `CA` (Canada) entry for the birth certificate in

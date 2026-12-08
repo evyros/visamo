@@ -385,11 +385,17 @@ as living abroad. The apostille comes from a district court.
 
 ### South Africa
 
-A police clearance certificate (PCC), from the South African Police Service,
-with your fingerprints. You can apply from abroad by courier, with fingerprints
-taken at a local police station or the embassy. It takes 8 to 12 weeks, plus
-6 to 8 weeks for the apostille from the Department of International Relations
-(DIRCO), and it's valid for 6 months: plan the timing.
+A police clearance certificate (PCC), from the South African Police Service's
+Criminal Record Centre in Pretoria, based on fingerprints. In South Africa,
+they're taken at any police station. Abroad, at a local police station or the
+South African embassy (in Israel, by appointment), and you send the
+application to Pretoria yourself, by courier. The certificate is never
+emailed or posted back: name someone in South Africa, or a courier, to
+collect it.
+
+The apostille comes from the Department of International Relations and
+Cooperation (DIRCO) in Pretoria, on the original, and only while it's less
+than 6 months old: whoever collects it can take it there.
 
 ### Spain
 

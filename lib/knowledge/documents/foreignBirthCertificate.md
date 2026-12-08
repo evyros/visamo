@@ -293,9 +293,17 @@ the place of birth.
 
 ### South Africa
 
-The unabridged birth certificate, from the Department of Home Affairs, or
-through the South African embassy in Israel. It can take from 6 months to
-several years: order it first.
+The unabridged birth certificate, with the parents' details, from the
+Department of Home Affairs: at a branch in South Africa, or through the South
+African embassy in Israel. The short (abridged) one doesn't list the parents.
+It can take months: order it first.
+
+The apostille comes from the Department of International Relations and
+Cooperation (DIRCO) in Pretoria, only on the original, and never on a
+laminated one. An old certificate may not get it, if DIRCO no longer has its
+signature on record: order a new one. Through the embassy, ask in writing for
+the apostille: Home Affairs then sends the certificate to DIRCO before
+returning it.
 
 ### Spain
 

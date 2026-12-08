@@ -169,6 +169,7 @@ export const ISSUERS: Readonly<Record<IssuedDocument, Readonly<Partial<Record<st
     DK: { kind: "document", heading: "Denmark", english: "onRequest" },
     PH: { kind: "document", heading: "Philippines", electronic: true },
     SE: { kind: "document", heading: "Sweden", english: "onRequest" },
+    ZA: { kind: "document", heading: "South Africa" },
   },
 };
 

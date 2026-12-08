@@ -474,12 +474,19 @@ enota), on the spot. The apostille comes from the district court.
 
 ### South Africa
 
-A letter of non-impediment, from the Department of Home Affairs, at a branch in
-South Africa. It can take about 6 months, and is valid for 6 months. Check
-first that Home Affairs records the right status. Instead, many use an
-affidavit made in front of a South African notary, apostilled. The apostille
-comes from the Department of International Relations (DIRCO) in Pretoria, or
-the High Court for a notary's document.
+A letter of no impediment (confirmation of marital status), from the
+Department of Home Affairs. Apply at a branch in South Africa, or through the
+South African embassy in Israel. Only the head office in Pretoria issues it: a
+letter from a regional office can't get the apostille. Check first that Home
+Affairs records the right status. It can take months, and it's valid for 6
+months. Instead, many use an affidavit made in front of a South African
+notary.
+
+The letter's apostille comes from the Department of International Relations
+and Cooperation (DIRCO) in Pretoria. Through the embassy, ask in writing for
+the apostille: Home Affairs then sends the letter to DIRCO. A notary's
+affidavit gets its apostille from the High Court where the notary practises,
+not from DIRCO.
 
 ### Spain
 

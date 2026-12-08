@@ -2625,7 +2625,9 @@
           },
           "ZA": {
             "office": "the Department of Home Affairs",
-            "details": "Ask for the unabridged birth certificate, from the Department of Home Affairs or through the South African embassy in Israel. It can take from 6 months to several years: order it first."
+            "details": "Ask for the unabridged birth certificate, with the parents' details, not the short (abridged) one. Apply at a Home Affairs branch in South Africa, or through the South African embassy in Israel. It can take months: order it first.",
+            "apostilleBy": "the Department of International Relations and Cooperation (DIRCO) in Pretoria",
+            "apostilleDetails": "Only on the original, never on a laminated one. An old certificate may not get it, if DIRCO no longer has its signature on record: order a new one. Through the embassy, ask in writing for the apostille: Home Affairs then sends the certificate to DIRCO before returning it."
           }
         },
         "foreignCivilStatus": {
@@ -2853,9 +2855,9 @@
           },
           "ZA": {
             "office": "the Department of Home Affairs",
-            "details": "A letter of non-impediment, from a Home Affairs branch in South Africa. It can take about 6 months, and is valid for 6 months. Check first that Home Affairs records the right status. Many use the affidavit instead, made in front of a South African notary and apostilled.",
-            "apostilleBy": "the Department of International Relations (DIRCO) in Pretoria",
-            "apostilleDetails": "For a notary's affidavit, it comes from the High Court."
+            "details": "A letter of no impediment (confirmation of marital status). Apply at a Home Affairs branch in South Africa, or through the South African embassy in Israel. Only the head office in Pretoria issues it: a letter from a regional office can't get the apostille. Check first that Home Affairs records the right status. It can take months, and it's valid for 6 months. Many use the affidavit instead, made in front of a South African notary.",
+            "apostilleBy": "the Department of International Relations and Cooperation (DIRCO) in Pretoria",
+            "apostilleDetails": "Through the embassy, ask in writing for the apostille: Home Affairs then sends the letter to DIRCO. A notary's affidavit gets its apostille from the High Court where the notary practises, not from DIRCO."
           }
         },
         "foreignPoliceCertificate": {
@@ -3088,10 +3090,10 @@
             "apostilleDetails": "It's federal, so not from a state. Only by mail, or in person in Washington, DC, by appointment. Someone you trust in the US can submit it for you."
           },
           "ZA": {
-            "office": "the South African Police Service",
-            "details": "A police clearance certificate (PCC), based on fingerprints. From abroad, apply by courier, with fingerprints taken at a local police station or the embassy. It takes 8 to 12 weeks and is valid for 6 months: plan the timing.",
-            "apostilleBy": "the Department of International Relations (DIRCO)",
-            "apostilleDetails": "It takes another 6 to 8 weeks."
+            "office": "the South African Police Service's Criminal Record Centre in Pretoria",
+            "details": "A police clearance certificate (PCC), based on fingerprints, taken at any police station in South Africa. Abroad, they're taken at a local police station or the South African embassy (in Israel, by appointment), and you send the application to Pretoria yourself, by courier. The certificate is never emailed or posted back: name someone in South Africa, or a courier, to collect it.",
+            "apostilleBy": "the Department of International Relations and Cooperation (DIRCO) in Pretoria",
+            "apostilleDetails": "Only on the original, while it's less than 6 months old: whoever collects it can take it there."
           }
         },
         "marriageCertificateAbroad": {
@@ -3110,6 +3112,12 @@
             "office": "the Tax Agency (Skatteverket)",
             "details": "Sweden issues no marriage certificate. In its place: the extract from the population register \"with all relations\" (Utdrag om folkbokföringsuppgifter – 120 med alla relationer), in English, which shows the spouse. Order it on paper, with Skatteverket's stamp and signature, sent by post: one you download yourself has neither, so it can't get the apostille.",
             "apostilleBy": "any notary public (notarius publicus)"
+          },
+          "ZA": {
+            "office": "the Department of Home Affairs",
+            "details": "Ask for the unabridged marriage certificate, at a Home Affairs branch in South Africa or through the South African embassy in Israel. The certificate the marriage officer gave you at the wedding can't get the apostille.",
+            "apostilleBy": "the Department of International Relations and Cooperation (DIRCO) in Pretoria",
+            "apostilleDetails": "Only on the original, never on a laminated one. Through the embassy, ask in writing for the apostille: Home Affairs then sends the certificate to DIRCO before returning it."
           }
         }
       },

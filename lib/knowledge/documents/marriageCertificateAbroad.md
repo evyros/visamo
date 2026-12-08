@@ -37,6 +37,16 @@ For Israel, it comes only as a digital file, with the electronic apostille of th
 Department of Foreign Affairs (see [certification.md](../certification.md)).
 The foreign partner can order both online from Israel, with an ID check.
 
+### South Africa
+
+The unabridged marriage certificate, from the Department of Home Affairs: at
+a branch in South Africa, or through the South African embassy in Israel. The
+certificate the marriage officer gave you at the wedding can't get the
+apostille. The apostille comes from the Department of International Relations
+and Cooperation (DIRCO) in Pretoria, only on the original, and never on a
+laminated one. Through the embassy, ask in writing for the apostille: Home
+Affairs then sends the certificate to DIRCO before returning it.
+
 ### Sweden
 
 Sweden issues no marriage certificate. In its place: the extract from the

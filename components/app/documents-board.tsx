@@ -43,7 +43,6 @@ import { Icon, type IconName } from "@/components/icons";
 import { StepGlyph, type StepGlyphName } from "@/components/step-glyph";
 import { LogoMark } from "@/components/logo";
 import { DEVICE_CHOICE_MAX_AGE, DOCUMENTS_VIEW_COOKIE } from "@/lib/device-flags";
-import { DocumentsNewLook } from "@/components/app/documents-new-look";
 
 // The documents page: the case's list, grouped by type or by whose document
 // it is (the couple's choice, remembered on the device), each document a card
@@ -270,7 +269,6 @@ async function currentChecks() {
 
 export function DocumentsBoard({
   title,
-  newLook,
   savedView,
   t,
   items,
@@ -283,8 +281,6 @@ export function DocumentsBoard({
 }: {
   /** The page's title: drawn here, so the grouping toggle can share its row. */
   title: string;
-  /** The user used the page before it was grouped by type: tell them once, on this device. */
-  newLook: boolean;
   /** The grouping chosen on this device, from its cookie: by type unless the couple chose by person. */
   savedView: GroupingView;
   t: Labels;
@@ -631,7 +627,6 @@ export function DocumentsBoard({
         </div>
       </div>
       <p className="mt-3 text-slate-700">{t.intro}</p>
-      {newLook && <DocumentsNewLook t={t.newLook} personLabel={t.view.person} />}
 
       <section className="mt-6 rounded-card border border-line-200 bg-white p-5">
         {settings.bought ? (

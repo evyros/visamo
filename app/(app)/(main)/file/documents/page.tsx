@@ -55,12 +55,6 @@ function oneOf<T>(options: readonly T[]): T {
   return options[Math.floor(Math.random() * options.length)];
 }
 
-/**
- * When the page started grouping documents by type (midnight in Israel). Users who signed up
- * before it get a one-time note about the new look (components/app/documents-new-look.tsx).
- */
-const GROUPED_BY_TYPE_SINCE = new Date("2026-11-22T00:00:00+02:00");
-
 // finishUpload makes a thumbnail, which for a large scanned PDF takes a few seconds.
 export const maxDuration = 60;
 
@@ -206,7 +200,6 @@ export default async function DocumentsPage() {
       {/* The board draws the title and intro: the grouping toggle shares the title's row. */}
       <DocumentsBoard
         title={messages.app.file.documents}
-        newLook={user.createdAt < GROUPED_BY_TYPE_SINCE}
         savedView={savedView}
         t={boardLabels}
         items={list.map(item)}

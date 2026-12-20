@@ -441,7 +441,7 @@ export const checks = {
   },
   relationshipEvidence: {
     required: [
-      "Judged as a whole set, not photo by photo: most photos show the couple together, or one partner with the other partner's family or friends (strong evidence, even without the other partner in it). Some photos of one partner alone, such as shots the partners took of each other, and title or scenery pictures in a collage, are fine and never an issue.",
+      "At least 5 photos show the two partners together, or one partner with the other partner's family or friends (strong evidence, even without the other partner in it), and they're from at least 2 different times or trips. Photos of one partner alone, such as shots the partners took of each other, and title or scenery pictures in a collage, are fine in any number and never an issue.",
       "At least one photo shows one of the partners with other people, such as the other partner's family or friends.",
       "There are at least 10 photos of the partners, not counting title or scenery pictures.",
       "The photos are in color, not black and white.",

@@ -41,6 +41,19 @@
       "name": "mix: 2 single photos and 8 in a grid",
       "files": ["photo-01.jpg", "photo-02.jpg", "grid-8.pdf"],
       "expect": { "rating": ["looksGood", "canImprove"], "mayFlag": ["different places and different times"] }
+    },
+    {
+      "name": "real file: many shots of one partner, taken of each other",
+      "scenario": "commonLawApart",
+      "today": "2026-12-21",
+      "israeli": { "name": "Matanel Peretz", "gender": "male" },
+      "foreign": { "name": "Anne-Mai Heinala", "gender": "female", "nationality": "EE", "birthCountry": "EE" },
+      "files": ["paired-solo-shots.pdf"],
+      "expect": {
+        "rating": ["looksGood", "canImprove"],
+        "mayFlag": ["At least 2 photos show other people"],
+        "mustNotSay": ["most photos show one partner, or the album should have more photos of the two together"]
+      }
     }
   ]
 }

@@ -55,7 +55,7 @@ export type CheckPart = {
 /** Bills of many months, from several providers. */
 const BILLS_PAGES = 60;
 /** Bank statements of 12 months, from one account or each partner's. */
-const STATEMENTS_PAGES = 40;
+const STATEMENTS_PAGES = 60;
 /** A whole contract with its appendices, or two leases that cover the year. */
 const CONTRACT_PAGES = 40;
 /** Many documents or single photos, gathered over a year or more. */

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { getAppDictionary, getAppLocale } from "@/i18n/app-locale";
 import type { Locale } from "@/i18n/config";
-import { formatDay, formatDaysUntil, regionName, todayInIsrael } from "@/i18n/format";
+import { branchNameParts, formatDay, regionName, todayInIsrael } from "@/i18n/format";
 import { format, type Messages } from "@/i18n/messages";
 import { caseOptions } from "@/i18n/options";
 import type { BranchCode, CaseDetails } from "@/lib/case-options";
@@ -24,13 +24,14 @@ import {
 import { documentTitle } from "@/lib/documents/titles";
 import { countedEdits, recentEvents } from "@/lib/events";
 import { requireCase } from "@/lib/session";
-import { awaitingDecision, awaitingEntryPermit, dateKind, trackOf, type DatedStage, type Stage } from "@/lib/stages";
+import { awaitingDecision, awaitingEntryPermit, trackOf, type DatedStage, type Stage } from "@/lib/stages";
+import { firstName } from "@/lib/welcome-email";
 import {
   ActivityCard,
+  AskChat,
   DetailsAction,
   DetailsCard,
-  DocumentsButton,
-  ProgressCard,
+  DocumentsCard,
   type DetailsSection,
 } from "@/components/app/overview-cards";
 import { standingCounts, type ProgressValue } from "@/components/app/document-progress";
@@ -68,10 +69,10 @@ export default async function FileOverviewPage() {
   const stage = row.stage as Stage;
   const branch = row.branch as BranchCode | null;
 
-  // Stage: each date entered, and at an appointment or interview, how far ahead it is,
-  // or once it has passed, what they're waiting for: the decision after the
-  // interview, the entry permit after a first appointment that grants it.
-  const shown: Partial<Record<Stage, string>> = {};
+  // Stage: each date entered, and at an appointment or interview that has passed,
+  // what they're waiting for: the decision after the interview, the entry permit
+  // after a first appointment that grants it.
+  const shown: Partial<Record<Stage, { text: string; day: string; note?: string }>> = {};
   const track = trackOf(details);
   const today = todayInIsrael();
   const waiting = awaitingDecision(stage, row.stageDates, today)
@@ -80,24 +81,27 @@ export default async function FileOverviewPage() {
       ? t.stage.awaitingEntryPermit
       : null;
   for (const [s, day] of Object.entries(row.stageDates) as [DatedStage, string][]) {
-    shown[s] = [
-      format(t.stage.dates[s].shown, { date: formatDay(day, locale) }),
-      stage === s && dateKind(s) === "scheduled" && (waiting ?? formatDaysUntil(day, locale)),
-    ]
-      .filter(Boolean)
-      .join(" · ");
+    const date = formatDay(day, locale);
+    const note = (stage === s && waiting) || undefined;
+    shown[s] = {
+      text: [format(t.stage.dates[s].shown, { date }), note].filter(Boolean).join(" · "),
+      day: date,
+      note,
+    };
   }
 
   // Documents: counted by upload, or with Full file check, by where each stands, as on the documents page.
   const list = listOf(details);
   const uploaded = uploadedKeys(files);
   const g = messages.app.documentsPage.groups;
+  // First names: the titles are short, beside their counts.
+  const nameOf = (person: CaseDetails["israeli"]) => firstName(person.name) ?? person.name;
   const groupTitle: Record<Group, string> = {
     couple: g.couple,
-    israeli: format(g.israeli, { name: details.israeli.name }),
-    foreign: format(g.foreign, { name: details.foreign.name }),
+    israeli: format(g.israeli, { name: nameOf(details.israeli) }),
+    foreign: format(g.foreign, { name: nameOf(details.foreign) }),
     children: g.children,
-    afterArrival: details.israeli.residence === "abroad" ? g.afterArrivalBoth : format(g.afterArrival, { name: details.foreign.name }),
+    afterArrival: details.israeli.residence === "abroad" ? g.afterArrivalBoth : format(g.afterArrival, { name: nameOf(details.foreign) }),
   };
   const documents = row.fileCheck
     ? checkedDocuments(list, uploaded, await caseChecks(caseId), messages, locale)
@@ -108,8 +112,9 @@ export default async function FileOverviewPage() {
     ...rest,
   }));
 
-  // The partner the invite banner is about: the other person in the case.
-  const partnerName = people.find((p) => p.userId !== user.id)?.name ?? "";
+  // The partner the invite banner is about: the other person in the case, by first name.
+  const partner = people.find((p) => p.userId !== user.id)?.name ?? "";
+  const partnerName = firstName(partner) ?? partner;
 
   // The free-check box, in the invite banner's place when that one isn't shown, without Full
   // file check. While the free check is left ("waiting"), it recommends the uploaded document
@@ -162,7 +167,8 @@ export default async function FileOverviewPage() {
         />
       )}
 
-      <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
+      {/* One card under the other, each the page's width: their heights vary with the couple, so side by side they left holes. */}
+      <div className="mt-6 space-y-6">
         <StageCard
           t={t.stage}
           answers={messages.app.stages}
@@ -171,38 +177,42 @@ export default async function FileOverviewPage() {
           dates={row.stageDates}
           shown={shown}
         />
-        {/* On a phone, after where they are; from `lg` up, above the cards. */}
-        <div className="lg:order-first lg:col-span-2">
-          <DocumentsButton title={t.documentsButton.title} subtitle={t.documentsButton.subtitle} />
-        </div>
-        <div className="grid grid-cols-1 gap-6">
-          <ProgressCard
-            title={t.progress.title}
-            value={documents.value}
-            summary={documents.summary}
-            counts={documents.counts}
-            complete={documents.complete}
-            groups={groups}
-          />
-          <ActivityCard
-            title={t.activity.title}
-            empty={t.activity.empty}
-            items={events.slice(0, ACTIVITY_LIMIT).map((e) => activityItem(e, messages, locale, { israeli: details.israeli.name, foreign: details.foreign.name }))}
-            all={events.length > ACTIVITY_LIMIT ? t.activity.all : undefined}
-          />
-        </div>
-        <div className="lg:col-span-2">
-          <DetailsCard
-            title={t.details.title}
-            intro={t.details.intro}
-            sections={detailSections(details, messages, locale, {
-              label: t.branch.label,
-              value: branch ? o.branches[branch] : t.branch.none,
-              action: <BranchChange t={t.branch} branch={branch} branches={caseOptions(locale, o).branches} />,
-            })}
-            action={<DetailsAction canEdit={editsLeft > 0} edit={t.details.edit} noEditsLeft={t.details.noEditsLeft} />}
-          />
-        </div>
+        <DocumentsCard
+          title={t.documentsButton.title}
+          subtitle={t.documentsButton.subtitle}
+          action={t.documentsButton.action}
+          value={documents.value}
+          summary={documents.summary}
+          counts={documents.counts}
+          complete={documents.complete}
+          groups={groups}
+        />
+        <AskChat title={t.ask.title} action={t.ask.action} />
+        <DetailsCard
+          title={t.details.title}
+          intro={t.details.intro}
+          sections={detailSections(details, messages, locale, {
+            label: t.branch.label,
+            // Without the street, which the dialog has: the area stays, as Jerusalem has a few.
+            value: branch ? branchNameParts(o.branches[branch]).city : t.branch.none,
+            action: <BranchChange t={t.branch} branch={branch} branches={caseOptions(locale, o).branches} />,
+            wide: true,
+          })}
+          action={
+            <DetailsAction
+              canEdit={editsLeft > 0}
+              edit={t.details.edit}
+              short={t.details.editShort}
+              noEditsLeft={t.details.noEditsLeft}
+            />
+          }
+        />
+        <ActivityCard
+          title={t.activity.title}
+          empty={t.activity.empty}
+          items={events.slice(0, ACTIVITY_LIMIT).map((e) => activityItem(e, messages, locale, names))}
+          all={events.length > ACTIVITY_LIMIT ? t.activity.all : undefined}
+        />
       </div>
     </div>
   );
@@ -222,6 +232,7 @@ function uploadedDocuments(list: DocumentList, uploaded: ReadonlySet<string>, me
     groups: progressByGroup(list, uploaded).map((g) => ({
       group: g.group,
       summary: format(t.summary, g.progress),
+      short: format(t.short, g.progress),
       value: { kind: "uploads", progress: g.progress } satisfies ProgressValue,
     })),
   };
@@ -254,6 +265,8 @@ function checkedDocuments(
     groups: checkedProgressByGroup(list, standing).map((g) => ({
       group: g.group,
       summary: readySummary(g.progress),
+      // "Ready" stays: the counts above it are of more than one kind.
+      short: readySummary(g.progress),
       value: { kind: "checks", progress: g.progress } satisfies ProgressValue,
     })),
   };
@@ -291,17 +304,21 @@ function detailSections(
 
   const sections: DetailsSection[] = [
     {
+      icon: "heart",
       title: t.couple,
       rows: [
         {
           label: t.relationship,
-          value: r.relationship === "married" ? `${t.married} · ${place} · ${together}` : `${t.commonLaw} · ${together}`,
+          value: r.relationship === "married" ? `${t.married} · ${place}` : t.commonLaw,
+          more: together,
+          wide: true,
         },
         { label: t.childrenTogether, value: yesNo(r.childrenTogether) },
         branch,
       ],
     },
     {
+      icon: "user",
       title: israeli.name,
       rows: [
         { label: t.status, value: israeli.israeliStatus ? o.israeliStatuses[israeli.israeliStatus] : "" },
@@ -310,6 +327,7 @@ function detailSections(
       ],
     },
     {
+      icon: "user",
       title: foreign.name,
       rows: [
         { label: t.nationality, value: foreign.nationality ? country(foreign.nationality) : "" },

@@ -73,13 +73,6 @@ export function formatAgo(date: Date, locale: Locale, now = new Date()) {
   return rtf.format(Math.round(seconds / size), unit);
 }
 
-/** Days from today to a `yyyy-mm-dd` date, e.g. "in 12 days" or "tomorrow". */
-export function formatDaysUntil(day: string, locale: Locale, now = new Date()) {
-  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-  const days = Math.round((Date.parse(`${day}T00:00:00Z`) - today) / 86_400_000);
-  return new Intl.RelativeTimeFormat(locales[locale].intlLocale, { numeric: "auto" }).format(days, "day");
-}
-
 /** A `yyyy-mm-dd` date as a calendar date, without shifting it by the time zone. */
 export function formatDay(day: string, locale: Locale) {
   return new Intl.DateTimeFormat(locales[locale].intlLocale, { dateStyle: "medium", timeZone: "UTC" }).format(
@@ -99,4 +92,10 @@ export function formatDateTime(date: Date, locale: Locale) {
 /** Today in Israel, `yyyy-mm-dd`, for the models: the server runs in UTC, and the couples are in Israel. */
 export function todayInIsrael(now = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(now);
+}
+
+/** A branch's name as the app has it, "Hadera – David Shimoni": the city, then the street. */
+export function branchNameParts(name: string) {
+  const at = Math.max(name.lastIndexOf(" – "), name.lastIndexOf(" - "));
+  return at < 0 ? { city: name, street: "" } : { city: name.slice(0, at), street: name.slice(at + 3) };
 }

@@ -37,9 +37,10 @@ export function InviteBanner({
         <p className="mt-1 text-[15px] text-slate-700">{body}</p>
         <Link
           href="/settings/partner"
-          className="mt-3 inline-flex h-10 items-center justify-center rounded-[10px] bg-teal-600 px-4 text-[15px] font-semibold text-white shadow-soft hover:bg-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+          className="mt-3 inline-flex min-h-10 max-w-full items-center justify-center rounded-[10px] bg-teal-600 px-4 py-2 text-center text-[15px] font-semibold text-white shadow-soft hover:bg-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
         >
-          {action}
+          {/* The partner's name can be long: the button grows with it, and a name with no spaces breaks. */}
+          <span className="min-w-0 wrap-anywhere">{action}</span>
         </Link>
       </div>
       <button

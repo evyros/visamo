@@ -1,21 +1,38 @@
 import { Bone, SkeletonCard, SkeletonPage } from "@/components/app/page-skeleton";
 
-// The overview's documents button, stage card, progress and activity cards, and details card.
+/**
+ * The stage card (stage-card.tsx), at the height it has with seven stages:
+ * how many there are isn't known yet. A list on a phone, a line from `md` up.
+ */
+function StageCardSkeleton() {
+  return (
+    <div className="flex h-[431px] flex-col rounded-card border border-line-200 bg-white md:h-[342px]">
+      <div className="flex-1 px-5 pt-5 sm:px-6 sm:pt-6">
+        <Bone className="h-7 w-44 sm:h-8" />
+        <div className="mt-6 space-y-6 md:hidden">
+          {Array.from({ length: 7 }, (_, i) => (
+            <Bone key={i} className="h-4 w-1/2" />
+          ))}
+        </div>
+        <Bone className="mt-20 h-3 w-full max-md:hidden" />
+      </div>
+      <div className="flex h-[51px] items-center justify-center border-t border-line-200">
+        <Bone className="h-4 w-28" />
+      </div>
+    </div>
+  );
+}
+
+// The overview's stage, documents, details and activity cards.
 export default function OverviewLoading() {
   return (
     <SkeletonPage width="960">
-      <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
-        <SkeletonCard lines={6} />
-        <Bone className="h-[88px] w-full rounded-card sm:h-[104px] lg:order-first lg:col-span-2" />
-        <div className="grid grid-cols-1 gap-6">
-          <div className="rounded-card border border-line-200 bg-white p-5 sm:p-6">
-            <Bone className="h-6 w-40" />
-            <Bone className="mt-5 h-3 w-full rounded-full" />
-            <Bone className="mt-3 h-4 w-1/2" />
-          </div>
-          <SkeletonCard lines={2} />
-        </div>
-        <SkeletonCard lines={5} className="lg:col-span-2" />
+      <div className="mt-6 space-y-6">
+        <StageCardSkeleton />
+        <Bone className="h-[420px] w-full rounded-card sm:h-[270px]" />
+        <Bone className="mx-auto h-11 w-72 max-w-full" />
+        <SkeletonCard lines={8} />
+        <SkeletonCard lines={2} />
       </div>
     </SkeletonPage>
   );

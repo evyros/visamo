@@ -3149,7 +3149,7 @@
         "title": "Where you are",
         "steps": {
           "preparing": "Getting the documents ready",
-          "consulate": "Applied for an entry permit at the consulate",
+          "consulate": "Applied at the consulate",
           "filed": "Filed, waiting for an answer",
           "firstAppointment": "First appointment scheduled",
           "entryPermit": "Entry permit received",
@@ -3160,7 +3160,6 @@
           "approvedB1": "Approved: B/1 visa",
           "approvedA5": "Approved: A/5 visa"
         },
-        "now": "You're here",
         "dates": {
           "filed": {
             "label": "When did you file?",
@@ -3178,10 +3177,6 @@
         "awaitingDecision": "waiting for a decision",
         "awaitingEntryPermit": "waiting for the entry permit",
         "update": "Update stage",
-        "ask": {
-          "title": "Have a question about the process?",
-          "action": "Ask the chat"
-        },
         "dialogTitle": "Where are you now?",
         "pastHint": "Optional. It shows how long you've been waiting.",
         "save": "Save",
@@ -3195,16 +3190,17 @@
         }
       },
       "progress": {
-        "title": "Documents",
         "summary": "{done} of {total} uploaded",
+        "short": "{done} of {total}",
         "allDone": "Every document on your list is uploaded.",
         "readySummary": "{done} of {total} ready",
         "allReady": "Every document on your list is ready."
       },
       "details": {
         "title": "Your details",
-        "intro": "From what you told us when you set up the file. Your document list and document checks are built from these.",
+        "intro": "From what you told us when you set up the file.\nYour document list and document checks are built from these.",
         "edit": "Edit details",
+        "editShort": "Edit",
         "noEditsLeft": "To change your details, contact us.",
         "couple": "The two of you",
         "relationship": "Relationship",
@@ -3239,12 +3235,17 @@
       },
       "documentsButton": {
         "title": "Your documents",
-        "subtitle": "See the documents you need and how to get them"
+        "subtitle": "See the documents you need and how to get them",
+        "action": "Go to your documents"
+      },
+      "ask": {
+        "title": "Have a question about the process?",
+        "action": "Ask the chat"
       },
       "activity": {
         "title": "Activity",
         "empty": "Nothing here yet.",
-        "all": "All activity",
+        "all": "See all activity",
         "pageIntro": "The last 100 things either of you did in the file.",
         "back": "Back to the overview",
         "someone": "Someone",

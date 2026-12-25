@@ -1,5 +1,33 @@
 @import "tailwindcss";
 
+/* The overview's stages (components/app/stage-card.tsx): `across` when they
+   fit on one line, `down` when they're a list. A long track (8 or more) needs
+   the card's full width, which it has from `xl` up. */
+@custom-variant across {
+  @media (width >= 48rem) {
+    [data-track="short"] & {
+      @slot;
+    }
+  }
+  @media (width >= 80rem) {
+    [data-track="long"] & {
+      @slot;
+    }
+  }
+}
+@custom-variant down {
+  @media (width < 48rem) {
+    [data-track="short"] & {
+      @slot;
+    }
+  }
+  @media (width < 80rem) {
+    [data-track="long"] & {
+      @slot;
+    }
+  }
+}
+
 /* Design tokens from the Visamo spec. Status colors are amber and muted
    terracotta, never alarm red; the one exception is crimson, a deep red
    only for a document check's "needs fixing", the process guide's
@@ -27,7 +55,7 @@
      warning. For icons, edges and dots, not body text: 4.5:1 on white,
      3.9:1 on blue-50. */
   --color-blue-600: #4a7bab;
-  /* Only for the free-check drawing on the overview: never a status. */
+  /* Only for the overview's drawings (the free check, the documents): never a status. */
   --color-coral-400: #e08a6d;
   --color-terracotta-600: #a84b36;
   --color-terracotta-100: #f6e5e0;
@@ -208,8 +236,32 @@ body {
   animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
-/* The overview's documents button (components/app/overview-cards.tsx): its
-   arrow nudges forward five times, then rests, so it reads as something to tap. It moves
+/* The stage card's footer button (components/app/stage-card.tsx): faint teal
+   dots in the bottom corner, fading out toward the text. */
+.footer-dots {
+  --dots-corner: to bottom right;
+  position: relative;
+  isolation: isolate;
+}
+.footer-dots:dir(rtl) {
+  --dots-corner: to bottom left;
+}
+.footer-dots::before {
+  --dot: radial-gradient(circle, rgb(47 127 118 / 0.3) 1px, transparent 1.5px);
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  /* The second layer sits between the first one's dots, which makes the rows diagonal. */
+  background:
+    var(--dot) 0 0 / 14px 14px,
+    var(--dot) 7px 7px / 14px 14px;
+  mask-image: linear-gradient(var(--dots-corner), transparent 58%, #000);
+}
+
+/* The overview's documents button (components/app/nudge-arrow.tsx): its
+   arrow nudges forward seven times (15 seconds), then rests, so it reads as something to tap. It moves
    with `translate`, not `transform`, which .flip-rtl uses to mirror it. */
 @keyframes nudge {
   0%,
@@ -227,7 +279,7 @@ body {
 }
 
 .animate-nudge {
-  animation: nudge 2.2s ease-in-out 5;
+  animation: nudge 2.2s ease-in-out 7;
 }
 
 [dir="rtl"] .animate-nudge {

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { branchesPath, getBranchesTexts, surveyPath, type BranchesStats, type BranchesTexts } from "@/content/branches";
 import { locales, type Locale } from "@/i18n/config";
 import { format, getDictionary, getLocale } from "@/i18n/dictionaries";
+import { branchNameParts } from "@/i18n/format";
 import { branchLoad, type BranchLoad } from "@/lib/branch-load";
 import { getBranchStats } from "@/lib/branch-reports";
 import { branches, type BranchCode } from "@/lib/case-options";
@@ -31,12 +32,6 @@ function months(from: string, to: string, locale: Locale) {
   const monthYear = new Intl.DateTimeFormat(intl, { month: "long", year: "numeric" });
   const sameYear = from.slice(0, 4) === to.slice(0, 4);
   return { from: (sameYear ? monthOnly : monthYear).format(date(from)), to: monthYear.format(date(to)) };
-}
-
-/** A branch's name as the app has it, "Hadera – David Shimoni": the city, then the street. */
-function nameParts(name: string) {
-  const at = Math.max(name.lastIndexOf(" – "), name.lastIndexOf(" - "));
-  return at < 0 ? { city: name, street: "" } : { city: name.slice(0, at), street: name.slice(at + 3) };
 }
 
 export default async function BranchesPage() {
@@ -86,7 +81,7 @@ export default async function BranchesPage() {
   });
 
   const items: BranchListItem[] = [...branches]
-    .map((code) => ({ code, couples: stats.branches[code]?.couples ?? 0, ...nameParts(names[code]) }))
+    .map((code) => ({ code, couples: stats.branches[code]?.couples ?? 0, ...branchNameParts(names[code]) }))
     // The most reported first: their numbers are the most solid. Equal ones by name.
     .sort((a, b) => b.couples - a.couples || a.city.localeCompare(b.city, intl))
     .map(({ code, city, street }) => ({

@@ -1,15 +1,14 @@
 "use client";
 
-import Link from "next/link";
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { updateStage } from "@/app/(app)/(main)/file/actions";
 import type { Messages } from "@/i18n/messages";
 import { dateKind, isDated, type Stage, type StageDates } from "@/lib/stages";
 import { Icon } from "@/components/icons";
 import { Field, Notice, SubmitButton, describe, inputClass } from "./auth-ui";
+import { cardFooter } from "./card-edit";
 import { Dialog } from "./dialog";
 import { Choices, type StageAnswers } from "./onboarding-wizard";
-import { secondaryButton } from "./settings-ui";
 
 // Where the couple is in the process: their track's stages in order
 // (lib/stages.ts), and a dialog to move to any of them, forward or back. The
@@ -17,6 +16,30 @@ import { secondaryButton } from "./settings-ui";
 // (stageDefinitions) asks for it.
 
 type Labels = Messages["app"]["overview"]["stage"];
+
+/**
+ * The stages where a visa is issued, marked with an icon. A married couple gets
+ * two: the B/1 on the way and the A/5 at the end. The one at the end is bigger
+ * and green from the start, so it's clear which way the process goes.
+ */
+const visaStages: ReadonlySet<Stage> = new Set<Stage>(["b1", "approvedB1", "approvedA5"]);
+
+/**
+ * The one stage that's about the couple and not the authorities: a heart, an
+ * outline until they get there and filled from then on. Keep it the only one.
+ */
+const togetherStage: Stage = "arrived";
+
+/** A stage's circle. The visas' are bigger than the 24px of the rest; the negative margin keeps them centered on the line. */
+function circleClass(state: "done" | "here" | "ahead", visa: boolean, together: boolean, last: boolean) {
+  const size = !visa ? "size-6" : last ? "-m-1.5 size-9" : "-m-[3px] size-[30px]";
+  if (state === "done") return `${size} bg-teal-600 text-white`;
+  const halo = "shadow-[0_0_0_5px_var(--color-teal-100)]";
+  // Solid where there's an icon: the ring leaves no room for it.
+  if (state === "here") return `${size} ${halo} ${visa || together ? "bg-teal-600 text-white" : "bg-white ring-[5px] ring-teal-600 ring-inset"}`;
+  // An icon on the way is the line's gray, darker: its strokes are too thin to show in the same one.
+  return `${size} bg-white ring-2 ring-inset ${visa && last ? "text-teal-700 ring-teal-600" : "text-[#bdbab1] ring-line-200"}`;
+}
 
 /** Today's date where the user is, as `yyyy-mm-dd`, for the date inputs' limits. */
 function localToday() {
@@ -40,74 +63,132 @@ export function StageCard({
   stage: Stage;
   /** As saved, for the dialog to offer again. */
   dates: StageDates;
-  /** The dates as shown, worked out on the server: "Filed on 3 Aug 2026", "Interview on … · in 12 days". */
-  shown: Partial<Record<Stage, string>>;
+  /** The dates as shown, worked out on the server: `text` is "Filed on 3 Aug 2026", "Interview on … · waiting for a decision"; `day` the date alone; `note` what follows it. */
+  shown: Partial<Record<Stage, { text: string; day: string; note?: string }>>;
 }) {
   const current = track.indexOf(stage);
+  // One line across the card, never two rows: they read as two processes. From
+  // seven stages it's a wave, with the names above its peaks and below its dips:
+  // each has the width of two columns, and the line leads from one to the next.
+  const wave = track.length > 6;
+  // Eight or more need the card's full width, and are a list until then.
+  const long = track.length > 7;
 
   return (
-    <section className="rounded-card border border-line-200 bg-white p-5 sm:p-6">
-      <h2 className="text-lg font-semibold text-navy-900">{t.title}</h2>
-      <ol className="mt-4">
-        {track.map((s, i) => {
-          const done = i < current;
-          const here = i === current;
-          const last = i === track.length - 1;
-          const detail = i <= current ? shown[s] : null;
-          return (
-            <li key={s} aria-current={here ? "step" : undefined} className="relative flex gap-3 pb-4 last:pb-0">
-              {!last && (
-                <span
-                  aria-hidden
-                  className={`absolute start-[11px] top-6 bottom-0 w-0.5 ${done ? "bg-teal-600" : "bg-line-200"}`}
-                />
-              )}
-              <span
-                aria-hidden
-                className={`relative flex size-6 shrink-0 items-center justify-center rounded-full ${
-                  done
-                    ? "bg-teal-600 text-white"
-                    : here
-                      ? "bg-white ring-[5px] ring-teal-600 ring-inset"
-                      : "bg-white ring-2 ring-line-200 ring-inset"
+    <section data-track={long ? "long" : "short"} className="rounded-card border border-line-200 bg-white">
+      <div className="px-5 pt-5 pb-6 sm:px-6 sm:pt-6 across:pb-4">
+        <h2 className="font-display text-[22px] leading-tight font-semibold text-navy-900 sm:text-[26px]">{t.title}</h2>
+
+        {/* A list down the card on a phone, a line across it with room for it (the `across` variant in globals.css).
+            Across, the columns are equal and every name is centered on its circle, the first and last too. The wave's
+            rows are the names above, the line and the names below; each stage spans all three. */}
+        <ol
+          style={{ "--stages": track.length } as CSSProperties}
+          className={`mt-5 across:grid across:grid-cols-[repeat(var(--stages),minmax(0,1fr))] ${
+            wave ? "across:mt-7 across:mb-2 across:grid-rows-[auto_56px_auto] across:px-8" : "across:mt-10 across:mb-2"
+          }`}
+        >
+          {track.map((s, i) => {
+            const done = i < current;
+            const here = i === current;
+            const last = i === track.length - 1;
+            const date = i <= current ? shown[s] : null;
+            const peak = i % 2 === 1;
+            const visa = visaStages.has(s);
+            const together = s === togetherStage;
+            return (
+              <li
+                key={s}
+                aria-current={here ? "step" : undefined}
+                className={`relative flex gap-3 pb-4 last:pb-0 across:pb-0 across:text-center ${
+                  wave
+                    ? "across:row-span-3 across:grid across:grid-cols-[minmax(0,1fr)] across:grid-rows-subgrid across:gap-0"
+                    : "across:flex-col across:items-center across:gap-0 across:px-[5px]"
                 }`}
               >
-                {done && <Icon name="check" className="size-4" />}
-              </span>
-              <span className="min-w-0 pt-px">
-                {/* The pill wraps under a long stage name rather than squeezing it. */}
-                <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                {!last && (
                   <span
-                    className={`text-[15px] ${
-                      here ? "font-semibold text-navy-900" : done ? "text-navy-900" : "text-slate-500"
+                    aria-hidden
+                    className={`absolute start-[11px] top-6 bottom-0 w-0.5 ${
+                      wave
+                        ? "across:hidden"
+                        : "across:start-1/2 across:top-[11px] across:bottom-auto across:h-0.5 across:w-full"
+                    } ${done ? "bg-teal-600" : "bg-line-200"}`}
+                  />
+                )}
+                {/* From this circle's center to the next one's, stretched to the column's width. */}
+                {wave && !last && (
+                  <svg
+                    aria-hidden="true"
+                    focusable="false"
+                    viewBox="0 0 100 32"
+                    preserveAspectRatio="none"
+                    className={`flip-rtl relative start-1/2 col-start-1 row-start-2 h-8 w-full self-center overflow-visible fill-none down:hidden ${
+                      done ? "stroke-teal-600" : "stroke-line-200"
+                    }`}
+                  >
+                    <path
+                      d={peak ? "M0 0C50 0 50 32 100 32" : "M0 32C50 32 50 0 100 0"}
+                      strokeWidth="2"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  </svg>
+                )}
+                <span
+                  aria-hidden
+                  className={`relative flex shrink-0 items-center justify-center rounded-full ${circleClass(
+                    done ? "done" : here ? "here" : "ahead",
+                    visa,
+                    together,
+                    last,
+                  )} ${
+                    wave ? `across:col-start-1 across:row-start-2 across:justify-self-center ${peak ? "across:self-start" : "across:self-end"}` : ""
+                  }`}
+                >
+                  {visa ? (
+                    <Icon name="visa" className={last ? "size-5" : "size-4"} />
+                  ) : together ? (
+                    <Icon
+                      name="heart"
+                      className="size-3.5"
+                      {...(done || here ? { fill: "currentColor", strokeWidth: 1.2 } : { strokeWidth: 2 })}
+                    />
+                  ) : (
+                    done && <Icon name="check" className="size-4" />
+                  )}
+                </span>
+                <span
+                  className={`block min-w-0 pt-px ${
+                    wave
+                      ? `across:col-start-1 across:w-[min(200%-14px,150px)] across:justify-self-center ${
+                          peak ? "across:row-start-1 across:self-end across:pt-0 across:pb-3" : "across:row-start-3 across:pt-3"
+                        }`
+                      : "across:max-w-full across:pt-3"
+                  }`}
+                >
+                  <span
+                    className={`block text-[15px] across:text-sm across:text-balance ${
+                      here ? "font-semibold text-teal-700" : done ? "text-navy-900" : "text-slate-500"
                     }`}
                   >
                     {t.steps[s]}
                   </span>
-                  {here && (
-                    <span className="rounded-full bg-teal-100 px-2.5 py-0.5 text-xs font-semibold text-teal-700">
-                      {t.now}
-                    </span>
+                  {date && (
+                    <>
+                      <span className="mt-0.5 block text-sm text-slate-600 across:hidden">{date.text}</span>
+                      <span className="mt-0.5 block text-[13px] leading-[18px] text-slate-500 down:hidden">
+                        <span className="whitespace-nowrap">{date.day}</span>
+                        {date.note && <span className="block text-balance">{date.note}</span>}
+                      </span>
+                    </>
                   )}
                 </span>
-                {detail && <span className="mt-0.5 block text-sm text-slate-600">{detail}</span>}
-              </span>
-            </li>
-          );
-        })}
-      </ol>
-
-      <div className="mt-5 space-y-4 border-t border-line-200 pt-4">
-        <UpdateStage t={t} answers={answers} track={track} stage={stage} dates={dates} />
-        <p className="text-[15px] text-slate-700">
-          {t.ask.title}{" "}
-          {/* Inline, not flex: a flex link sits on the icon's baseline, not the text's. */}
-          <Link href="/chat" className="font-semibold whitespace-nowrap text-teal-700 underline-offset-4 hover:underline">
-            <Icon name="chat" className="me-1 inline-block size-4 align-[-0.15em]" />
-            {t.ask.action}
-          </Link>
-        </p>
+              </li>
+            );
+          })}
+        </ol>
       </div>
+      <UpdateStage t={t} answers={answers} track={track} stage={stage} dates={dates} />
     </section>
   );
 }
@@ -164,7 +245,13 @@ function UpdateStage({
 
   return (
     <>
-      <button type="button" onClick={open} className={secondaryButton}>
+      {/* The card's footer, all of it a button, with faint dots in its corner (globals.css). */}
+      <button
+        type="button"
+        onClick={open}
+        className={`footer-dots ${cardFooter}`}
+      >
+        <Icon name="pen" className="me-1.5 inline-block size-4 align-[-0.15em]" />
         {t.update}
       </button>
       <Dialog ref={dialog} title={t.dialogTitle} closeLabel={t.close}>

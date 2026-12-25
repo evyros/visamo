@@ -68,10 +68,11 @@ export default async function AdminUserPage({ params }: PageProps<"/admin/users/
   const login = (isIsraeli: boolean): Rows[number] => {
     const userId = people.find((p) => p.isIsraeli === isIsraeli)?.userId;
     const member = members.find((m) => m.id === userId);
-    if (!member) return { label: "Login", value: invite ? `Invited: ${invite.email}` : "Hasn’t joined" };
+    if (!member) return { label: "Login", value: invite ? `Invited: ${invite.email}` : "Hasn’t joined", wide: true };
     return {
       label: "Login",
       value: member.email,
+      wide: true,
       action:
         member.id === user.id ? undefined : (
           <Link href={`/users/${member.id}`} className="font-semibold text-teal-700 hover:underline">
@@ -83,16 +84,17 @@ export default async function AdminUserPage({ params }: PageProps<"/admin/users/
 
   const sections: DetailsSection[] = [
     {
+      icon: "heart",
       title: "The couple",
       rows: [
         ...relationshipRows(relationship, messages),
-        { label: "Misrad Hapnim branch", value: branch ? o.branches[branch] : "Not chosen yet" },
+        { label: "Misrad Hapnim branch", value: branch ? o.branches[branch] : "Not chosen yet", wide: true },
         { label: "Stage", value: [steps.steps[stage], waiting].filter(Boolean).join(" · ") },
-        ...(dates.length ? [{ label: "Dates", value: dates.join(" · ") }] : []),
+        ...(dates.length ? [{ label: "Dates", value: dates.join(" · "), wide: true }] : []),
       ],
     },
-    { title: `${israeli.name} (Israeli)`, rows: [login(true), ...israeliRows(israeli, messages)] },
-    { title: `${foreign.name} (foreign partner)`, rows: [login(false), ...foreignRows(foreign, messages)] },
+    { icon: "user", title: `${israeli.name} (Israeli)`, rows: [login(true), ...israeliRows(israeli, messages)] },
+    { icon: "user", title: `${foreign.name} (foreign partner)`, rows: [login(false), ...foreignRows(foreign, messages)] },
   ];
 
   return (

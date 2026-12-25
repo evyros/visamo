@@ -263,8 +263,9 @@ shown to users (`lib/knowledge/`).
   skrócony), not only the full one the guide asks for; for the status
   before the marriage (researched: the full marriage copy has a civil
   status field, art. 88; a transcription copies only what the foreign
-  certificate states, art. 37 supplementation can add it), whether a Cyprus
-  marriage certificate states each spouse's prior status, whether Misrad
+  certificate states, art. 37 supplementation can add it; a Cyprus marriage certificate in
+  English has a column for each spouse's prior status, by the Marriage Law's
+  Form D, not yet seen on a real one), whether Misrad
   Hapnim counts a Polish record made by transcription as a marriage
   certificate "from the partner's country" (§ד.2.ה), and how readily USCs
   supplement the status field; whether a USC posts a paper copy or certificate to Israel (gov.pl

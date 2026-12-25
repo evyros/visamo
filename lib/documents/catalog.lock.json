@@ -1,6 +1,6 @@
 {
-  "version": 63,
-  "fingerprint": "a47697857ad82ca5b57a4623f013f6a42735e541d096ac02b1d592c6a13fb8df",
+  "version": 64,
+  "fingerprint": "a26684fffc0ba13143bbaf97cbdcebc4e7d86f59fd77a2df026c99ebd2dc9e5c",
   "scenarios": {
     "marriedInCyprus": [
       "statusApplicationMarried",

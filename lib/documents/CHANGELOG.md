@@ -3,6 +3,28 @@
 Every change to what any couple's document list contains, newest first. The
 version is `CATALOG_VERSION` in `catalog.ts`; the format is in `CLAUDE.md`.
 
+## v64 — 2026-12-25
+
+**What changed:** New `CY` (Cyprus) entry for the marriage certificate in
+`issuers.ts` (`english: "onRequest"`), with its guide section and messages:
+the certificate from the municipality where they married, in English if they
+ask for it, a certified copy from the same municipality, and the apostille
+from the Ministry of Justice and Public Order, which many municipalities
+arrange.
+
+**Why:** a marriage in Cyprus got the general steps, which named no office
+and said to have a Greek or Turkish certificate translated by a notary,
+though couples can get it in English.
+
+**Source:** gov.cy, Ministry of Interior, Civil Marriages; gov.cy, Ministry
+of Justice and Public Order, Apostille (certified copies from the issuing
+authority); the Marriage Law 104(I)/2003, section 12(4) and Form D (Union of
+Cyprus Municipalities' unofficial translation). Municipalities arranging the
+apostille: couples' posts.
+
+**Lists that changed:** none (only the marriage certificate's steps, for
+couples who married in Cyprus).
+
 ## v63 — 2026-12-08
 
 **What changed:** New `ZA` (South Africa) entry for the marriage certificate

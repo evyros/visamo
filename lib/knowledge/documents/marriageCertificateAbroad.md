@@ -21,6 +21,15 @@ registered as married in Israel before you apply (below).
   Not every country recognizes them: check that the foreign partner's country
   does.
 
+### Cyprus
+
+The marriage certificate comes from the municipality where you married. Ask
+for it in English. If you need another copy, ask the same municipality for a
+certified copy: it can get the apostille too.
+
+The apostille comes from the Ministry of Justice and Public Order. Many
+municipalities can arrange it for you, so ask before the wedding.
+
 ### Denmark
 
 After a civil wedding, or one in a recognized faith community, the marriage

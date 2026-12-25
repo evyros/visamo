@@ -3090,6 +3090,12 @@
           }
         },
         "marriageCertificateAbroad": {
+          "CY": {
+            "office": "the municipality where you married",
+            "details": "The marriage certificate from the municipality where you married. Ask for it in English. If you need another copy, ask the same municipality for a certified copy: it can get the apostille too.",
+            "apostilleBy": "the Cypriot Ministry of Justice and Public Order",
+            "apostilleDetails": "Many municipalities can arrange it for you, so ask before the wedding."
+          },
           "DK": {
             "office": "the municipality where you married, or after a wedding in the Church of Denmark, the parish office",
             "details": "The marriage certificate (vielsesattest). After a civil wedding, or one in a recognized faith community, the municipality issues it in an international version, in Danish, English, German, French and Spanish. After a wedding in the Church of Denmark (folkekirken), ask the parish office for the Danish/English version.",

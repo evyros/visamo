@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { getAppDictionary, getAppLocale } from "@/i18n/app-locale";
 import type { Locale } from "@/i18n/config";
-import { branchNameParts, formatDay, regionName, todayInIsrael } from "@/i18n/format";
+import { branchNameParts, regionName } from "@/i18n/format";
 import { format, type Messages } from "@/i18n/messages";
 import { caseOptions } from "@/i18n/options";
 import type { BranchCode, CaseDetails } from "@/lib/case-options";
@@ -24,7 +24,8 @@ import {
 import { documentTitle } from "@/lib/documents/titles";
 import { countedEdits, recentEvents } from "@/lib/events";
 import { requireCase } from "@/lib/session";
-import { awaitingDecision, awaitingEntryPermit, trackOf, type DatedStage, type Stage } from "@/lib/stages";
+import { shownDates } from "@/lib/stage-dates";
+import { trackOf, type Stage } from "@/lib/stages";
 import { firstName } from "@/lib/welcome-email";
 import {
   ActivityCard,
@@ -69,26 +70,8 @@ export default async function FileOverviewPage() {
   const stage = row.stage as Stage;
   const branch = row.branch as BranchCode | null;
 
-  // Stage: each date entered, and at an appointment or interview that has passed,
-  // what they're waiting for: the decision after the interview, the entry permit
-  // after a first appointment that grants it.
-  const shown: Partial<Record<Stage, { text: string; day: string; note?: string }>> = {};
   const track = trackOf(details);
-  const today = todayInIsrael();
-  const waiting = awaitingDecision(stage, row.stageDates, today)
-    ? t.stage.awaitingDecision
-    : awaitingEntryPermit(stage, row.stageDates, today, track)
-      ? t.stage.awaitingEntryPermit
-      : null;
-  for (const [s, day] of Object.entries(row.stageDates) as [DatedStage, string][]) {
-    const date = formatDay(day, locale);
-    const note = (stage === s && waiting) || undefined;
-    shown[s] = {
-      text: [format(t.stage.dates[s].shown, { date }), note].filter(Boolean).join(" · "),
-      day: date,
-      note,
-    };
-  }
+  const { shown } = shownDates({ stage, dates: row.stageDates, track }, t.stage, locale);
 
   // Documents: counted by upload, or with Full file check, by where each stands, as on the documents page.
   const list = listOf(details);
@@ -171,11 +154,10 @@ export default async function FileOverviewPage() {
       <div className="mt-6 space-y-6">
         <StageCard
           t={t.stage}
-          answers={messages.app.stages}
           track={track}
           stage={stage}
-          dates={row.stageDates}
           shown={shown}
+          update={{ answers: messages.app.stages, dates: row.stageDates }}
         />
         <DocumentsCard
           title={t.documentsButton.title}

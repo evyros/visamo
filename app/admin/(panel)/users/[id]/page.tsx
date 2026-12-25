@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { formatDay, regionName, todayInIsrael } from "@/i18n/format";
+import { formatDay, regionName } from "@/i18n/format";
 import { format, loadMessages, type Messages } from "@/i18n/messages";
 import { requireAdmin } from "@/lib/admin";
 import { caseMembers, findUser } from "@/lib/admin-users";
 import { pendingInvite } from "@/lib/case";
 import { caseDetails } from "@/lib/case-documents";
 import type { PersonInput, RelationshipInput } from "@/lib/case-options";
-import { awaitingDecision, awaitingEntryPermit, isDated, trackOf, type Stage } from "@/lib/stages";
+import { shownDates } from "@/lib/stage-dates";
+import { isDated, trackOf, type Stage } from "@/lib/stages";
 import { formatDateTime, PageHeading } from "@/components/admin/admin-ui";
 import { DetailsCard, type DetailsSection } from "@/components/app/overview-cards";
+import { StageCard } from "@/components/app/stage-card";
 
 export async function generateMetadata({ params }: PageProps<"/admin/users/[id]">): Promise<Metadata> {
   const user = await findUser((await params).id);
@@ -53,12 +55,7 @@ export default async function AdminUserPage({ params }: PageProps<"/admin/users/
   const steps = messages.app.overview.stage;
   const stage = row.stage as Stage;
   const track = trackOf(details);
-  const today = todayInIsrael();
-  const waiting = awaitingDecision(stage, row.stageDates, today)
-    ? steps.awaitingDecision
-    : awaitingEntryPermit(stage, row.stageDates, today, track)
-      ? steps.awaitingEntryPermit
-      : null;
+  const { shown, waiting } = shownDates({ stage, dates: row.stageDates, track }, steps, "en");
   const dates = track.slice(0, track.indexOf(stage) + 1).flatMap((s) => {
     const day = isDated(s) && row.stageDates[s];
     return day ? [format(steps.dates[s].shown, { date: formatDay(day, "en") })] : [];
@@ -100,7 +97,9 @@ export default async function AdminUserPage({ params }: PageProps<"/admin/users/
   return (
     <div className="mx-auto w-full max-w-[1000px] px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
       <PageHeading title="Overview">Finished onboarding {formatDateTime(row.createdAt)}.</PageHeading>
-      <div className="mt-6">
+      <div className="mt-6 space-y-6">
+        {/* The couple's own stage card, without the button that moves the stage. */}
+        <StageCard t={steps} title="Where they are" track={track} stage={stage} shown={shown} />
         <DetailsCard
           title="Details"
           intro="Their onboarding answers, with any changes they made since."

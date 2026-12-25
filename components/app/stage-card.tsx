@@ -3,6 +3,7 @@
 import { useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { updateStage } from "@/app/(app)/(main)/file/actions";
 import type { Messages } from "@/i18n/messages";
+import type { ShownDates } from "@/lib/stage-dates";
 import { dateKind, isDated, type Stage, type StageDates } from "@/lib/stages";
 import { Icon } from "@/components/icons";
 import { Field, Notice, SubmitButton, describe, inputClass } from "./auth-ui";
@@ -49,22 +50,26 @@ function localToday() {
 
 export function StageCard({
   t,
-  answers,
+  title = t.title,
   track,
   stage,
-  dates,
   shown,
+  update,
 }: {
   t: Labels;
-  /** The dialog asks where they are now, so it offers the stages as answers, like onboarding. */
-  answers: StageAnswers;
+  /** Another title, for the admin. */
+  title?: string;
   /** The case's stages, in order. */
   track: Stage[];
   stage: Stage;
-  /** As saved, for the dialog to offer again. */
-  dates: StageDates;
-  /** The dates as shown, worked out on the server: `text` is "Filed on 3 Aug 2026", "Interview on … · waiting for a decision"; `day` the date alone; `note` what follows it. */
-  shown: Partial<Record<Stage, { text: string; day: string; note?: string }>>;
+  /** The dates as shown, worked out on the server. */
+  shown: ShownDates;
+  /**
+   * For the couple, the footer that moves the stage; the admin only looks. The
+   * dialog asks where they are now, so it offers the stages as answers, like
+   * onboarding, and the dates as saved.
+   */
+  update?: { answers: StageAnswers; dates: StageDates };
 }) {
   const current = track.indexOf(stage);
   // One line across the card, never two rows: they read as two processes. From
@@ -77,7 +82,7 @@ export function StageCard({
   return (
     <section data-track={long ? "long" : "short"} className="rounded-card border border-line-200 bg-white">
       <div className="px-5 pt-5 pb-6 sm:px-6 sm:pt-6 across:pb-4">
-        <h2 className="font-display text-[22px] leading-tight font-semibold text-navy-900 sm:text-[26px]">{t.title}</h2>
+        <h2 className="font-display text-[22px] leading-tight font-semibold text-navy-900 sm:text-[26px]">{title}</h2>
 
         {/* A list down the card on a phone, a line across it with room for it (the `across` variant in globals.css).
             Across, the columns are equal and every name is centered on its circle, the first and last too. The wave's
@@ -188,7 +193,7 @@ export function StageCard({
           })}
         </ol>
       </div>
-      <UpdateStage t={t} answers={answers} track={track} stage={stage} dates={dates} />
+      {update && <UpdateStage t={t} track={track} stage={stage} {...update} />}
     </section>
   );
 }

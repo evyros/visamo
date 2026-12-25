@@ -42,6 +42,7 @@ export default async function AdminUserLayout({ children, params }: LayoutProps<
           <SidebarNav
             label="User"
             items={[
+              { href: base, label: "Overview", icon: "compass" },
               { href: `${base}/documents`, label: "Documents", icon: "file", includeSubpages: true },
               { href: `${base}/chats`, label: "Chats", icon: "chat", includeSubpages: true },
               { href: `${base}/balance`, label: "Balance", icon: "receipt" },

@@ -1,4 +1,4 @@
-import { only, type Block, type Couple, type Item, type JourneyTexts } from "./types";
+import { only, type Block, type BranchWait, type Couple, type Item, type JourneyTexts } from "./types";
 
 /** The form of a word for this partner: masculine, feminine. */
 const by = (person: Couple["foreign"], male: string, female: string) => (person.female ? female : male);
@@ -43,6 +43,28 @@ const b1Gives = ({ foreign }: Couple): Block => ({
 const foreignWorkers = {
   q: "זו אותה ויזת ב/1 שעובדים זרים מקבלים?",
   a: "לא. עובדים זרים מקבלים ויזת ב/1 למעסיק אחד או לתחום אחד. בני זוג יכולים לעבוד בכל עבודה.",
+};
+
+/** The first answer at their branch: the part of the usual range that fits how busy it is. Null when that isn't known. */
+const branchWait = ({ branch, filed }: Couple): BranchWait | null => {
+  if (!branch || branch.load === "unknown") return null;
+  const title = `לשכת ${branch.name}`;
+  const average = "הממוצע בכל הלשכות הוא בערך חודשיים.";
+  switch (branch.load) {
+    case "lessBusy": {
+      const wait = "3 עד 6 שבועות";
+      return { load: branch.load, title, level: "לשכה פחות עמוסה", wait, text: `בדרך כלל מקבלים כאן תשובה אחרי ${wait}. ${average}` };
+    }
+    case "typical": {
+      const wait = "6 עד 8 שבועות";
+      return { load: branch.load, title, level: "לשכה בעומס בינוני", wait, text: `בדרך כלל מקבלים כאן תשובה אחרי ${wait}. ${average}` };
+    }
+    case "busier": {
+      const wait = "חודשיים עד 4 חודשים";
+      const advice = filed ? "" : " גם תיקון עולה כאן ביותר זמן, אז הגישו רק כשהכול מלא ומוכן.";
+      return { load: branch.load, title, level: "לשכה עמוסה", wait, text: `בדרך כלל מקבלים כאן תשובה אחרי ${wait}. ${average}${advice}` };
+    }
+  }
 };
 
 export const journeyHe: JourneyTexts = {
@@ -141,71 +163,75 @@ export const journeyHe: JourneyTexts = {
     ],
   }),
 
-  filed: (c) => ({
-    summary: "הלשכה עוברת על הבקשה שלכם ושולחת תשובה.",
-    fact: { icon: "clock", text: "בערך חודשיים" },
-    blocks: [
-      {
-        kind: "range",
-        title: "כמה זמן זה לוקח",
-        items: [
-          { title: "3 שבועות", text: "הלשכות המהירות" },
-          { title: "בערך חודשיים", text: "בממוצע" },
-          { title: "מעל 4 חודשים", text: "הלשכות האיטיות" },
-        ],
-      },
-      {
-        kind: "fork",
-        title: "התשובה היא אחת משתיים",
-        items: [
-          { icon: "clock", title: "פגישה ראשונה", text: "בדרך כלל כמה שבועות עד כמה חודשים קדימה" },
-          { icon: "file", title: "תיקונים או מסמכים חסרים", text: "יש לכם 45 יום לתקן או לשלוח את מה שביקשו" },
-        ],
-      },
-      c.start === "partnerAbroad"
-        ? {
-            kind: "note",
-            icon: "globe",
-            title: `מעכשיו, ${c.foreign.name} מחכה בחו"ל`,
-            text: `עד שניתן היתר הכניסה, סביר ${joined("ש", c.foreign)} ${by(c.foreign, "יסורב", "תסורב")} בכניסה לישראל, גם לביקור.`,
-          }
-        : c.noValidVisa
+  filed: (c) => {
+    const branch = branchWait(c);
+    return {
+      summary: "הלשכה עוברת על הבקשה שלכם ושולחת תשובה.",
+      fact: { icon: "clock", text: branch ? `בדרך כלל ${branch.wait}` : "בערך חודשיים" },
+      blocks: [
+        {
+          kind: "range",
+          title: "כמה זמן זה לוקח",
+          items: [
+            { title: "3 שבועות", text: "הלשכות המהירות" },
+            { title: "חודשיים", text: "בממוצע" },
+            { title: "4 חודשים", text: "הלשכות האיטיות" },
+          ],
+          ...(branch && { branch }),
+        },
+        {
+          kind: "fork",
+          title: "התשובה היא אחת משתיים",
+          items: [
+            { icon: "clock", title: "פגישה ראשונה", text: "בדרך כלל כמה שבועות עד כמה חודשים קדימה" },
+            { icon: "file", title: "תיקונים או מסמכים חסרים", text: "יש לכם 45 יום לתקן או לשלוח את מה שביקשו" },
+          ],
+        },
+        c.start === "partnerAbroad"
           ? {
               kind: "note",
-              icon: "info",
-              title: `${joined("ל", c.foreign)} אין ויזה בתוקף`,
-              text: "בפועל, זה לא משפיע על הזכאות לוויזה לבני זוג. אבל המשרד מראיין אתכם קודם, ובודק את התיק מקרוב יותר.",
+              icon: "globe",
+              title: `מעכשיו, ${c.foreign.name} מחכה בחו"ל`,
+              text: `עד שניתן היתר הכניסה, סביר ${joined("ש", c.foreign)} ${by(c.foreign, "יסורב", "תסורב")} בכניסה לישראל, גם לביקור.`,
             }
-          : {
-              kind: "note",
-              icon: "idCard",
-              title: `שמרו על הוויזה של ${c.foreign.name} בתוקף`,
-              text: "אם היא עומדת לפוג לפני ויזת ב/1 הראשונה, לכו ללשכה בשעות קבלת הקהל ובקשו הארכה.",
-            },
-      {
-        kind: "faq",
-        items: [
-          {
-            q: "מה אם לא שומעים כלום?",
-            a: "זה תלוי בעומס בלשכה שלכם, אז בחרו את הזמן הנכון לפנות אליה. התחילו במייל, עם השמות של שניכם, מספרי תעודת הזהות והדרכון, ומספר הפנייה. אם לא עונים, לכו ללשכה בשעות קבלת הקהל.",
-          },
-          c.start === "partnerAbroad"
+          : c.noValidVisa
             ? {
-                q: `${c.israeli.name} ${by(c.israeli, "יכול", "יכולה")} להיות בחו"ל בזמן ההמתנה?`,
-                a: "לא לאורך זמן. לא סביר שהמשרד יקדם את התיק כשהצד הישראלי בחו\"ל לאורך זמן.",
+                kind: "note",
+                icon: "info",
+                title: `${joined("ל", c.foreign)} אין ויזה בתוקף`,
+                text: "בפועל, זה לא משפיע על הזכאות לוויזה לבני זוג. אבל המשרד מראיין אתכם קודם, ובודק את התיק מקרוב יותר.",
               }
             : {
-                q: `${c.foreign.name} ${by(c.foreign, "יכול", "יכולה")} לצאת מישראל בזמן ההמתנה?`,
-                a: `כן, אבל בלי ויזה בתוקף לחזור איתה, לא ייתנו ${joined("ל", c.foreign)} להיכנס שוב עד שיינתן היתר כניסה.`,
+                kind: "note",
+                icon: "idCard",
+                title: `שמרו על הוויזה של ${c.foreign.name} בתוקף`,
+                text: "אם היא עומדת לפוג לפני ויזת ב/1 הראשונה, לכו ללשכה בשעות קבלת הקהל ובקשו הארכה.",
               },
-          {
-            q: "מה אם המשרד סוגר את התיק שלנו?",
-            a: "הוא שולח מכתב עם הסיבה, ויש לכם 21 יום להגיש השגה בכתב. שמרו את האישור על כל מסמך שאתם שולחים.",
-          },
-        ],
-      },
-    ],
-  }),
+        {
+          kind: "faq",
+          items: [
+            {
+              q: "מה אם לא שומעים כלום?",
+              a: "זה תלוי בעומס בלשכה שלכם, אז בחרו את הזמן הנכון לפנות אליה. התחילו במייל, עם השמות של שניכם, מספרי תעודת הזהות והדרכון, ומספר הפנייה. אם לא עונים, לכו ללשכה בשעות קבלת הקהל.",
+            },
+            c.start === "partnerAbroad"
+              ? {
+                  q: `${c.israeli.name} ${by(c.israeli, "יכול", "יכולה")} להיות בחו"ל בזמן ההמתנה?`,
+                  a: "לא לאורך זמן. לא סביר שהמשרד יקדם את התיק כשהצד הישראלי בחו\"ל לאורך זמן.",
+                }
+              : {
+                  q: `${c.foreign.name} ${by(c.foreign, "יכול", "יכולה")} לצאת מישראל בזמן ההמתנה?`,
+                  a: `כן, אבל בלי ויזה בתוקף לחזור איתה, לא ייתנו ${joined("ל", c.foreign)} להיכנס שוב עד שיינתן היתר כניסה.`,
+                },
+            {
+              q: "מה אם המשרד סוגר את התיק שלנו?",
+              a: "הוא שולח מכתב עם הסיבה, ויש לכם 21 יום להגיש השגה בכתב. שמרו את האישור על כל מסמך שאתם שולחים.",
+            },
+          ],
+        },
+      ],
+    };
+  },
 
   firstAppointment: (c) => {
     const alone = c.start === "partnerAbroad";

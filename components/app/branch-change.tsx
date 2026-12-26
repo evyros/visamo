@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { updateBranch } from "@/app/(app)/(main)/file/actions";
 import type { Messages } from "@/i18n/messages";
 import type { BranchCode } from "@/lib/case-options";
@@ -8,18 +8,23 @@ import { Field, Notice, Select, SubmitButton } from "./auth-ui";
 import { Dialog } from "./dialog";
 import type { Option } from "./onboarding-wizard";
 
-// Changing the case's Misrad Hapnim branch, from the details card. Not a details edit: the branch doesn't change the document list,
-// so changing it doesn't use one of the case's edits.
+// Changing the case's Misrad Hapnim branch from the details card, or choosing
+// it on the process page. Not a details edit: the branch doesn't change the
+// document list, so changing it doesn't use one of the case's edits.
 
-/** The Change link and its dialog, beside the branch in the details card. */
+/** The button and its dialog: a "Change" link beside the branch, unless `label` and `className` say otherwise. */
 export function BranchChange({
   t,
   branch,
   branches,
+  label = t.change,
+  className = "font-semibold text-teal-700 underline-offset-4 hover:underline",
 }: {
   t: Messages["app"]["overview"]["branch"];
   branch: BranchCode | null;
   branches: Option<BranchCode>[];
+  label?: ReactNode;
+  className?: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [chosen, setChosen] = useState<BranchCode | "">(branch ?? "");
@@ -44,9 +49,9 @@ export function BranchChange({
           setError(undefined);
           dialog.current?.showModal();
         }}
-        className="font-semibold text-teal-700 underline-offset-4 hover:underline"
+        className={className}
       >
-        {t.change}
+        {label}
       </button>
       <Dialog ref={dialog} title={t.dialogTitle} closeLabel={t.close}>
         <form noValidate onSubmit={onSubmit} className="space-y-5">

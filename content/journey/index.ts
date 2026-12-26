@@ -29,7 +29,7 @@ export function stageText(stage: Stage, couple: Couple, locale: Locale): StageTe
   return texts[locale][stage](couple);
 }
 
-export function coupleOf(details: CaseDetails): Couple {
+export function coupleOf(details: CaseDetails, { branch, filed }: Pick<Couple, "branch" | "filed">): Couple {
   const { relationship, israeli, foreign } = details;
   const { facts, countries } = profileOf({ relationship, people: [israeli, foreign] });
   const person = (p: CaseDetails["israeli"]) => ({ name: firstName(p.name) ?? p.name, female: p.gender === "female" });
@@ -47,6 +47,8 @@ export function coupleOf(details: CaseDetails): Couple {
         : "no",
     nativ: facts.foreignFromFormerUSSR,
     otherParent: facts.otherParentInvolved,
+    branch,
+    filed,
     israeli: person(israeli),
     foreign: person(foreign),
   };

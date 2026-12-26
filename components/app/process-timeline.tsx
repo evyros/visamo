@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import type { Block, StageText } from "@/content/journey/types";
+import type { Block, BranchWait, StageText } from "@/content/journey/types";
 import type { Messages } from "@/i18n/messages";
 import type { Stage } from "@/lib/stages";
 import { Icon, type IconName } from "@/components/icons";
@@ -34,12 +34,15 @@ export function ProcessTimeline({
   t,
   stages,
   branch,
+  chooseBranch,
   update,
 }: {
   t: Labels;
   stages: TimelineStage[];
   /** Their branch, as it's shown, or null while it isn't chosen. */
   branch: string | null;
+  /** The button that opens the branches, for while it isn't chosen. */
+  chooseBranch: ReactNode;
   /** The button that moves the stage, at the end of the current one's details. */
   update: ReactNode;
 }) {
@@ -132,7 +135,15 @@ export function ProcessTimeline({
                 >
                   <div className="px-5 py-[26px] md:p-8 xl:px-11 xl:py-10">
                     {s.text.blocks.map((block, k) => (
-                      <BlockView key={k} block={block} first={k === 0} t={t} branch={branch} date={s.date} />
+                      <BlockView
+                        key={k}
+                        block={block}
+                        first={k === 0}
+                        t={t}
+                        branch={branch}
+                        chooseBranch={chooseBranch}
+                        date={s.date}
+                      />
                     ))}
                   </div>
                   {/* The card's footer, like the overview's stage card. */}
@@ -234,17 +245,89 @@ function Medallion({
 
 // ── The parts of an open stage ──────────────────────────────────────────────
 
+type BranchLook = {
+  /** Its part of the scale. */
+  bar: string;
+  /** The marks the bar lies over, which it hides. */
+  covers: number[];
+  /** The label over the bar. */
+  tag: string;
+  tagFill: string;
+  /** The icon's circle. */
+  badge: string;
+  text: string;
+};
+
+/** A branch's part of the wait's scale and its color, by how busy it is: the branches page's colors, with an amber dark enough to read. */
+const branchLook: Record<BranchWait["load"], BranchLook> = {
+  lessBusy: {
+    bar: "start-[14%] end-[70%] bg-teal-600",
+    covers: [0],
+    tag: "start-[22%]",
+    tagFill: "bg-teal-600",
+    badge: "bg-teal-100 text-teal-700",
+    text: "text-teal-700",
+  },
+  typical: {
+    bar: "start-[30%] end-[55%] bg-slate-500",
+    covers: [1],
+    tag: "start-[37.5%]",
+    tagFill: "bg-slate-500",
+    badge: "bg-slate-100 text-slate-600",
+    text: "text-slate-600",
+  },
+  busier: {
+    bar: "start-[45%] end-[17%] bg-amber-500",
+    covers: [1, 2],
+    tag: "start-[64%]",
+    tagFill: "bg-[#96611a]",
+    badge: "bg-amber-100 text-[#96611a]",
+    text: "text-[#96611a]",
+  },
+};
+
+/** The branch's name and how busy it is, over how long the wait is there. */
+function BranchHead({ branch: { load, title, level, text, wait } }: { branch: BranchWait }) {
+  const at = text.indexOf(wait);
+  return (
+    <>
+      <div className="flex items-center gap-3.5">
+        <span
+          aria-hidden
+          className={`inline-flex size-[52px] shrink-0 items-center justify-center rounded-full ${branchLook[load].badge}`}
+        >
+          <Icon name="building" className="size-[27px]" />
+        </span>
+        <div className="min-w-0">
+          <h3 className="font-display text-2xl leading-[30px] font-semibold text-balance text-navy-900 md:text-[27px] md:leading-8">
+            {/* A dash or slash stays with the word before it. */}
+            {title.replace(/ (?=[/–-] )/g, "\u00a0")}
+          </h3>
+          <p className={`font-medium ${branchLook[load].text}`}>{level}</p>
+        </div>
+      </div>
+      <p className="mt-[18px] text-pretty">
+        {text.slice(0, at)}
+        <strong className="font-semibold text-navy-900">{wait}</strong>
+        {text.slice(at + wait.length)}
+      </p>
+    </>
+  );
+}
+
 function BlockView({
   block,
   first,
   t,
   branch,
+  chooseBranch,
   date,
 }: {
   block: Block;
   first: boolean;
   t: Labels;
   branch: string | null;
+  chooseBranch: ReactNode;
   date?: TimelineStage["date"];
 }) {
   const section = (title: string, children: ReactNode) => (
@@ -346,32 +429,62 @@ function BlockView({
     case "range": {
       // The shortest, the usual and the longest wait, about to scale.
       const at = ["start-[14%]", "start-[45%]", "start-[83%]"];
-      return section(
-        block.title,
-        <div className="relative mt-7 h-[104px] md:h-24">
+      const look = block.branch && branchLook[block.branch.load];
+      const scale = (
+        <div className={`relative h-[94px] md:h-24 ${look ? "mt-[62px]" : "mt-7"}`}>
           <div aria-hidden className="absolute inset-x-0 top-[9px] border-t-4 border-dotted border-[#cfe0dc]" />
-          <div aria-hidden className="absolute start-[14%] end-[17%] top-[9px] h-1 bg-teal-600" />
+          <div aria-hidden className={`absolute start-[14%] end-[17%] top-[9px] h-1 ${look ? "bg-[#cfe0dc]" : "bg-teal-600"}`} />
+          {look && (
+            <>
+              <div aria-hidden className={`absolute top-1 h-3.5 rounded-full ${look.bar}`} />
+              <p aria-hidden className={`absolute -top-[39px] flex w-0 justify-center ${look.tag}`}>
+                <span className={`rounded-full px-[13px] py-1 text-[15px] leading-5 font-semibold whitespace-nowrap text-white ${look.tagFill}`}>
+                  {t.yourBranch}
+                </span>
+                <span className={`absolute -bottom-1 size-2.5 rotate-45 ${look.tagFill}`} />
+              </p>
+            </>
+          )}
           <ul>
             {block.items.map((item, i) => (
               <li key={item.title} className={`absolute top-0 ${at[i]}`}>
-                <span
-                  aria-hidden
-                  className={`absolute rounded-full ${
-                    i === 1
-                      ? "-start-[13px] -top-0.5 size-[26px] bg-teal-600 shadow-[0_0_0_6px_var(--color-teal-100)]"
-                      : "-start-2 top-[3px] size-4 border-[3px] border-teal-600 bg-white"
-                  }`}
-                />
+                {!look?.covers.includes(i) && (
+                  <span
+                    aria-hidden
+                    className={`absolute rounded-full ${
+                      look
+                        ? "-start-[7px] top-1 size-3.5 border-[3px] border-[#a9c9c3] bg-white"
+                        : i === 1
+                          ? "-start-[13px] -top-0.5 size-[26px] bg-teal-600 shadow-[0_0_0_6px_var(--color-teal-100)]"
+                          : "-start-2 top-[3px] size-4 border-[3px] border-teal-600 bg-white"
+                    }`}
+                  />
+                )}
                 <span className="absolute -start-[46px] top-9 w-[92px] text-center text-sm leading-[19px] md:-start-[90px] md:w-[180px] md:text-[15px] md:leading-[23px]">
                   <span className="block text-[15px] leading-5 font-semibold text-navy-900 md:text-[17px] md:leading-6">
                     {item.title}
                   </span>
-                  <span className="text-slate-500">{item.text}</span>
+                  <span className="text-slate-500 max-[359px]:text-xs">{item.text}</span>
                 </span>
               </li>
             ))}
           </ul>
-        </div>,
+        </div>
+      );
+      if (block.branch) {
+        return (
+          <section className={first ? "" : "mt-9 md:mt-11"}>
+            <BranchHead branch={block.branch} />
+            {scale}
+          </section>
+        );
+      }
+      return section(
+        block.title,
+        <>
+          {scale}
+          {!branch && <div className="mt-6 md:mt-3">{chooseBranch}</div>}
+        </>,
       );
     }
 

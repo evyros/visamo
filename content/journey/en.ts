@@ -1,4 +1,4 @@
-import { only, type Block, type Couple, type Item, type JourneyTexts } from "./types";
+import { only, type Block, type BranchWait, type Couple, type Item, type JourneyTexts } from "./types";
 
 const permanentEnd = (c: Couple) =>
   c.permanentResident || !c.married || c.sameSex ? "Permanent residency" : "Permanent status";
@@ -39,6 +39,28 @@ const b1Gives = ({ foreign }: Couple): Block => ({
 const foreignWorkers = {
   q: "Is it the same B/1 that foreign workers get?",
   a: "No. Foreign workers get a B/1 for one employer or field. Partners can do any work.",
+};
+
+/** The first answer at their branch: the part of the usual range that fits how busy it is. Null when that isn't known. */
+const branchWait = ({ branch, filed }: Couple): BranchWait | null => {
+  if (!branch || branch.load === "unknown") return null;
+  const title = `${branch.name} branch`;
+  const average = "The average at all branches is about 2 months.";
+  switch (branch.load) {
+    case "lessBusy": {
+      const wait = "3 to 6 weeks";
+      return { load: branch.load, title, level: "Less busy branch", wait, text: `An answer here usually takes ${wait}. ${average}` };
+    }
+    case "typical": {
+      const wait = "6 to 8 weeks";
+      return { load: branch.load, title, level: "Moderately busy branch", wait, text: `An answer here usually takes ${wait}. ${average}` };
+    }
+    case "busier": {
+      const wait = "2 to 4 months";
+      const advice = filed ? "" : " A correction costs more time here too, so file only when everything is complete.";
+      return { load: branch.load, title, level: "Busy branch", wait, text: `An answer here usually takes ${wait}. ${average}${advice}` };
+    }
+  }
 };
 
 export const journeyEn: JourneyTexts = {
@@ -138,71 +160,75 @@ export const journeyEn: JourneyTexts = {
     ],
   }),
 
-  filed: (c) => ({
-    summary: "The branch goes over your application and sends you an answer.",
-    fact: { icon: "clock", text: "About 2 months" },
-    blocks: [
-      {
-        kind: "range",
-        title: "How long it takes",
-        items: [
-          { title: "3 weeks", text: "The fastest branches" },
-          { title: "About 2 months", text: "On average" },
-          { title: "Over 4 months", text: "The slowest branches" },
-        ],
-      },
-      {
-        kind: "fork",
-        title: "The answer is one of two",
-        items: [
-          { icon: "clock", title: "A first appointment", text: "Usually a few weeks to a few months ahead" },
-          { icon: "file", title: "Corrections or missing documents", text: "You have 45 days to fix or send what they ask for" },
-        ],
-      },
-      c.start === "partnerAbroad"
-        ? {
-            kind: "note",
-            icon: "globe",
-            title: `${c.foreign.name} waits abroad from now on`,
-            text: `Until the entry permit is granted, ${c.foreign.name} is likely to be refused entry to Israel, even for a visit.`,
-          }
-        : c.noValidVisa
+  filed: (c) => {
+    const branch = branchWait(c);
+    return {
+      summary: "The branch goes over your application and sends you an answer.",
+      fact: { icon: "clock", text: branch ? `Usually ${branch.wait}` : "About 2 months" },
+      blocks: [
+        {
+          kind: "range",
+          title: "How long it takes",
+          items: [
+            { title: "3 weeks", text: "The fastest branches" },
+            { title: "2 months", text: "On average" },
+            { title: "4 months", text: "The slowest branches" },
+          ],
+          ...(branch && { branch }),
+        },
+        {
+          kind: "fork",
+          title: "The answer is one of two",
+          items: [
+            { icon: "clock", title: "A first appointment", text: "Usually a few weeks to a few months ahead" },
+            { icon: "file", title: "Corrections or missing documents", text: "You have 45 days to fix or send what they ask for" },
+          ],
+        },
+        c.start === "partnerAbroad"
           ? {
               kind: "note",
-              icon: "info",
-              title: `${c.foreign.name} has no valid visa`,
-              text: "In practice, this doesn't affect eligibility for the partner visa. But the office interviews you first, and looks at the file more closely.",
+              icon: "globe",
+              title: `${c.foreign.name} waits abroad from now on`,
+              text: `Until the entry permit is granted, ${c.foreign.name} is likely to be refused entry to Israel, even for a visit.`,
             }
-          : {
-              kind: "note",
-              icon: "idCard",
-              title: `Keep ${c.foreign.name}'s visa valid`,
-              text: "If it's about to expire before the first B/1, go to the branch's walk-in hours and ask for an extension.",
-            },
-      {
-        kind: "faq",
-        items: [
-          {
-            q: "What if we hear nothing?",
-            a: "It depends on how busy your branch is, so choose the right time to contact it. Start with an email, with both your names, your ID and passport numbers, and the reference number. If they don't answer, go in person at the walk-in hours.",
-          },
-          c.start === "partnerAbroad"
+          : c.noValidVisa
             ? {
-                q: `Can ${c.israeli.name} be abroad while we wait?`,
-                a: "Not for long. The office is unlikely to move the file forward while the Israeli partner is abroad for long.",
+                kind: "note",
+                icon: "info",
+                title: `${c.foreign.name} has no valid visa`,
+                text: "In practice, this doesn't affect eligibility for the partner visa. But the office interviews you first, and looks at the file more closely.",
               }
             : {
-                q: `Can ${c.foreign.name} leave Israel while we wait?`,
-                a: `Yes, but without a valid visa to return on, ${c.foreign.name} won't be let back in until an entry permit is granted.`,
+                kind: "note",
+                icon: "idCard",
+                title: `Keep ${c.foreign.name}'s visa valid`,
+                text: "If it's about to expire before the first B/1, go to the branch's walk-in hours and ask for an extension.",
               },
-          {
-            q: "What if the office closes our file?",
-            a: "It sends a letter saying why, and you have 21 days to object in writing. Keep the confirmation of every document you send.",
-          },
-        ],
-      },
-    ],
-  }),
+        {
+          kind: "faq",
+          items: [
+            {
+              q: "What if we hear nothing?",
+              a: "It depends on how busy your branch is, so choose the right time to contact it. Start with an email, with both your names, your ID and passport numbers, and the reference number. If they don't answer, go in person at the walk-in hours.",
+            },
+            c.start === "partnerAbroad"
+              ? {
+                  q: `Can ${c.israeli.name} be abroad while we wait?`,
+                  a: "Not for long. The office is unlikely to move the file forward while the Israeli partner is abroad for long.",
+                }
+              : {
+                  q: `Can ${c.foreign.name} leave Israel while we wait?`,
+                  a: `Yes, but without a valid visa to return on, ${c.foreign.name} won't be let back in until an entry permit is granted.`,
+                },
+            {
+              q: "What if the office closes our file?",
+              a: "It sends a letter saying why, and you have 21 days to object in writing. Keep the confirmation of every document you send.",
+            },
+          ],
+        },
+      ],
+    };
+  },
 
   firstAppointment: (c) => {
     const alone = c.start === "partnerAbroad";

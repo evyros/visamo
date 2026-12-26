@@ -1,9 +1,10 @@
 import type { BranchCode } from "./case-options";
 
-// How busy each Misrad Hapnim branch is, so the chat can place a couple's
-// waits within the ranges the knowledge base gives ("from 3 weeks to more
-// than 4 months depending on the branch", lib/knowledge/process.md): toward
-// the short end at a less busy branch, the long end at a busier one.
+// How busy each Misrad Hapnim branch is, so the chat and the "Your process"
+// page (branchWait in content/journey) can place a couple's waits within the
+// ranges the knowledge base gives ("from 3 weeks to more than 4 months
+// depending on the branch", lib/knowledge/process.md): toward the short end at
+// a less busy branch, the long end at a busier one.
 //
 // From couples' reports in the AIC Facebook group, April to October 2026
 // (collect/experiences: the busy index in aggregate.mjs, which weighs reports

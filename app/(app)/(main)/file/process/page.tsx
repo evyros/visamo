@@ -3,13 +3,21 @@ import { coupleOf, stageText } from "@/content/journey";
 import { getAppDictionary, getAppLocale } from "@/i18n/app-locale";
 import { branchNameParts, calendarPage, formatDaysAhead, todayInIsrael } from "@/i18n/format";
 import { format } from "@/i18n/messages";
+import { caseOptions } from "@/i18n/options";
+import { branchLoad } from "@/lib/branch-load";
 import { caseDetails } from "@/lib/case-documents";
 import { requireCase } from "@/lib/session";
 import { shownDates } from "@/lib/stage-dates";
 import { dateKind, isDated, trackOf, type Stage } from "@/lib/stages";
+import { BranchChange } from "@/components/app/branch-change";
 import { AskChatFooter, hereId, ProcessTimeline, type TimelineStage } from "@/components/app/process-timeline";
 import { ScrollTo } from "@/components/app/scroll-to";
 import { UpdateStage } from "@/components/app/update-stage";
+import { Icon } from "@/components/icons";
+
+/** The timeline's two buttons: updating the stage, and choosing a branch. */
+const buttonLook =
+  "rounded-[10px] border border-[#cfe0dc] bg-white px-[18px] py-2 text-[15px] font-semibold text-teal-700 transition-colors hover:border-teal-600";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getAppDictionary()).app.meta.process };
@@ -30,7 +38,12 @@ export default async function ProcessPage() {
   const stage = row.stage as Stage;
   const track = trackOf(details);
   const current = track.indexOf(stage);
-  const couple = coupleOf(details);
+  // Without the street, like on the overview: the area stays, as Jerusalem has a few.
+  const city = branch && branchNameParts(messages.app.onboarding.branches[branch]).city;
+  const couple = coupleOf(details, {
+    branch: branch && city ? { name: city, load: branchLoad[branch] } : null,
+    filed: current >= track.indexOf("filed"),
+  });
   const { shown } = shownDates({ stage, dates: row.stageDates, track }, labels, locale);
   const today = todayInIsrael();
 
@@ -64,8 +77,21 @@ export default async function ProcessPage() {
       <ProcessTimeline
         t={t}
         stages={stages}
-        // Without the street, like on the overview.
-        branch={branch && format(t.branch, { city: branchNameParts(messages.app.onboarding.branches[branch]).city })}
+        branch={city && format(t.branch, { city })}
+        chooseBranch={
+          <BranchChange
+            t={messages.app.overview.branch}
+            branch={branch}
+            branches={caseOptions(locale, messages.app.onboarding).branches}
+            label={
+              <>
+                <Icon name="building" className="size-5 shrink-0" />
+                {t.chooseBranch}
+              </>
+            }
+            className={`inline-flex items-center gap-2.5 text-start ${buttonLook}`}
+          />
+        }
         update={
           <UpdateStage
             t={labels}
@@ -73,7 +99,7 @@ export default async function ProcessPage() {
             track={track}
             stage={stage}
             dates={row.stageDates}
-            className="shrink-0 rounded-[10px] border border-[#cfe0dc] bg-white px-[18px] py-2 text-[15px] font-semibold text-teal-700 transition-colors hover:border-teal-600"
+            className={`shrink-0 ${buttonLook}`}
           />
         }
       />

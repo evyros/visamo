@@ -28,9 +28,15 @@ for (const [married, marriedOutsideIsrael] of [[true, false], [true, true], [fal
                   visaExempt,
                   nativ,
                   otherParent,
+                  branch: null,
+                  filed: false,
                   israeli: { name: "Dana", female: israeliFemale },
                   foreign: { name: "Alex", female: foreignFemale },
                 });
+
+// Their branch only changes the wait for the first answer, so one couple is enough for it.
+for (const load of ["lessBusy", "typical", "busier", "unknown"] as const)
+  for (const filed of yesNo) couples.push({ ...couples[0], branch: { name: "Haifa", load }, filed });
 
 const stages = Object.keys(journeyEn) as Stage[];
 
@@ -84,6 +90,7 @@ function shape(block: Block) {
     case "fork":
       return [block.kind, ...block.items.map((item) => `${item.icon}${item.text ? "+" : ""}`)];
     case "range":
+      return [block.kind, block.items.length, block.branch?.load];
     case "faq":
       return [block.kind, block.items.length];
     case "road":
@@ -116,6 +123,16 @@ describe("both languages", () => {
 
   it("put a hyphen between a Hebrew prefix and a name in Latin letters", () => {
     for (const couple of couples) expect(JSON.stringify(journey("he", couple))).not.toMatch(/[א-ת][A-Za-z]/);
+  });
+
+  it("have the branch's wait in its text, where it stands out", () => {
+    for (const couple of couples) {
+      for (const locale of ["en", "he"] as const) {
+        for (const block of journey(locale, couple).flatMap((text) => text.blocks)) {
+          if (block.kind === "range" && block.branch) expect(block.branch.text).toContain(block.branch.wait);
+        }
+      }
+    }
   });
 
   it("never show a missing value", () => {

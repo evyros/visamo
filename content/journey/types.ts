@@ -1,4 +1,5 @@
 import type { IconName } from "@/components/icons";
+import type { BranchLoad } from "@/lib/branch-load";
 import type { Stage } from "@/lib/stages";
 
 // The app's "Your process" page (/file/process): what happens at each of a
@@ -27,9 +28,25 @@ export type Couple = {
   nativ: boolean;
   /** Children are moving, and the ministry has to hear from their other parent. */
   otherParent: boolean;
+  /** Their branch's name and how busy it is, or null while it isn't chosen. */
+  branch: { name: string; load: BranchLoad } | null;
+  /** The application is in: too late for advice on filing it. */
+  filed: boolean;
   /** First names, and the genders Hebrew needs. */
   israeli: { name: string; female: boolean };
   foreign: { name: string; female: boolean };
+};
+
+/** How long a wait is at the couple's branch, by how busy the branch is. */
+export type BranchWait = {
+  load: Exclude<BranchLoad, "unknown">;
+  /** The branch, as the title. */
+  title: string;
+  /** How busy it is, in a few words. */
+  level: string;
+  /** Contains `wait`, which stands out in it. */
+  text: string;
+  wait: string;
 };
 
 export type Item = { icon: IconName; title: string; text?: string };
@@ -46,8 +63,8 @@ export type Block =
   | { kind: "steps"; title: string; items: Item[] }
   /** The two ways it can go: the good one first. */
   | { kind: "fork"; title: string; items: [Item, Item] }
-  /** How long a wait is: the shortest, the usual and the longest. */
-  | { kind: "range"; title: string; items: { title: string; text: string }[] }
+  /** How long a wait is: the shortest, the usual and the longest. `branch`: with their branch's part of it, in place of the title. */
+  | { kind: "range"; title: string; items: { title: string; text: string }[]; branch?: BranchWait }
   /** The years ahead, each part as wide as it's long, up to permanent status. */
   | { kind: "road"; title: string; parts: { label: string; years: number }[]; end: string; text: string }
   /** `ask`: with a link to the chat under it. */

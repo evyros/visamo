@@ -1,29 +1,18 @@
-"use client";
-
-import { useRef, useState, type CSSProperties, type FormEvent } from "react";
-import { updateStage } from "@/app/(app)/(main)/file/actions";
+import Link from "next/link";
+import type { CSSProperties } from "react";
 import type { Messages } from "@/i18n/messages";
 import type { ShownDates } from "@/lib/stage-dates";
-import { dateKind, isDated, type Stage, type StageDates } from "@/lib/stages";
+import type { Stage } from "@/lib/stages";
 import { Icon } from "@/components/icons";
 import { StageMark } from "@/components/stage-mark";
-import { Field, Notice, SubmitButton, describe, inputClass } from "./auth-ui";
 import { cardFooter } from "./card-edit";
-import { Dialog } from "./dialog";
-import { Choices, type StageAnswers } from "./onboarding-wizard";
+import { hereId } from "./process-timeline";
 
 // Where the couple is in the process: their track's stages in order
-// (lib/stages.ts), and a dialog to move to any of them, forward or back. The
-// couple reports it; nobody else knows. Moving to a stage with a date
-// (stageDefinitions) asks for it.
+// (lib/stages.ts), and a link to the process page, which explains each one and
+// is where they update their stage (update-stage.tsx).
 
 type Labels = Messages["app"]["overview"]["stage"];
-
-/** Today's date where the user is, as `yyyy-mm-dd`, for the date inputs' limits. */
-function localToday() {
-  const now = new Date();
-  return new Date(now.getTime() - now.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
-}
 
 export function StageCard({
   t,
@@ -31,7 +20,7 @@ export function StageCard({
   track,
   stage,
   shown,
-  update,
+  linked = false,
 }: {
   t: Labels;
   /** Another title, for the admin. */
@@ -41,12 +30,8 @@ export function StageCard({
   stage: Stage;
   /** The dates as shown, worked out on the server. */
   shown: ShownDates;
-  /**
-   * For the couple, the footer that moves the stage; the admin only looks. The
-   * dialog asks where they are now, so it offers the stages as answers, like
-   * onboarding, and the dates as saved.
-   */
-  update?: { answers: StageAnswers; dates: StageDates };
+  /** With the link to the process page, for the couple; the admin only looks. */
+  linked?: boolean;
 }) {
   const current = track.indexOf(stage);
   // One line across the card, never two rows: they read as two processes. From
@@ -157,112 +142,13 @@ export function StageCard({
           })}
         </ol>
       </div>
-      {update && <UpdateStage t={t} track={track} stage={stage} {...update} />}
+      {/* The footer, with faint dots in its corner (globals.css). It opens at their stage, except the first, already in view. */}
+      {linked && (
+        <Link href={current > 0 ? `/file/process#${hereId}` : "/file/process"} className={`footer-dots ${cardFooter}`}>
+          {t.process}
+          <Icon name="arrow" className="ms-1.5 inline-block size-4 align-[-0.15em]" />
+        </Link>
+      )}
     </section>
-  );
-}
-
-function UpdateStage({
-  t,
-  answers,
-  track,
-  stage,
-  dates,
-}: {
-  t: Labels;
-  answers: StageAnswers;
-  track: Stage[];
-  stage: Stage;
-  dates: StageDates;
-}) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [chosen, setChosen] = useState<Stage>(stage);
-  const [day, setDay] = useState("");
-  const [error, setError] = useState<string>();
-  const [pending, setPending] = useState(false);
-
-  const dated = isDated(chosen) ? chosen : null;
-  const scheduled = !!dated && dateKind(dated) === "scheduled";
-  // A date saved for that stage before comes back.
-  const savedDate = (s: Stage) => (isDated(s) && dates[s]) || "";
-
-  function open() {
-    setChosen(stage);
-    setDay(savedDate(stage));
-    setError(undefined);
-    dialog.current?.showModal();
-  }
-
-  function choose(next: Stage) {
-    setChosen(next);
-    setDay(savedDate(next));
-    setError(undefined);
-  }
-
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (scheduled && !day) {
-      setError(t.errors.dateRequired);
-      return;
-    }
-    setPending(true);
-    const result = await updateStage(chosen, dated ? day || null : null);
-    setPending(false);
-    if (result.error) setError(t.errors[result.error]);
-    else dialog.current?.close();
-  }
-
-  return (
-    <>
-      {/* The card's footer, all of it a button, with faint dots in its corner (globals.css). */}
-      <button
-        type="button"
-        onClick={open}
-        className={`footer-dots ${cardFooter}`}
-      >
-        <Icon name="pen" className="me-1.5 inline-block size-4 align-[-0.15em]" />
-        {t.update}
-      </button>
-      <Dialog ref={dialog} title={t.dialogTitle} closeLabel={t.close}>
-        <form noValidate onSubmit={onSubmit} className="space-y-5">
-          <Choices
-            id="stage"
-            legend={<span className="sr-only">{t.dialogTitle}</span>}
-            options={track.map((s) => ({ value: s, label: answers[s] }))}
-            value={chosen}
-            onChange={choose}
-          />
-          {dated && (
-            <Field id="stageDate" label={t.dates[dated].label} hint={scheduled ? undefined : t.pastHint} error={error}>
-              <input
-                id="stageDate"
-                type="date"
-                value={day}
-                max={scheduled ? undefined : localToday()}
-                onChange={(e) => {
-                  setDay(e.target.value);
-                  setError(undefined);
-                }}
-                className={inputClass}
-                {...describe("stageDate", error, !scheduled)}
-              />
-            </Field>
-          )}
-          {!dated && error && <Notice>{error}</Notice>}
-          <div className="flex flex-wrap items-center gap-3">
-            <SubmitButton pending={pending} pendingLabel={t.saving} className="sm:w-auto">
-              {t.save}
-            </SubmitButton>
-            <button
-              type="button"
-              onClick={() => dialog.current?.close()}
-              className="px-3 text-[15px] font-semibold text-slate-600 hover:underline"
-            >
-              {t.cancel}
-            </button>
-          </div>
-        </form>
-      </Dialog>
-    </>
   );
 }

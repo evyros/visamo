@@ -8,9 +8,9 @@ you start at the consulate instead, and file online after you arrive (see
 
 ## Before you file
 
-- **Get the documents from abroad first.** They take the longest, and some
-  branches reject an application that's missing them instead of giving you
-  time to complete it. Apply when the file is complete.
+- **Get the documents from abroad first.** They take the longest. Apply when
+  the file is complete: an incorrect document, or even a missing detail, can
+  delay your file by weeks and months.
 - **Documents with a time limit,** like the police certificate (issued in
   the last 6 months), are counted to the day you file the online form. Get
   them close enough to filing that they're valid on that day.
@@ -100,6 +100,10 @@ fix the problem in your file, or take the documents on paper.
   police certificate issued in the last 6 months, stays good for your file,
   even if the appointment or the interview is months later. You don't need
   to renew it.
+  - **The exception: center of life documents** (מרכז חיים), such as utility
+    bills, payslips and bank statements. They have to be recent on the day of
+    the first appointment, so bring new ones from the months since you filed:
+    see [first-appointment.md](first-appointment.md).
 - **The Israeli partner should be in Israel.** The office is unlikely to move
   the file forward while the Israeli partner is abroad for long.
 

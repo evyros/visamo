@@ -16,8 +16,8 @@ function StageCardSkeleton() {
         </div>
         <Bone className="mt-20 h-3 w-full max-md:hidden" />
       </div>
-      <div className="flex h-[51px] items-center justify-center border-t border-line-200">
-        <Bone className="h-4 w-28" />
+      <div className="flex h-[53px] items-center justify-center border-t border-line-200">
+        <Bone className="h-4 w-32" />
       </div>
     </div>
   );

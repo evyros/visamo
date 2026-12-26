@@ -23,10 +23,10 @@ import {
 } from "@/lib/documents/progress";
 import { documentTitle } from "@/lib/documents/titles";
 import { countedEdits, recentEvents } from "@/lib/events";
+import { firstName } from "@/lib/first-name";
 import { requireCase } from "@/lib/session";
 import { shownDates } from "@/lib/stage-dates";
 import { trackOf, type Stage } from "@/lib/stages";
-import { firstName } from "@/lib/welcome-email";
 import {
   ActivityCard,
   AskChat,
@@ -157,7 +157,7 @@ export default async function FileOverviewPage() {
           track={track}
           stage={stage}
           shown={shown}
-          update={{ answers: messages.app.stages, dates: row.stageDates }}
+          linked
         />
         <DocumentsCard
           title={t.documentsButton.title}

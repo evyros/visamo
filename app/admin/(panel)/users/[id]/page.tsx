@@ -98,7 +98,7 @@ export default async function AdminUserPage({ params }: PageProps<"/admin/users/
     <div className="mx-auto w-full max-w-[1000px] px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
       <PageHeading title="Overview">Finished onboarding {formatDateTime(row.createdAt)}.</PageHeading>
       <div className="mt-6 space-y-6">
-        {/* The couple's own stage card, without the button that moves the stage. */}
+        {/* The couple's own stage card, without the link to their process page. */}
         <StageCard t={steps} title="Where they are" track={track} stage={stage} shown={shown} />
         <DetailsCard
           title="Details"

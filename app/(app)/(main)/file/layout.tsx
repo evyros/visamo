@@ -10,6 +10,7 @@ export default async function FileLayout({ children }: { children: ReactNode }) 
         label: t.app.file.nav,
         items: [
           { href: "/file", label: t.app.file.overview, icon: "compass" },
+          { href: "/file/process", label: t.app.file.process, icon: "path" },
           { href: "/file/documents", label: t.app.file.documents, icon: "file" },
         ],
       }}

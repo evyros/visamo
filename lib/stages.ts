@@ -19,7 +19,7 @@ type StageDefinition = {
    * they've been waiting; a scheduled one is required.
    */
   date?: "past" | "scheduled";
-  /** False for the stages onboarding doesn't offer: they're reached from the overview. */
+  /** False for the stages onboarding doesn't offer: they're reached from the process page. */
   onboarding?: false;
 };
 

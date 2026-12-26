@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { firstName, freeMessagesLeft } from "./welcome-email";
+import { firstName } from "./first-name";
+import { freeMessagesLeft } from "./welcome-email";
 
 describe("firstName", () => {
   it("takes the first word", () => {

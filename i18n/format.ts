@@ -80,6 +80,19 @@ export function formatDay(day: string, locale: Locale) {
   );
 }
 
+/** How far ahead a `yyyy-mm-dd` date is from `today`, e.g. "in 4 days" or "tomorrow". */
+export function formatDaysAhead(day: string, today: string, locale: Locale) {
+  const days = Math.round((Date.parse(day) - Date.parse(today)) / 86_400_000);
+  return new Intl.RelativeTimeFormat(locales[locale].intlLocale, { numeric: "auto" }).format(days, "day");
+}
+
+/** A `yyyy-mm-dd` date as a calendar page shows it: "30" and "Dec". */
+export function calendarPage(day: string, locale: Locale) {
+  const date = new Date(`${day}T00:00:00Z`);
+  const month = new Intl.DateTimeFormat(locales[locale].intlLocale, { month: "short", timeZone: "UTC" }).format(date);
+  return { day: String(date.getUTCDate()), month };
+}
+
 /** A moment, e.g. "3 Oct 2026, 14:00", in Israel time: the server runs in UTC, and the couples are in Israel. */
 export function formatDateTime(date: Date, locale: Locale) {
   return new Intl.DateTimeFormat(locales[locale].intlLocale, {

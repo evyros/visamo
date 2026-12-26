@@ -17,7 +17,7 @@ import { countedEdits, recordEvent } from "@/lib/events";
 import { requireCase } from "@/lib/session";
 import { isDated, parseStageDate, sameTrack, dateKind, trackOf, type Stage, type StageDates } from "@/lib/stages";
 
-// The overview's changes: the stage, the branch, and the case's details.
+// The changes to a case: its stage (process page), branch and details (overview).
 // Every change is written in one batch with its event (lib/events.ts).
 
 const oneOf = <T extends string>(list: readonly T[], value: unknown): value is T =>

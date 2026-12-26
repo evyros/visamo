@@ -309,6 +309,14 @@ const directional = {
   arrow: <path d="M5 12h14m0 0-5-5m5 5-5 5" />,
   chevron: <path d="m9 6 6 6-6 6" />,
   logout: <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 16l4-4-4-4M20 12H10" />,
+  /** A winding path to where it ends: the couple's process, like its page. */
+  path: (
+    <>
+      <circle cx="5.5" cy="5" r="2.2" />
+      <path d="M7.7 5h8.8a3.5 3.5 0 0 1 0 7h-9a3.5 3.5 0 0 0 0 7h8.8" />
+      <circle cx="18.5" cy="19" r="2.4" fill="currentColor" />
+    </>
+  ),
   /** Flying forward: arriving. */
   plane: (
     <path d="M17.8 4.8 14 8.6 5.5 6.5 4 8l7 4-3 3-2.5-.5L4 16l3.5 1.5L9 21l1.5-1.5L10 17l3-3 4 7 1.5-1.5-2.1-8.5 3.8-3.8a1.6 1.6 0 0 0-2.4-2.4Z" />

@@ -19,6 +19,11 @@ in your place, to an appointment or to the walk-in hours.
 
 - The original documents from abroad, certified and translated (see
   [certification.md](certification.md)), with photocopies.
+- **Updated center of life documents** (מרכז חיים). Time has passed since
+  you filed the application, so bring recent ones, from the months since:
+  new utility bills, payslips and bank statements. Only these have to be
+  recent on the day of the appointment. Other documents, like the police
+  certificate, are counted to the day you filed, and you don't renew them.
 - The Israeli partner's Teudat Zehut, with a copy. A driver's license isn't
   enough.
 - The foreign partner's passport, with a copy. If they're outside Israel, a

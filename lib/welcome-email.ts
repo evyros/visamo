@@ -5,6 +5,7 @@ import { defaultLocale, isLocale } from "@/i18n/config";
 import { db } from "./db";
 import { caseMember, casePerson, cases, user } from "./db/schema";
 import { sendWelcomeEmail } from "./email";
+import { firstName } from "./first-name";
 import { FREE_MESSAGES } from "./products";
 
 // Evy's welcome email: every new user gets it about 5 minutes after signing
@@ -104,13 +105,4 @@ export function freeMessagesLeft(file: {
   // "1 free document check and 1 chat messages" doesn't read; with 1 or 0
   // messages left, the reminder isn't worth it either.
   return file.messagesLeft >= 2 ? file.messagesLeft : null;
-}
-
-/**
- * The first word of a name, for the greeting, or null when there's no usable
- * name: blank (some Google accounts have none), or an email address.
- */
-export function firstName(name: string | null | undefined) {
-  const first = name?.trim().split(/\s+/)[0];
-  return first && !first.includes("@") ? first : null;
 }

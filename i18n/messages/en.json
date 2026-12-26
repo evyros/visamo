@@ -1166,6 +1166,7 @@
       "resetPassword": "Choose a new password",
       "onboarding": "Set up your file",
       "file": "My file",
+      "process": "Your process",
       "documents": "Documents",
       "chat": "Chat",
       "account": "Account",
@@ -1444,9 +1445,28 @@
       "approvedB1": "We were approved and got the B/1 visa",
       "approvedA5": "We were approved and got the A/5 visa"
     },
+    "process": {
+      "title": "Your process",
+      "intro": "What happens at each stage, in your case.",
+      "here": "You're here",
+      "done": "Done",
+      "when": "When",
+      "who": "Who",
+      "where": "Where",
+      "office": "Misrad Hapnim",
+      "yourBranch": "Your branch",
+      "branch": "The {city} branch",
+      "questions": "Common questions",
+      "movedOn": "Moved on to the next stage?",
+      "ask": {
+        "title": "Still have questions about the process?",
+        "action": "Ask the chat"
+      }
+    },
     "file": {
       "nav": "My file",
       "overview": "Overview",
+      "process": "Your process",
       "documents": "Documents"
     },
     "chat": {
@@ -3151,6 +3171,7 @@
         "awaitingDecision": "waiting for a decision",
         "awaitingEntryPermit": "waiting for the entry permit",
         "update": "Update stage",
+        "process": "See your process",
         "dialogTitle": "Where are you now?",
         "pastHint": "Optional. It shows how long you've been waiting.",
         "save": "Save",

@@ -2,8 +2,7 @@ import { Icon } from "@/components/icons";
 
 // The small button in an overview card's corner for changing what's in it,
 // "Edit details": quiet, so it doesn't compete with the button to the
-// documents. Links that only go somewhere stay text links. The stage card's
-// is its footer (stage-card.tsx): the last stage's name is under that corner.
+// documents. Links that only go somewhere stay text links.
 
 const base =
   // The pseudo-element makes the tap area taller than the button, which is small.
@@ -14,7 +13,7 @@ export const cardEditButton = `${base} text-navy-900 transition-colors hover:bg-
 /** In place, but not available: `aria-disabled`, not `disabled`, where it still says why. */
 export const cardEditButtonOff = `${base} cursor-not-allowed text-slate-400`;
 
-/** A card's footer, all of it a button or a link: "Update stage", which has dots too, and "See all activity". The card has no padding of its own. */
+/** A card's footer, all of it a link: "See all activity", "See your process". The card has no padding of its own. */
 export const cardFooter =
   "block w-full rounded-b-[11px] border-t border-line-200 px-5 py-3.5 text-center text-[15px] font-semibold text-teal-700 transition-colors hover:bg-teal-100/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-600";
 

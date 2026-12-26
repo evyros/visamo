@@ -113,7 +113,7 @@ the consulate, and files after arriving (the document list is still only the
 Misrad Hapnim file's); a partner from the former USSR goes through Nativ; a married
 couple gets the B/1 before the interview and ends at A/5, a common-law couple
 is interviewed first and ends at B/1. Onboarding offers the track up to
-the interview; the approval is reached from the overview. The interview is
+the interview; the approval is reached from the process page. The interview is
 one stage with its date: once the date has passed, the overview and the chat
 treat it as waiting for the decision.
 Plus renewal, which isn't supported yet (see `lib/knowledge/process.md` for

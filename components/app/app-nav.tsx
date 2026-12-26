@@ -124,7 +124,7 @@ export function SectionPills({ items, label }: { items: NavItem[]; label: string
   return (
     <nav
       aria-label={label}
-      className="flex h-12 shrink-0 items-center gap-1 overflow-x-auto border-b border-line-200 bg-white px-3 [scrollbar-width:none] lg:hidden"
+      className="flex h-12 shrink-0 items-center gap-1 overflow-x-auto border-b border-line-200 bg-white px-3 [scrollbar-width:none] max-[360px]:gap-0.5 max-[360px]:px-1.5 lg:hidden"
     >
       {items.map((item) => {
         const active = isCurrentPage(pathname, item);
@@ -133,7 +133,7 @@ export function SectionPills({ items, label }: { items: NavItem[]; label: string
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`relative shrink-0 rounded-full px-3.5 py-1.5 text-[15px] font-medium whitespace-nowrap transition-colors ${
+            className={`relative shrink-0 rounded-full px-3.5 py-1.5 text-[15px] font-medium whitespace-nowrap transition-colors max-[360px]:px-2.5 max-[360px]:text-sm ${
               active ? "bg-teal-100 text-teal-700" : "text-slate-600 hover:bg-sand-50 hover:text-navy-900"
             }`}
           >

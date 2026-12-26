@@ -109,7 +109,7 @@ export function DocumentsCard({
  * outlines on flat fills. The seal is coral, as teal is lost on the card.
  * Decorative.
  */
-function SealedDocuments({ className }: { className?: string }) {
+export function SealedDocuments({ className }: { className?: string }) {
   const outline = { strokeWidth: 2, strokeLinejoin: "round" as const };
   return (
     <svg viewBox="6.5 4.5 51 58" aria-hidden="true" focusable="false" className={className}>

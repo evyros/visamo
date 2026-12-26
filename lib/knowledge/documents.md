@@ -19,6 +19,9 @@ how offices work in practice. Each document is described below, by group.
   certificate or a civil-status document issued in the last 6 months before
   you filed doesn't need to be renewed because your appointment is months
   later.
+  - **The exception: center of life documents** (utility bills, payslips,
+    bank statements). They have to be recent on the day of the first
+    appointment: see [first-appointment.md](first-appointment.md).
 - The clerk can ask for any other document the circumstances call for (§ד.3).
 
 ## Living together: what you say, and how you prove it

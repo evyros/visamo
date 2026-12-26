@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 
 // Placeholders the section pages show while they render (their loading.tsx):
-// the page's width and cards in gray, with no text, so they need no data and
-// Next.js can prefetch them. The sidebar and top bar stay as they are.
+// the page's width and cards in gray, with no text. They need no data, except
+// the overview's, for its stage card's size, and Next.js can prefetch them. The
+// sidebar and top bar stay as they are.
 
 /** A gray bar standing in for a line of text, a number or a button. */
 export function Bone({ className = "" }: { className?: string }) {

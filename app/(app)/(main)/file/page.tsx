@@ -7,7 +7,7 @@ import { format, type Messages } from "@/i18n/messages";
 import { caseOptions } from "@/i18n/options";
 import type { BranchCode, CaseDetails } from "@/lib/case-options";
 import { otherMembers, pendingInvite } from "@/lib/case";
-import { caseDetails, caseFiles, listOf } from "@/lib/case-documents";
+import { caseFiles, getCaseDetails, listOf } from "@/lib/case-documents";
 import { FREE_CHECK_DISMISSED_COOKIE, INVITE_DISMISSED_COOKIE } from "@/lib/device-flags";
 import { caseChecks, latestRun } from "@/lib/checks/store";
 import { checkFirst } from "@/lib/documents/check-priority";
@@ -25,8 +25,6 @@ import { documentTitle } from "@/lib/documents/titles";
 import { countedEdits, recentEvents } from "@/lib/events";
 import { firstName } from "@/lib/first-name";
 import { requireCase } from "@/lib/session";
-import { shownDates } from "@/lib/stage-dates";
-import { trackOf, type Stage } from "@/lib/stages";
 import {
   ActivityCard,
   AskChat,
@@ -41,6 +39,7 @@ import { FreeCheckBanner } from "@/components/app/free-check-banner";
 import { BranchChange } from "@/components/app/branch-change";
 import { StageCard } from "@/components/app/stage-card";
 import { activityItem } from "./activity-items";
+import { stageCardProps } from "./stage-card-props";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getAppDictionary()).app.meta.file };
@@ -54,8 +53,9 @@ const ACTIVITY_LIMIT = 2;
 // either of them did lately.
 export default async function FileOverviewPage() {
   const { user, caseId } = await requireCase();
-  const [{ row, people, details }, files, events, edits, messages, locale, invite, cookieJar] = await Promise.all([
-    caseDetails(caseId),
+  const [{ row, people, details }, stageCard, files, events, edits, messages, locale, invite, cookieJar] = await Promise.all([
+    getCaseDetails(caseId),
+    stageCardProps(caseId),
     caseFiles(caseId),
     // One more than shown, to know whether there are older ones to link to.
     recentEvents(caseId, ACTIVITY_LIMIT + 1),
@@ -67,11 +67,7 @@ export default async function FileOverviewPage() {
   ]);
   const t = messages.app.overview;
   const o = messages.app.onboarding;
-  const stage = row.stage as Stage;
   const branch = row.branch as BranchCode | null;
-
-  const track = trackOf(details);
-  const { shown } = shownDates({ stage, dates: row.stageDates, track }, t.stage, locale);
 
   // Documents: counted by upload, or with Full file check, by where each stands, as on the documents page.
   const list = listOf(details);
@@ -152,13 +148,7 @@ export default async function FileOverviewPage() {
 
       {/* One card under the other, each the page's width: their heights vary with the couple, so side by side they left holes. */}
       <div className="mt-6 space-y-6">
-        <StageCard
-          t={t.stage}
-          track={track}
-          stage={stage}
-          shown={shown}
-          linked
-        />
+        <StageCard {...stageCard} />
         <DocumentsCard
           title={t.documentsButton.title}
           subtitle={t.documentsButton.subtitle}

@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { and, asc, eq, isNull } from "drizzle-orm";
 import type { BranchCode, CaseDetails, PersonInput, RelationshipInput } from "./case-options";
 import { buildDocumentList } from "./documents/build";
@@ -57,6 +58,9 @@ export async function caseDetails(caseId: string) {
   };
   return { row, people, details, branch: row.branch as BranchCode | null };
 }
+
+/** caseDetails, looked up once per request. */
+export const getCaseDetails = cache(caseDetails);
 
 /** The document list for a case's answers. */
 export function listOf(details: CaseDetails) {

@@ -253,15 +253,6 @@ const paths = {
       <path d="m15.6 17.1-.6 3.9 2-1 2 1-.6-3.9" />
     </>
   ),
-  // The certificate, simpler: one line of text and a solid seal, to read at 16px.
-  visa: (
-    <>
-      <path d="M10.5 19.5H6.5a2 2 0 0 1-2-2v-12a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2V8.5" />
-      <path d="M8.5 8.5h6" />
-      <circle cx="16.5" cy="14" r="3" fill="currentColor" />
-      <path d="m14.8 17-.6 4.5 2.3-1.3 2.3 1.3-.6-4.5Z" fill="currentColor" />
-    </>
-  ),
   home: (
     <>
       <path d="M3.5 11 12 4l8.5 7" />

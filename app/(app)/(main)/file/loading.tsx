@@ -6,10 +6,10 @@ import { Bone, SkeletonCard, SkeletonPage } from "@/components/app/page-skeleton
  */
 function StageCardSkeleton() {
   return (
-    <div className="flex h-[431px] flex-col rounded-card border border-line-200 bg-white md:h-[342px]">
+    <div className="flex h-[471px] flex-col rounded-card border border-line-200 bg-white md:h-[364px]">
       <div className="flex-1 px-5 pt-5 sm:px-6 sm:pt-6">
         <Bone className="h-7 w-44 sm:h-8" />
-        <div className="mt-6 space-y-6 md:hidden">
+        <div className="mt-9 space-y-[30px] md:hidden">
           {Array.from({ length: 7 }, (_, i) => (
             <Bone key={i} className="h-4 w-1/2" />
           ))}

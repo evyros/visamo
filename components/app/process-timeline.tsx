@@ -5,7 +5,7 @@ import type { Messages } from "@/i18n/messages";
 import type { Stage } from "@/lib/stages";
 import { Icon, type IconName } from "@/components/icons";
 import { SealedDocuments } from "./overview-cards";
-import { ChatArt, StageArt } from "./stage-art";
+import { ChatArt, isApproval, StageArt, VisaPassport } from "./stage-art";
 
 // The process page's timeline: a path down the page through the couple's
 // stages, each with a drawing, that opens to what happens there. From `md` up
@@ -85,7 +85,7 @@ export function ProcessTimeline({
                     end ? "md:grid-cols-[minmax(0,1fr)_150px]" : "md:grid-cols-[150px_minmax(0,1fr)]"
                   }`}
                 >
-                  <Medallion stage={s} last={last} doneLabel={t.done} className={end ? "md:order-2" : ""} />
+                  <Medallion stage={s} doneLabel={t.done} className={end ? "md:order-2" : ""} />
                   <span className={`block max-w-[560px] ${end ? "md:justify-self-end md:text-end" : ""}`}>
                     {here && <span className="mb-0.5 block text-[15px] font-semibold text-teal-700">{t.here}</span>}
                     {/* The arrow keeps to the title's last word, and from `md` up it's on the title's outer side. */}
@@ -197,30 +197,31 @@ function Crossing({ done, back }: { done: boolean; back: boolean }) {
   );
 }
 
-/** A stage's drawing in its circle, with a check once it's done and a ring where they are. */
+/** A stage's drawing in its circle, with a check once it's done and a ring where they are. The last one is the passport, as tall as the circles. */
 function Medallion({
   stage: { stage, state, date },
-  last,
   doneLabel,
   className,
 }: {
   stage: TimelineStage;
-  last: boolean;
   doneLabel: string;
   className: string;
 }) {
+  const hover = "justify-self-center transition-transform duration-200 group-hover/head:scale-[1.035]";
+  if (isApproval(stage)) {
+    return <VisaPassport approved={state === "here"} className={`w-[57px] stroke-[1.5] md:w-24 ${hover} ${className}`} />;
+  }
   const ring =
     state === "here"
       ? "shadow-[0_0_0_3px_var(--color-teal-600),0_0_0_8px_#dbebe7] md:shadow-[0_0_0_4px_var(--color-teal-600),0_0_0_14px_#dbebe7]"
-      : state === "done" || last
+      : state === "done"
         ? "shadow-[0_0_0_2.5px_var(--color-teal-600)]"
         : "shadow-[0_0_0_2px_#dcd8cd]";
   return (
     <span
-      className={`relative flex size-[76px] items-center justify-center justify-self-center rounded-full bg-white transition-transform duration-200 group-hover/head:scale-[1.035] md:size-32 ${ring} ${className}`}
+      className={`relative flex size-[76px] items-center justify-center rounded-full bg-white md:size-32 ${ring} ${hover} ${className}`}
     >
-      {/* The last one is in full color from the start: it's what they're going for. */}
-      <StageArt stage={stage} soft={state === "ahead" && !last} date={date?.page} className="size-[74%]" />
+      <StageArt stage={stage} gray={state === "ahead"} date={date?.page} className="size-[74%]" />
       {state === "done" && (
         <span className="absolute -end-[3px] -top-0.5 flex size-[25px] items-center justify-center rounded-full bg-teal-600 text-white shadow-[0_0_0_3px_var(--color-sand-50)] md:end-0.5 md:top-1 md:size-8 md:shadow-[0_0_0_4px_var(--color-sand-50)]">
           <Icon name="check" className="size-[15px] md:size-[18px]" />

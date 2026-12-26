@@ -1,13 +1,13 @@
 import type { CSSProperties, ReactNode, SVGProps } from "react";
 import type { Stage } from "@/lib/stages";
 
-// The process page's drawings, one for each stage: navy outlines on flat
-// fills, 96 by 96. Their colors are the variables in `tones`, so a stage
-// that's still ahead is the same drawing, softer. Decorative.
+// The stages' drawings, on the process page and the timeline: navy outlines
+// on flat fills, 96 by 96. Their colors are the variables in `tones`, so a
+// stage that's still ahead is the same drawing in grays. Decorative.
 
 const tones = {
   full: { "--ink": "#0f2a44", "--tint": "#d3e7e2", "--fill": "#2f7f76", "--accent": "#d99a3c" },
-  soft: { "--ink": "#66758a", "--tint": "#e9efeb", "--fill": "#8db7b0", "--accent": "#e5c48f" },
+  gray: { "--ink": "#6f6d68", "--tint": "#e9e7e2", "--fill": "#a19e97", "--accent": "#c6c3bb" },
 };
 
 const white = { fill: "#fff" };
@@ -23,25 +23,11 @@ function Label({ size, children, ...props }: { size: number } & SVGProps<SVGText
   );
 }
 
-/** A passport, with the visa on it. */
-const visaInPassport = (
-  <>
-    <rect x="17" y="10" width="50" height="72" rx="6" {...fill} />
-    <g stroke="#fff">
-      <circle cx="42" cy="31" r="11" />
-      <path d="M31 31h22M42 20c-6 7-6 15 0 22M42 20c6 7 6 15 0 22" strokeWidth="1.5" />
-    </g>
-    <g transform="rotate(-5 58 62)">
-      <rect x="34" y="47" width="50" height="31" rx="4" {...white} />
-      <path d="M34 54v-3a4 4 0 0 1 4-4h42a4 4 0 0 1 4 4v3Z" {...accent} />
-      <Label x="59" y="71.5" size={15}>
-        B/1
-      </Label>
-    </g>
-  </>
-);
+/** The last stage of every track, drawn as a passport of its own (VisaPassport). */
+type Approval = "approvedB1" | "approvedA5";
+export const isApproval = (stage: Stage): stage is Approval => stage === "approvedB1" || stage === "approvedA5";
 
-const drawings: Record<Exclude<Stage, "firstAppointment">, ReactNode> = {
+const drawings: Record<Exclude<Stage, "firstAppointment" | Approval>, ReactNode> = {
   // A folder, with papers in it.
   preparing: (
     <>
@@ -108,7 +94,23 @@ const drawings: Record<Exclude<Stage, "firstAppointment">, ReactNode> = {
       <path d="M7 80h82" />
     </>
   ),
-  b1: visaInPassport,
+  // A passport, with the visa on it.
+  b1: (
+    <>
+      <rect x="17" y="10" width="50" height="72" rx="6" {...fill} />
+      <g stroke="#fff">
+        <circle cx="42" cy="31" r="11" />
+        <path d="M31 31h22M42 20c-6 7-6 15 0 22M42 20c6 7 6 15 0 22" strokeWidth="1.5" />
+      </g>
+      <g transform="rotate(-5 58 62)">
+        <rect x="34" y="47" width="50" height="31" rx="4" {...white} />
+        <path d="M34 54v-3a4 4 0 0 1 4-4h42a4 4 0 0 1 4 4v3Z" {...accent} />
+        <Label x="59" y="71.5" size={15}>
+          B/1
+        </Label>
+      </g>
+    </>
+  ),
   // The questionnaire, being filled in.
   nativ: (
     <>
@@ -134,23 +136,6 @@ const drawings: Record<Exclude<Stage, "firstAppointment">, ReactNode> = {
         {...white}
       />
       <path d="M48 53h28M48 62h18" stroke="var(--accent)" strokeWidth="3" />
-    </>
-  ),
-  approvedB1: visaInPassport,
-  // The resident's card, with a rosette.
-  approvedA5: (
-    <>
-      <rect x="9" y="20" width="72" height="48" rx="6" {...white} />
-      <path d="M9 32v-6a6 6 0 0 1 6-6h60a6 6 0 0 1 6 6v6Z" {...fill} />
-      <rect x="16" y="39" width="17" height="21" rx="2.5" {...tint} />
-      <circle cx="24.5" cy="46.5" r="3.5" strokeWidth="1.6" {...white} />
-      <path d="M18.5 59c.5-4 2.7-6 6-6s5.5 2 6 6" strokeWidth="1.6" />
-      <Label x="50" y="51.5" size={14.5}>
-        A/5
-      </Label>
-      <path d="m66 73-3 15 9-5 9 5-3-15" {...accent} />
-      <circle cx="72" cy="65" r="12" {...accent} />
-      <path d="m66.5 65.5 4 4 7-8" stroke="#fff" strokeWidth="3" />
     </>
   ),
 };
@@ -184,13 +169,13 @@ function Calendar({ date }: { date?: { day: string; month: string } }) {
 
 export function StageArt({
   stage,
-  soft,
+  gray,
   date,
   className,
 }: {
-  stage: Stage;
+  stage: Exclude<Stage, Approval>;
   /** For a stage that's still ahead. */
-  soft: boolean;
+  gray: boolean;
   /** The first appointment's, for its calendar. */
   date?: { day: string; month: string };
   className: string;
@@ -205,11 +190,46 @@ export function StageArt({
       strokeLinejoin="round"
       aria-hidden="true"
       focusable="false"
-      style={tones[soft ? "soft" : "full"] as CSSProperties}
+      style={tones[gray ? "gray" : "full"] as CSSProperties}
       className={className}
     >
       {stage === "firstAppointment" ? <Calendar date={date} /> : drawings[stage]}
     </svg>
+  );
+}
+
+/** The end of the timeline: a passport with a ribbon on its corner, pale until the visa is approved. Its size and outline (stroke width) come from `className`. */
+export function VisaPassport({ approved, className }: { approved: boolean; className: string }) {
+  const colors = approved
+    ? { ...tones.full, "--print": "#fff" }
+    : { "--ink": "#a19e97", "--fill": "#efede8", "--accent": "#dcd9d1", "--print": "#a19e97" };
+  return (
+    <span aria-hidden className={`relative shrink-0 ${className}`}>
+      <svg
+        viewBox="0 0 50 66"
+        fill="none"
+        stroke="var(--ink)"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        focusable="false"
+        style={colors as CSSProperties}
+        className="block w-full overflow-visible"
+      >
+        {approved && <rect x="-4.5" y="-4.5" width="59" height="75" rx="11" fill="#dbebe7" stroke="none" />}
+        <rect x="1" y="1" width="48" height="64" rx="6.5" {...fill} />
+        <path d="M8 1.5v63" strokeWidth="1.6" opacity=".55" />
+        <g stroke="var(--print)">
+          <circle cx="28.5" cy="23" r="10.5" />
+          <path d="M18 23h21M28.5 12.5c-6 6.5-6 14.5 0 21M28.5 12.5c6 6.5 6 14.5 0 21" strokeWidth="1.5" />
+          <path d="M19 46h10" strokeWidth="2.4" />
+        </g>
+        <g transform="translate(42 48) scale(.95)">
+          <path d="m-5 6-4.5 17 9.5-5.5 9.5 5.5L5 6" {...accent} />
+          <circle r="11" {...accent} />
+          <path d="m-5 .5 3.6 3.6L5.2-3.6" stroke="var(--print)" strokeWidth="2.6" />
+        </g>
+      </svg>
+    </span>
   );
 }
 

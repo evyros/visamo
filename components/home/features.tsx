@@ -3,7 +3,8 @@ import type { Messages } from "@/i18n/dictionaries";
 import type { Stage } from "@/lib/stages";
 import { Icon, isIconName } from "../icons";
 import { LogoMark } from "../logo";
-import { StageMark } from "../stage-mark";
+import { StageList } from "../stage-list";
+import { StageLine, StageMark, stageRow, type StageState } from "../stage-mark";
 import { StepGlyph, isStepGlyphName } from "../step-glyph";
 import { Container, IconTile, SectionTitle, mobileCenter } from "../ui";
 import { FixMark, Line, MockupCard, Paper, Stamp, StatusChip } from "./mockup";
@@ -280,41 +281,32 @@ function StageMockup({ mockup, names }: { mockup: Features["tracker"]["mockup"];
   const dates: Partial<Record<Stage, string>> = mockup.dates;
   return (
     <MockupCard label={mockup.label} title={mockup.title}>
-      <ol className="mt-6">
+      <StageList className="-ms-[7px] mt-5">
         {exampleTrack.map((s, i) => {
-          const done = i < current;
-          const here = i === current;
+          const state: StageState = i < current ? "done" : i === current ? "here" : "ahead";
           const last = i === exampleTrack.length - 1;
-          // The marker's point needs more room when the next circle is the last, the bigger one.
-          const roomy = here && i === exampleTrack.length - 2;
           return (
             <li
               key={s}
-              aria-current={here ? "step" : undefined}
-              className={`relative flex gap-3 ${roomy ? "pb-[25px] md:pb-6" : "pb-[17px] md:pb-4"} last:pb-0 md:last:pb-0`}
+              aria-current={state === "here" ? "step" : undefined}
+              className={`${stageRow(state)} items-center`}
             >
-              {!last && (
-                <span
-                  aria-hidden="true"
-                  className={`absolute start-[11px] top-6 bottom-0 w-0.5 ${done ? "bg-teal-600" : "bg-line-200"}`}
-                />
-              )}
-              <StageMark stage={s} state={done ? "done" : here ? "here" : "ahead"} last={last} />
+              <StageLine state={state} step={i - current} first={i === 0} last={last} />
+              <StageMark stage={s} state={state} />
               <span className="min-w-0">
-                {/* A line as tall as the circle, so the two are centered on each other. */}
                 <span
-                  className={`block text-[15px] leading-6 ${
-                    here ? "font-semibold text-teal-700" : done ? "text-navy-900" : "text-slate-500"
+                  className={`block leading-5 ${
+                    state === "here" ? "font-semibold text-teal-700" : state === "done" ? "text-navy-900" : "text-slate-500"
                   }`}
                 >
                   {names[s]}
                 </span>
-                {dates[s] && <span className="mt-0.5 block text-sm text-slate-600">{dates[s]}</span>}
+                {dates[s] && <span className="mt-0.5 block text-sm leading-[18px] text-slate-600">{dates[s]}</span>}
               </span>
             </li>
           );
         })}
-      </ol>
+      </StageList>
     </MockupCard>
   );
 }

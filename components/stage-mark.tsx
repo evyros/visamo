@@ -1,96 +1,111 @@
+import type { CSSProperties } from "react";
 import type { Stage } from "@/lib/stages";
+import { isApproval, StageArt, VisaPassport } from "./app/stage-art";
 import { Icon } from "./icons";
 
-// A stage's circle on the timeline: the app's stage card
-// (components/app/stage-card.tsx) and the home page's example of it
-// (components/home/features.tsx).
+// A stage on the timeline, with the process page's drawing in its circle: the
+// app's stage card (components/app/stage-card.tsx) and the home page's example
+// of it (components/home/features.tsx). The stages go down a list, or across
+// the card where it has the `across` variant (globals.css).
 
-type StageState = "done" | "here" | "ahead";
+export type StageState = "done" | "here" | "ahead";
 
-/**
- * The stages where a visa is issued, marked with an icon. A married couple gets
- * two: the B/1 on the way and the A/5 at the end. The one at the end is bigger
- * and green from the start, so it's clear which way the process goes.
- */
-const visaStages: ReadonlySet<Stage> = new Set<Stage>(["b1", "approvedB1", "approvedA5"]);
+/** A circle drawn out to a point on its right, in a 48 by 48 box around its center. */
+const pointedCircle = "M17.25 0 7.34 8.53A11.25 11.25 0 1 1 7.34-8.53Z";
 
 /**
- * The one stage that's about the couple and not the authorities: a heart, an
- * outline until they get there and filled from then on. Keep it the only one.
+ * A check once it's done, and where they are, a halo and a point toward the
+ * next stage: down the list, or along the line across. The last one is the
+ * passport they're going for, with no circle. Down the list they all take up
+ * the same width, so the names line up.
  */
-const togetherStage: Stage = "arrived";
-
-/** A stage's circle. They're all 24px but the last, which is bigger; the negative margin keeps it centered on the line. */
-function circleClass(state: StageState, visa: boolean, last: boolean) {
-  const size = last ? "-m-1.5 size-9" : "size-6";
-  if (state === "done") return `${size} bg-teal-600 text-white`;
-  // The last stage has nothing to point to: a circle with the marker's halo. The rest are drawn by HereMarker.
-  if (state === "here") return last ? `${size} bg-teal-600 text-white shadow-[0_0_0_5px_var(--color-teal-100)]` : `${size} text-white`;
-  // An icon on the way is the line's gray, darker: its strokes are too thin to show in the same one.
-  return `${size} bg-white ring-2 ring-inset ${visa && last ? "text-teal-700 ring-teal-600" : "text-[#bdbab1] ring-line-200"}`;
-}
-
-/**
- * Where they are now: the stage's circle, drawn out to a point toward the next
- * one, with a halo. Down the list it points down; across, along the line as it
- * leaves the circle, which on the wave is a little up from a dip and down from
- * a peak. It fills the circle's box at twice its size, for the point and halo.
- */
-function HereMarker({ leaves, hollow }: { leaves: "up" | "level" | "down"; hollow: boolean }) {
-  const turn = {
-    up: "across:-rotate-[10deg] rtl:across:rotate-[190deg]",
-    level: "across:rotate-0 rtl:across:rotate-180",
-    down: "across:rotate-[10deg] rtl:across:rotate-[170deg]",
-  }[leaves];
-  const shape = "M17.25 0 7.34 8.53A11.25 11.25 0 1 1 7.34-8.53Z";
-  return (
-    <svg
-      viewBox="-24 -24 48 48"
-      aria-hidden="true"
-      focusable="false"
-      strokeLinejoin="round"
-      className={`pointer-events-none absolute top-1/2 left-1/2 size-[200%] max-w-none -translate-1/2 rotate-90 ${turn}`}
-    >
-      <path d={shape} strokeWidth="11.5" className="fill-teal-100 stroke-teal-100" />
-      <path d={shape} strokeWidth="1.5" className="fill-teal-600 stroke-teal-600" />
-      {hollow && <circle r="7" className="fill-white" />}
-    </svg>
-  );
-}
-
 export function StageMark({
   stage,
   state,
-  last,
-  leaves = "level",
+  angle,
   className = "",
 }: {
   stage: Stage;
   state: StageState;
-  last: boolean;
-  /** Which way the line leaves the circle, when the stages are across. */
-  leaves?: "up" | "level" | "down";
+  /** The line's angle as it leaves the circle, when the stages are across: a CSS angle. */
+  angle?: string;
   className?: string;
 }) {
-  const visa = visaStages.has(stage);
-  const together = stage === togetherStage;
+  if (isApproval(stage)) {
+    return <VisaPassport approved={state === "here"} className={`mx-[6.5px] w-[33px] stroke-2 across:mx-0 across:w-[51px] ${className}`} />;
+  }
+  const ring = {
+    done: "shadow-[0_0_0_2px_var(--color-teal-600)]",
+    here: "",
+    ahead: "shadow-[0_0_0_2px_#dcd8cd]",
+  }[state];
   return (
     <span
       aria-hidden
-      className={`relative flex shrink-0 items-center justify-center rounded-full ${circleClass(state, visa, last)} ${className}`}
+      className={`relative mx-[7px] flex size-8 shrink-0 items-center justify-center rounded-full bg-white across:mx-0 across:size-[42px] ${ring} ${className}`}
     >
-      {state === "here" && !last && <HereMarker leaves={leaves} hollow={!visa && !together} />}
-      {visa ? (
-        <Icon name="visa" className={`relative ${last ? "size-5" : "size-3.5"}`} />
-      ) : together ? (
-        <Icon
-          name="heart"
-          className="relative size-3.5"
-          {...(state === "ahead" ? { strokeWidth: 2 } : { fill: "currentColor", strokeWidth: 1.2 })}
-        />
-      ) : (
-        state === "done" && <Icon name="check" className="size-4" />
+      {state === "here" && (
+        <svg
+          viewBox="-24 -24 48 48"
+          strokeLinejoin="round"
+          focusable="false"
+          style={{ "--angle": angle } as CSSProperties}
+          className="absolute top-1/2 left-1/2 size-[200%] max-w-none -translate-1/2 [transform:rotate(90deg)] across:[transform:rotate(var(--angle))] rtl:across:[transform:scaleX(-1)_rotate(var(--angle))]"
+        >
+          <path d={pointedCircle} strokeWidth="9" className="fill-[#dbebe7] stroke-[#dbebe7]" />
+          <path d={pointedCircle} strokeWidth="3.2" className="fill-teal-600 stroke-teal-600" />
+          <circle r="11.1" className="fill-white" />
+        </svg>
+      )}
+      <StageArt stage={stage} gray={state === "ahead"} className="relative size-[74%]" />
+      {state === "done" && (
+        <span className="absolute -end-1 -top-1 flex size-3.5 items-center justify-center rounded-full bg-teal-600 text-white shadow-[0_0_0_2px_#fff] across:size-4">
+          <Icon name="check" className="size-[9px] across:size-2.5" />
+        </span>
       )}
     </span>
+  );
+}
+
+/** The light that runs along the line (globals.css) reaches each part in turn: this one is `step` parts from where they are. */
+export const lightStep = (step: number) => ({ "--step": step }) as CSSProperties;
+
+/** A stage's row in the list. The marker's point needs more space under it; the smallest phones get what fits a name on one line. */
+export const stageRow = (state: StageState) =>
+  `relative flex gap-2 text-[15px] max-[350px]:gap-1.5 max-[350px]:text-sm ${state === "here" ? "mb-5" : "mb-3.5"} last:mb-0`;
+
+/** Down the list, the line through a stage's circle: from the row's top, and on to the next row. The light runs down what's ahead. */
+export function StageLine({
+  state,
+  step,
+  first,
+  last,
+  className = "",
+}: {
+  state: StageState;
+  /** How many stages after where they are; negative before it. */
+  step: number;
+  first: boolean;
+  last: boolean;
+  className?: string;
+}) {
+  const line = `absolute start-[21.75px] w-[2.5px] ${className}`;
+  return (
+    <>
+      {!first && (
+        <span
+          aria-hidden
+          style={lightStep(step - 1)}
+          className={`top-0 bottom-1/2 ${line} ${state === "ahead" ? "line-light-down bg-[#dcd8cd]" : "bg-teal-600"}`}
+        />
+      )}
+      {!last && (
+        <span
+          aria-hidden
+          style={lightStep(step)}
+          className={`top-1/2 ${line} ${state === "here" ? "-bottom-5" : "-bottom-3.5"} ${state === "done" ? "bg-teal-600" : "line-light-down bg-[#dcd8cd]"}`}
+        />
+      )}
+    </>
   );
 }

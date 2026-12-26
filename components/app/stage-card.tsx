@@ -31,9 +31,9 @@ const visaStages: ReadonlySet<Stage> = new Set<Stage>(["b1", "approvedB1", "appr
  */
 const togetherStage: Stage = "arrived";
 
-/** A stage's circle. The visas' are bigger than the 24px of the rest; the negative margin keeps them centered on the line. */
+/** A stage's circle. They're all 24px but the last, which is bigger; the negative margin keeps it centered on the line. */
 function circleClass(state: "done" | "here" | "ahead", visa: boolean, last: boolean) {
-  const size = !visa ? "size-6" : last ? "-m-1.5 size-9" : "-m-[3px] size-[30px]";
+  const size = last ? "-m-1.5 size-9" : "size-6";
   if (state === "done") return `${size} bg-teal-600 text-white`;
   // The last stage has nothing to point to: a circle with the marker's halo. The rest are drawn by HereMarker.
   if (state === "here") return last ? `${size} bg-teal-600 text-white shadow-[0_0_0_5px_var(--color-teal-100)]` : `${size} text-white`;
@@ -128,8 +128,8 @@ export function StageCard({
             const peak = i % 2 === 1;
             const visa = visaStages.has(s);
             const together = s === togetherStage;
-            // Down the list, the marker's point needs more room when its own circle is a visa's, or the next one is the last, the biggest.
-            const roomy = here && (visa || i === track.length - 2);
+            // Down the list, the marker's point needs more room when the next circle is the last, the bigger one.
+            const roomy = here && i === track.length - 2;
             return (
               <li
                 key={s}
@@ -182,7 +182,7 @@ export function StageCard({
                     <HereMarker leaves={!wave ? "level" : peak ? "down" : "up"} hollow={!visa && !together} />
                   )}
                   {visa ? (
-                    <Icon name="visa" className={`relative ${last ? "size-5" : "size-4"}`} />
+                    <Icon name="visa" className={`relative ${last ? "size-5" : "size-3.5"}`} />
                   ) : together ? (
                     <Icon
                       name="heart"

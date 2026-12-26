@@ -9,22 +9,20 @@ import { Icon } from "../icons";
 export function MockupCard({
   label,
   title,
-  subtitle,
   children,
 }: {
   /** What the illustration is an example of, for screen readers. */
   label: string;
   title: string;
-  subtitle?: string;
   children: ReactNode;
 }) {
   return (
+    // Next to its text from `lg` up, rather than centered in its half: it's narrower than the other mockups.
     <figure
       aria-label={label}
-      className="relative mx-auto w-full max-w-[460px] rounded-2xl bg-white p-5 shadow-float ring-1 ring-line-200 sm:p-6"
+      className="relative mx-auto w-full max-w-[400px] rounded-2xl bg-white p-5 shadow-float ring-1 ring-line-200 sm:p-6 lg:ms-0"
     >
       <p className="font-semibold text-navy-900">{title}</p>
-      {subtitle && <p className="text-xs text-slate-500">{subtitle}</p>}
       {children}
     </figure>
   );

@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import type { Messages } from "@/i18n/dictionaries";
+import type { Stage } from "@/lib/stages";
 import { Icon, isIconName } from "../icons";
 import { LogoMark } from "../logo";
+import { StageMark } from "../stage-mark";
 import { StepGlyph, isStepGlyphName } from "../step-glyph";
 import { Container, IconTile, SectionTitle, mobileCenter } from "../ui";
 import { FixMark, Line, MockupCard, Paper, Stamp, StatusChip } from "./mockup";
@@ -11,26 +13,28 @@ type Features = Messages["home"]["features"];
 export function Features({ t }: { t: Messages }) {
   const f = t.home.features;
   return (
-    <section id="features" className="overflow-hidden py-16 sm:py-24">
+    <section id="features" className="relative isolate overflow-hidden py-16 sm:py-24">
+      <div aria-hidden="true" className="tilted-dots corner-dots -z-10" />
       <Container>
         <div className={`mx-auto max-w-3xl lg:mx-0 ${mobileCenter}`}>
           <SectionTitle>{f.title}</SectionTitle>
           <p className="mt-4 text-lg text-slate-700">{f.intro}</p>
         </div>
 
-        {/* What couples come back for, shown rather than described; the rest is a list. */}
-        <div className="mt-14 space-y-16 lg:mt-20 lg:space-y-24">
-          <Showcase title={f.list.title} body={f.list.body}>
+        {/* What couples come back for, shown rather than described; the rest is a list.
+            Narrower than the page, so each text is close to its mockup. */}
+        <div className="mx-auto mt-14 max-w-[960px] space-y-16 lg:mt-20 lg:space-y-24">
+          <Showcase title={f.tracker.title} body={f.tracker.body}>
+            <StageMockup mockup={f.tracker.mockup} names={t.app.overview.stage.steps} />
+          </Showcase>
+          <Showcase title={f.list.title} body={f.list.body} reverse>
             <ListMockup mockup={f.list.mockup} />
           </Showcase>
-          <Showcase title={f.check.title} body={f.check.body} reverse>
+          <Showcase title={f.check.title} body={f.check.body}>
             <CheckMockup mockup={f.check.mockup} />
           </Showcase>
-          <Showcase title={f.assistant.title} body={f.assistant.body}>
+          <Showcase title={f.assistant.title} body={f.assistant.body} reverse>
             <ChatMockup chat={f.assistant.chat} />
-          </Showcase>
-          <Showcase title={f.tracker.title} body={f.tracker.body} reverse>
-            <StageMockup mockup={f.tracker.mockup} />
           </Showcase>
         </div>
 
@@ -50,7 +54,7 @@ export function Features({ t }: { t: Messages }) {
   );
 }
 
-/** Text beside a product mockup. `reverse` puts the mockup first from `lg` up, so the rows alternate. */
+/** Text beside a product mockup. A line break in the title is kept. `reverse` puts the mockup first from `lg` up, so the rows alternate. */
 function Showcase({
   title,
   body,
@@ -65,7 +69,7 @@ function Showcase({
   return (
     <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
       <div className={`mx-auto max-w-md lg:mx-0 ${mobileCenter}`}>
-        <h3 className="font-display text-2xl font-semibold leading-snug text-balance text-navy-900 sm:text-3xl">
+        <h3 className="font-display text-2xl font-semibold leading-snug text-balance whitespace-pre-line text-navy-900 sm:text-3xl">
           {title}
         </h3>
         <p className="mt-4 text-lg leading-8">{body}</p>
@@ -262,55 +266,50 @@ function ChatMockup({ chat }: { chat: Features["assistant"]["chat"] }) {
   );
 }
 
-/** The file overview's stage card (components/app/stage-card.tsx), for an example married couple. */
-function StageMockup({ mockup }: { mockup: Features["tracker"]["mockup"] }) {
+/**
+ * The example couple's stages, in order, and where they are: common-law, the
+ * foreign partner abroad when they filed. In brief: the app's track also has
+ * the entry permit before they're together. The names are the app's own.
+ */
+const exampleTrack = ["preparing", "filed", "firstAppointment", "arrived", "interview", "approvedB1"] as const satisfies Stage[];
+const exampleStage: Stage = "firstAppointment";
+
+/** The file overview's stage card (components/app/stage-card.tsx) as on a phone, for an example common-law couple. */
+function StageMockup({ mockup, names }: { mockup: Features["tracker"]["mockup"]; names: Record<Stage, string> }) {
+  const current = exampleTrack.findIndex((s) => s === exampleStage);
+  const dates: Partial<Record<Stage, string>> = mockup.dates;
   return (
-    <MockupCard label={mockup.label} title={mockup.title} subtitle={mockup.subtitle}>
-      <ol className="mt-5 border-t border-line-200 pt-5">
-        {mockup.steps.map((step, i) => {
-          const done = step.status === "done";
-          const here = step.status === "here";
-          const last = i === mockup.steps.length - 1;
+    <MockupCard label={mockup.label} title={mockup.title}>
+      <ol className="mt-6">
+        {exampleTrack.map((s, i) => {
+          const done = i < current;
+          const here = i === current;
+          const last = i === exampleTrack.length - 1;
+          // The marker's point needs more room when the next circle is the last, the bigger one.
+          const roomy = here && i === exampleTrack.length - 2;
           return (
-            <li key={step.name} className="relative flex gap-3 pb-4 last:pb-0">
+            <li
+              key={s}
+              aria-current={here ? "step" : undefined}
+              className={`relative flex gap-3 ${roomy ? "pb-[25px] md:pb-6" : "pb-[17px] md:pb-4"} last:pb-0 md:last:pb-0`}
+            >
               {!last && (
                 <span
                   aria-hidden="true"
                   className={`absolute start-[11px] top-6 bottom-0 w-0.5 ${done ? "bg-teal-600" : "bg-line-200"}`}
                 />
               )}
-              <span aria-hidden="true" className="relative flex size-6 shrink-0 items-center justify-center">
-                {here && <span className="animate-halo absolute inset-0 rounded-full bg-teal-600 opacity-0" />}
+              <StageMark stage={s} state={done ? "done" : here ? "here" : "ahead"} last={last} />
+              <span className="min-w-0">
+                {/* A line as tall as the circle, so the two are centered on each other. */}
                 <span
-                  className={`relative flex size-6 items-center justify-center rounded-full ${
-                    done
-                      ? "bg-teal-600 text-white"
-                      : here
-                        ? "bg-white ring-[5px] ring-teal-600 ring-inset"
-                        : "bg-white ring-2 ring-line-200 ring-inset"
+                  className={`block text-[15px] leading-6 ${
+                    here ? "font-semibold text-teal-700" : done ? "text-navy-900" : "text-slate-500"
                   }`}
                 >
-                  {done && <Icon name="check" className="size-4" />}
+                  {names[s]}
                 </span>
-              </span>
-              <span className="min-w-0 pt-px">
-                <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span
-                    className={`text-[15px] ${
-                      here ? "font-semibold text-navy-900" : done ? "text-navy-900" : "text-slate-500"
-                    }`}
-                  >
-                    {step.name}
-                  </span>
-                  {here && (
-                    <span className="rounded-full bg-teal-100 px-2.5 py-0.5 text-xs font-semibold text-teal-700">
-                      {mockup.now}
-                    </span>
-                  )}
-                </span>
-                {"detail" in step && step.detail && (
-                  <span className="mt-0.5 block text-sm text-slate-500">{step.detail}</span>
-                )}
+                {dates[s] && <span className="mt-0.5 block text-sm text-slate-600">{dates[s]}</span>}
               </span>
             </li>
           );

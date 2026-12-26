@@ -194,7 +194,7 @@
       "intro": "From your first document to the Ministry's answer.",
       "list": {
         "title": "Your document list, made for your case",
-        "body": "For each document: how to get it from your country, what it must include, how to translate it, and what to do if you can't get it.",
+        "body": "What to get, how to get it, and what to do if you can't.",
         "mockup": {
           "label": "Example of a document on a couple's list",
           "title": "Your documents",
@@ -234,7 +234,7 @@
       },
       "check": {
         "title": "Upload it, and know right away what to fix",
-        "body": "Each document is checked as soon as it's uploaded. Anything that needs fixing comes with clear steps, before you submit.",
+        "body": "Clear steps for every fix, before you submit.",
         "mockup": {
           "label": "Example of a document check",
           "title": "Police certificate",
@@ -251,7 +251,7 @@
       },
       "assistant": {
         "title": "Ask anything, in your language",
-        "body": "Which documents do we need? What if we can't get one? Get a clear answer, day or night.",
+        "body": "Get a clear answer, day or night.",
         "chat": {
           "label": "Example conversation with the Visamo assistant",
           "question": "My birth certificate is in English. Do I need to translate it?",
@@ -261,40 +261,14 @@
       },
       "tracker": {
         "title": "Know where you stand, and what's next",
-        "body": "Your own track through the process: what's behind you, what comes next, and how long until your next appointment.",
+        "body": "A timeline built for your specific case.",
         "mockup": {
           "label": "Example of the process tracker",
           "title": "Where you are",
-          "subtitle": "Example file",
-          "now": "You're here",
-          "steps": [
-            {
-              "status": "done",
-              "name": "Getting the documents ready"
-            },
-            {
-              "status": "done",
-              "name": "Filed, waiting for an answer",
-              "detail": "Filed on 3 Feb 2026"
-            },
-            {
-              "status": "done",
-              "name": "First appointment scheduled"
-            },
-            {
-              "status": "done",
-              "name": "B/1 visa received"
-            },
-            {
-              "status": "here",
-              "name": "Interview",
-              "detail": "Interview on 12 Nov 2026 · in 24 days"
-            },
-            {
-              "status": "next",
-              "name": "Approved: A/5 visa"
-            }
-          ]
+          "dates": {
+            "filed": "Filed on 3 Sep 2026",
+            "firstAppointment": "Appointment on 12 May 2027"
+          }
         }
       },
       "items": [

@@ -6,6 +6,7 @@ import type { Messages } from "@/i18n/messages";
 import type { ShownDates } from "@/lib/stage-dates";
 import { dateKind, isDated, type Stage, type StageDates } from "@/lib/stages";
 import { Icon } from "@/components/icons";
+import { StageMark } from "@/components/stage-mark";
 import { Field, Notice, SubmitButton, describe, inputClass } from "./auth-ui";
 import { cardFooter } from "./card-edit";
 import { Dialog } from "./dialog";
@@ -17,57 +18,6 @@ import { Choices, type StageAnswers } from "./onboarding-wizard";
 // (stageDefinitions) asks for it.
 
 type Labels = Messages["app"]["overview"]["stage"];
-
-/**
- * The stages where a visa is issued, marked with an icon. A married couple gets
- * two: the B/1 on the way and the A/5 at the end. The one at the end is bigger
- * and green from the start, so it's clear which way the process goes.
- */
-const visaStages: ReadonlySet<Stage> = new Set<Stage>(["b1", "approvedB1", "approvedA5"]);
-
-/**
- * The one stage that's about the couple and not the authorities: a heart, an
- * outline until they get there and filled from then on. Keep it the only one.
- */
-const togetherStage: Stage = "arrived";
-
-/** A stage's circle. They're all 24px but the last, which is bigger; the negative margin keeps it centered on the line. */
-function circleClass(state: "done" | "here" | "ahead", visa: boolean, last: boolean) {
-  const size = last ? "-m-1.5 size-9" : "size-6";
-  if (state === "done") return `${size} bg-teal-600 text-white`;
-  // The last stage has nothing to point to: a circle with the marker's halo. The rest are drawn by HereMarker.
-  if (state === "here") return last ? `${size} bg-teal-600 text-white shadow-[0_0_0_5px_var(--color-teal-100)]` : `${size} text-white`;
-  // An icon on the way is the line's gray, darker: its strokes are too thin to show in the same one.
-  return `${size} bg-white ring-2 ring-inset ${visa && last ? "text-teal-700 ring-teal-600" : "text-[#bdbab1] ring-line-200"}`;
-}
-
-/**
- * Where they are now: the stage's circle, drawn out to a point toward the next
- * one, with a halo. Down the list it points down; across, along the line as it
- * leaves the circle, which on the wave is a little up from a dip and down from
- * a peak. It fills the circle's box at twice its size, for the point and halo.
- */
-function HereMarker({ leaves, hollow }: { leaves: "up" | "level" | "down"; hollow: boolean }) {
-  const turn = {
-    up: "across:-rotate-[10deg] rtl:across:rotate-[190deg]",
-    level: "across:rotate-0 rtl:across:rotate-180",
-    down: "across:rotate-[10deg] rtl:across:rotate-[170deg]",
-  }[leaves];
-  const shape = "M17.25 0 7.34 8.53A11.25 11.25 0 1 1 7.34-8.53Z";
-  return (
-    <svg
-      viewBox="-24 -24 48 48"
-      aria-hidden="true"
-      focusable="false"
-      strokeLinejoin="round"
-      className={`pointer-events-none absolute top-1/2 left-1/2 size-[200%] max-w-none -translate-1/2 rotate-90 ${turn}`}
-    >
-      <path d={shape} strokeWidth="11.5" className="fill-teal-100 stroke-teal-100" />
-      <path d={shape} strokeWidth="1.5" className="fill-teal-600 stroke-teal-600" />
-      {hollow && <circle r="7" className="fill-white" />}
-    </svg>
-  );
-}
 
 /** Today's date where the user is, as `yyyy-mm-dd`, for the date inputs' limits. */
 function localToday() {
@@ -126,15 +76,13 @@ export function StageCard({
             const last = i === track.length - 1;
             const date = i <= current ? shown[s] : null;
             const peak = i % 2 === 1;
-            const visa = visaStages.has(s);
-            const together = s === togetherStage;
             // Down the list, the marker's point needs more room when the next circle is the last, the bigger one.
             const roomy = here && i === track.length - 2;
             return (
               <li
                 key={s}
                 aria-current={here ? "step" : undefined}
-                className={`relative flex gap-3 ${roomy ? "pb-6" : "pb-4"} last:pb-0 across:pb-0 across:text-center ${
+                className={`relative flex gap-3 ${roomy ? "pb-[25px]" : "pb-[17px]"} last:pb-0 across:pb-0 across:text-center ${
                   wave
                     ? "across:row-span-3 across:grid across:grid-cols-[minmax(0,1fr)] across:grid-rows-subgrid across:gap-0"
                     : "across:flex-col across:items-center across:gap-0 across:px-[5px]"
@@ -168,42 +116,27 @@ export function StageCard({
                     />
                   </svg>
                 )}
-                <span
-                  aria-hidden
-                  className={`relative flex shrink-0 items-center justify-center rounded-full ${circleClass(
-                    done ? "done" : here ? "here" : "ahead",
-                    visa,
-                    last,
-                  )} ${
+                <StageMark
+                  stage={s}
+                  state={done ? "done" : here ? "here" : "ahead"}
+                  last={last}
+                  leaves={!wave ? "level" : peak ? "down" : "up"}
+                  className={
                     wave ? `across:col-start-1 across:row-start-2 across:justify-self-center ${peak ? "across:self-start" : "across:self-end"}` : ""
-                  }`}
-                >
-                  {here && !last && (
-                    <HereMarker leaves={!wave ? "level" : peak ? "down" : "up"} hollow={!visa && !together} />
-                  )}
-                  {visa ? (
-                    <Icon name="visa" className={`relative ${last ? "size-5" : "size-3.5"}`} />
-                  ) : together ? (
-                    <Icon
-                      name="heart"
-                      className="relative size-3.5"
-                      {...(done || here ? { fill: "currentColor", strokeWidth: 1.2 } : { strokeWidth: 2 })}
-                    />
-                  ) : (
-                    done && <Icon name="check" className="size-4" />
-                  )}
-                </span>
+                  }
+                />
                 <span
-                  className={`block min-w-0 pt-px ${
+                  className={`block min-w-0 ${
                     wave
                       ? `across:col-start-1 across:w-[min(200%-14px,150px)] across:justify-self-center ${
-                          peak ? "across:row-start-1 across:self-end across:pt-0 across:pb-3" : "across:row-start-3 across:pt-3"
+                          peak ? "across:row-start-1 across:self-end across:pb-3" : "across:row-start-3 across:pt-3"
                         }`
                       : "across:max-w-full across:pt-3"
                   }`}
                 >
+                  {/* Down the list, a line as tall as the circle, so the two are centered on each other. */}
                   <span
-                    className={`block text-[15px] across:text-sm across:text-balance ${
+                    className={`block text-[15px] down:leading-6 across:text-sm across:text-balance ${
                       here ? "font-semibold text-teal-700" : done ? "text-navy-900" : "text-slate-500"
                     }`}
                   >

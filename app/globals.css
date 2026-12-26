@@ -143,22 +143,6 @@ body {
   animation: rise 0.5s ease-out both;
 }
 
-/* A slow ring spreading from the home page's "You're here" stage. */
-@keyframes halo {
-  from {
-    transform: scale(1);
-    opacity: 0.3;
-  }
-  to {
-    transform: scale(2);
-    opacity: 0;
-  }
-}
-
-.animate-halo {
-  animation: halo 2.4s ease-out infinite;
-}
-
 /* A ring pulsing out of a reviewed finding's badge until the couple opens it
    (components/app/documents-board.tsx). Still, with reduced motion: the
    badge's fill is enough. */
@@ -260,6 +244,59 @@ body {
   mask-image: linear-gradient(var(--dots-corner), transparent 58%, #000);
 }
 
+/* The home page's dots: a slightly tilted grid that fades out, in the hero and
+   in the features section's top corner. The mask is on the box and the grid on
+   ::before, so the tilt turns the dots and not the fade. Drawn for the top
+   right; RTL mirrors it, tilt and all. */
+.tilted-dots {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tilted-dots:dir(rtl) {
+  scale: -1 1;
+}
+.tilted-dots::before {
+  content: "";
+  position: absolute;
+  /* Bigger than the box, so its corners stay covered when it turns. */
+  inset: -100%;
+  rotate: -11deg;
+  /* Wider gaps than rows, so the dots don't line up on a diagonal. Even
+     numbers: a dot centered on half a pixel is a dash on a 1x screen. */
+  background: radial-gradient(circle, var(--dot)) 0 0 / 24px 18px;
+}
+
+/* The same fade as .texture-dots, from the corner where the glow sits. */
+.hero-dots {
+  --dot: rgb(15 42 68 / 0.13) 1px, transparent 1.2px;
+  inset: 0;
+  mask-image: radial-gradient(ellipse 60% 70% at 85% 15%, #000, transparent 75%);
+}
+
+/* Across from the title, fading out wide and shallow before the text. */
+.corner-dots {
+  --dot: rgb(47 127 118 / 0.32) 1px, transparent 1.5px;
+  top: 0;
+  inset-inline-end: 0;
+  /* Until `lg` the title is centered, so the dots stay in the strip above it. */
+  width: 100%;
+  height: 90px;
+  mask-image: radial-gradient(farthest-side at 100% 0, #000 10%, rgb(0 0 0 / 0.55) 45%, transparent);
+}
+@media (width >= 40rem) {
+  .corner-dots {
+    width: 85%;
+    height: 120px;
+  }
+}
+@media (width >= 64rem) {
+  .corner-dots {
+    width: min(68%, 1000px);
+    height: 260px;
+  }
+}
+
 /* The overview's documents button (components/app/nudge-arrow.tsx): its
    arrow nudges forward seven times (15 seconds), then rests, so it reads as something to tap. It moves
    with `translate`, not `transform`, which .flip-rtl uses to mirror it. */
@@ -355,7 +392,7 @@ body {
   }
 }
 
-/* Hero texture. The dot grid fades out from the corner where the glow sits
+/* Header texture (the home page's is .tilted-dots). The dot grid fades out from the corner where the glow sits
    (inline-end, so it mirrors in RTL); the grain is inline SVG noise. */
 .texture-dots {
   background-image: radial-gradient(rgb(15 42 68 / 0.13) 1px, transparent 1.2px);

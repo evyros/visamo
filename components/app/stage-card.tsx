@@ -58,10 +58,11 @@ export function StageCard({
             const state: StageState = done ? "done" : here ? "here" : "ahead";
             const date = i <= current ? shown[s] : null;
             const peak = i % 2 === 1;
-            // Where the line leaves this circle and meets the next one: the last, a passport taller than they are, halfway up.
+            // Where the line leaves this circle and meets the next one, center to center. The last is a passport, taller
+            // than they are, so its center is closer to the middle of the wave.
             const y = peak ? 0 : 44;
             const toLast = i === track.length - 2;
-            const nextY = toLast ? 22 : 44 - y;
+            const nextY = toLast ? (peak ? 12.7 : 31.3) : 44 - y;
             // From where they are it leaves in a straight line, at the angle their circle points.
             const rise = (nextY - y) * 0.33;
             // The last step is 20px further along, as the passport is wider than the circles: so is the end of the line to it.

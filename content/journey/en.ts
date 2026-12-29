@@ -214,7 +214,7 @@ export const journeyEn: JourneyTexts = {
                 kind: "note",
                 icon: "idCard",
                 title: `Keep ${c.foreign.name}'s visa valid`,
-                text: "If it's about to expire before the first B/1, go to the branch's walk-in hours and ask for an extension.",
+                text: "If it's about to expire before the first B/1, schedule an appointment with your branch, go there in person, and ask for an extension.",
               },
         {
           kind: "faq",
@@ -222,7 +222,7 @@ export const journeyEn: JourneyTexts = {
             ...branchFelt(c),
             {
               q: "What if we hear nothing?",
-              a: "It depends on how busy your branch is, so choose the right time to contact it. Start with an email, with both your names, your ID and passport numbers, and the reference number. If they don't answer, go in person at the walk-in hours.",
+              a: "It depends on how busy your branch is, so choose the right time to contact it. Start with an email, with both your names, your ID and passport numbers, and the reference number. If they don't answer, schedule an appointment and go there in person.",
             },
             {
               q: "What if they asked for a correction in our file?",

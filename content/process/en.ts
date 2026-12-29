@@ -439,7 +439,7 @@ export const processEn: ProcessTexts = {
         ...only(a.location === "bothInIsrael", {
           tone: "important" as const,
           title: "File before the foreign partner's visa runs out",
-          text: "If they're here on another visa (student, work, volunteer, tourist), file while it's still valid, then go to the branch to settle their status until the decision. If it can't be extended, ask for a B/2 visa in between, so they're never without one.",
+          text: "If they're here on another visa (student, work, volunteer, tourist), file while it's still valid, then book an appointment and go to the branch to settle their status until the decision. If it can't be extended, ask for a B/2 visa in between, so they're never without one.",
         }),
         ...only(a.location === "partnerAbroad", {
           tone: "critical" as const,
@@ -506,7 +506,7 @@ export const processEn: ProcessTexts = {
     appointment: (a) => {
       const faq = {
         q: "Can someone else go to the appointment for us?",
-        a: "No. No one can go to a Misrad Hapnim branch in your place, to an appointment or to the walk-in hours.",
+        a: "No. No one can go to a Misrad Hapnim branch in your place.",
       };
       if (a.location === "partnerAbroad") {
         return {

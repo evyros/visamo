@@ -115,6 +115,17 @@ What makes it longer:
 A complete, accurate file from the start is the best way to keep the waits
 short: most of the extra time comes from documents asked for later.
 
+## Going to your branch: by appointment only
+
+**This is a new rule: from January 1, 2027, every service at every Misrad
+Hapnim branch is by appointment only.** There are no more walk-in hours
+(קבלת קהל ללא תור). Whenever you need to go to your branch, for example to ask
+about an application they haven't answered or to extend a visa, book an
+appointment online and go there in person. For the visa department (מחלקת
+אשרות), book with its online form:
+https://www.gov.il/he/service/schedule_meeting_visas_department. Advice to come without an appointment,
+early in the morning, is from before this rule.
+
 ## Who can sponsor
 
 - **An Israeli citizen.** A married partner of a different sex ends the

@@ -691,7 +691,7 @@ export const guidesEn: Guides = {
       title: "How long the Israel partner visa takes, stage by stage",
       answer:
         "For a married couple, the foreign partner is on a **B/1** visa for up to 6 months, then on **A/5** for 4 years, and then gets permanent status. For a common-law couple, it's 3 years on B/1, then 4 years on A/5. Before all this, getting the first answer to your application and the first appointment usually takes a few weeks to a few months, depending on your [Misrad Hapnim](/guide/glossary#misrad-hapnim) branch.",
-      updated: "2026-10-07",
+      updated: "2026-12-29",
       sections: [
         {
           id: "before",
@@ -707,7 +707,7 @@ export const guidesEn: Guides = {
             "Misrad Hapnim has no deadline for answering. The first answer usually takes a few weeks to a few months, depending on the branch, and the appointment it gives may be months later. [How busy each branch is](/branches)",
             "The answer is either a request for more documents, or a first appointment at your branch.",
             {
-              note: "No answer after a month? Don't email: go to your branch in person, at the walk-in hours, with both your names, your ID and passport numbers, and the reference number.",
+              note: "No answer after a month? Don't email: book an appointment and go to your branch in person, with both your names, your ID and passport numbers, and the reference number.",
             },
           ],
         },
@@ -775,7 +775,7 @@ export const guidesEn: Guides = {
               list: [
                 "**The wrong branch.** The application goes to the branch of the address in the Israeli partner's Teudat Zehut. If you moved, update the address before you file.",
                 "**The Israeli partner being abroad.** The office is unlikely to move the file forward while they're abroad for long.",
-                "**Waiting quietly.** If you've heard nothing after a month, go to the branch in person, at the walk-in hours.",
+                "**Waiting quietly.** If you've heard nothing after a month, book an appointment and go to the branch in person.",
               ],
             },
           ],
@@ -796,7 +796,7 @@ export const guidesEn: Guides = {
         },
         {
           q: "Can we speed it up?",
-          a: "File only when the file is complete, make sure the Israeli partner's address is up to date, don't travel abroad between the police certificate and the B/1, and after a month of silence go to the branch in person. A common-law couple can ask for the interview at the appointment where they show the original documents.",
+          a: "File only when the file is complete, make sure the Israeli partner's address is up to date, don't travel abroad between the police certificate and the B/1, and after a month of silence book an appointment and go to the branch in person. A common-law couple can ask for the interview at the appointment where they show the original documents.",
         },
       ],
       related: ["partner-visa-israel", "entry-permit"],

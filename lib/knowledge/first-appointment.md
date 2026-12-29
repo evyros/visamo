@@ -13,7 +13,7 @@ What comes out of it depends on where the foreign partner is.
   see [both-abroad.md](both-abroad.md).
 
 No one can go to a Misrad Hapnim branch for you. You can't send someone else
-in your place, to an appointment or to the walk-in hours.
+in your place.
 
 ## What to bring
 
@@ -92,8 +92,8 @@ If the foreign partner is in Israel on a visa that has nothing to do with
 your relationship (a student visa, a caregiver's or another worker's B/1, a
 volunteer or work-holiday visa, a tourist visa):
 
-- **File before that visa expires,** and then go to the branch, while it's
-  still valid, to settle their status until the application is decided.
+- **File before that visa expires,** and then book an appointment
+  and go to the branch, while it's still valid, to settle their status until the application is decided.
 - **The current visa should be extended** until the decision, as long as they
   keep to its terms (still studying, still working where it allows). If it
   can't be, the office gives a B/2 (tourist) visa in between: ask for it
@@ -106,8 +106,8 @@ volunteer or work-holiday visa, a tourist visa):
 - **If their visa expires before the first B/1 visa:** whatever visa the
   foreign partner is on, if it expires before Misrad Hapnim has processed
   your application and given them the first B/1 visa of the gradual
-  process, they must go to the branch's walk-in hours and ask for an
-  extension.
+  process, they must book an appointment at the branch, go there in person
+  and ask for an extension.
 - **Two applications at once:** you can't have two visa applications open at
   the same time (other than asylum, aliyah or conversion). If another one is
   still pending, you choose one.
@@ -122,8 +122,8 @@ volunteer or work-holiday visa, a tourist visa):
   - **File quickly,** before their tourist visa expires.
   - **Ask the branch to extend their visa** so they can stay for the
     gradual process. Misrad Hapnim should extend it while the application
-    is processed. To ask, go to the branch's walk-in hours (without an
-    appointment), early in the morning.
+    is processed. To ask, book an appointment at the branch and go there in
+    person.
   - **The office sees it as a problem** that you didn't go through the
     formal procedure. There are no formal consequences, but it may look
     more closely at your case.
@@ -166,9 +166,9 @@ By procedure 5.2.0008, if they stay and apply from Israel:
   interview you and decide on the A/5. A common-law couple offered only 6
   months can point the clerk to procedure 5.2.0009.
 - **Extending the B/1:** if the appointment you get to extend it is
-  scheduled for after the foreign partner's visa expires, they must go to
-  the branch's walk-in hours and ask for an extension, the same as before
-  the first B/1.
+  scheduled for after the foreign partner's visa expires, they must book
+  an earlier appointment at the branch, go there in person and ask for an
+  extension, the same as before the first B/1.
 - **Ask for the inter-visa too.** The inter-visa (אינטר ויזה, a multiple-entry
   visa) is a second sticker that keeps the main visa valid when the foreign
   partner travels abroad. Without it, leaving Israel ends the main visa.

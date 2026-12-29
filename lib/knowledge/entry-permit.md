@@ -59,8 +59,8 @@ invitation" in [visiting.md](visiting.md).
 A couple can still file while the foreign partner is in Israel on a tourist
 visa (except when they came on a tourist invitation). File before it
 expires. Misrad Hapnim should extend their visa while
-the application is processed: ask for it at the branch's walk-in hours,
-early in the morning. See "On another visa" in
+the application is processed: book an appointment at the branch, go there in
+person and ask for it. See "On another visa" in
 [first-appointment.md](first-appointment.md).
 
 However, the office always sees it as a problem that you didn't go through
@@ -85,8 +85,8 @@ waiting for an answer. In practice, if your relationship rests on strong
 ground, with proof that you've lived together abroad (a short-term lease,
 shared expenses and the like), you can try to speed it up:
 
-1. Instead of filing online first, the Israeli partner goes to the branch
-   without an appointment. Come early in the morning, before it opens.
+1. Instead of filing online first, the Israeli partner books an
+   appointment at the branch and goes there in person.
 2. Explain your situation, and bring all the proof with you.
 3. Ask them to grant the entry permit, or even a B/1 visa (ב/1), so the
    foreign partner can come to Israel and continue the process here.
@@ -121,7 +121,7 @@ one-way ticket.
 
 - **If the permit came from your branch:** they enter Israel on a B/2 visa
   (ב/2), as a status in between. Tell your branch as soon as they arrive, by
-  email or in person. The office then calls you in to get the B/1 visa
+  email, or in person with an appointment. The office then calls you in to get the B/1 visa
   (ב/1), or sets a date for an interview. An interview is usually set only
   once the foreign partner is in Israel.
 - **If you both live abroad:** you file the full application online after

@@ -36,8 +36,8 @@ recognize him as the father (procedure 5.2.0004, הכרה באבהות). The hos
 issues the birth notice (הודעת לידה) without a final ID number and sends
 you to your branch (procedure 2.2.0008).
 
-Both parents go to the branch in person, with ID documents and the visa the
-mother entered on, **within 3 months of the birth** (§ב). What's accepted
+Both parents book an appointment and go to the branch in person, with ID
+documents and the visa the mother entered on, **within 3 months of the birth** (§ב). What's accepted
 depends on when you applied (§ג):
 
 - **Married, and you filed before the pregnancy began,** with enough proof

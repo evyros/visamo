@@ -97,8 +97,8 @@ branch. If either of you changes your name, you both go. Bring:
 - the Israeli partner's Teudat Zehut and passport, and the foreign partner's
   passport.
 
-Without a name change, it's usually a walk-in service. With one, you both
-go, and book an appointment: the Teudat Zehut and passport are replaced.
+Either way, book an appointment first. With a name change, the Teudat Zehut
+and passport are replaced too.
 
 By law, the marriage is registered within 30 days of the wedding. It isn't
 strictly enforced: you can register it later. If you're already in the
@@ -125,8 +125,9 @@ your relationship is genuine: that's checked separately.
 **Do I have to register our marriage before we apply?**
 Yes, in practice. The Israeli partner must be registered as married, with it
 on their appendix (ספח), before the application: offices enforce it, and
-without it the process can be delayed significantly. Go to your Misrad
-Hapnim branch with the marriage certificate to register it.
+without it the process can be delayed significantly. Book an
+appointment at your Misrad Hapnim branch, and go there with the marriage
+certificate to register it.
 
 **What if the marriage certificate isn't accepted?**
 If it isn't admissible under the procedure for registering civil status,

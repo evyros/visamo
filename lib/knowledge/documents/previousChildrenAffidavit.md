@@ -7,9 +7,20 @@ children from before your relationship or from a previous marriage, and who
 has guardianship of them, or states that they have none. Children who stay
 behind are listed too.
 
-By the procedure, it's part of the file. In practice, a foreign partner who
-is abroad signs it once they're in Israel with the entry permit: the online
-application can be filed without it.
+**If you're married,** it's part of the file, by the procedure.
+
+**If you're common-law partners (ידועים בציבור),** it isn't usually asked for
+with the application, but it's recommended to bring it anyway:
+
+- **It can save time:** the office can still ask for it later in the process.
+  Bringing it from the start answers that before it's asked, and can speed
+  things up.
+- **It often costs nothing more:** if the foreign partner already makes
+  another affidavit, like one about their personal status, the children can
+  be added to it in one more sentence, for the same price.
+
+In practice, a foreign partner who is abroad signs it once they're in Israel
+with the entry permit: the online application can be filed without it.
 
 ## How to get it
 
@@ -56,10 +67,16 @@ Children who move to Israel also need their own documents (see
 
 **The statement.** Fill in the details in square brackets, and leave the
 signature empty until the foreign partner is in front of whoever confirms
-it: only they sign it, not the Israeli partner. It's written for a foreign
-partner without children. With children, replace the line "I don't
-have any children" with each child and their details: their full name, date
-of birth, and who has guardianship of them.
+it: only they sign it, not the Israeli partner. It's written for a married
+foreign partner without children:
+
+- **With children:** replace the line "I don't have any children" with each
+  child and their details: their full name, date of birth, and who has
+  guardianship of them.
+- **If you aren't married to each other:** replace lines b, c and d with one
+  line: "I have never been married, and I am not married now." If the foreign
+  partner is divorced or widowed, write the date their last marriage ended
+  instead.
 
 Statement
 
@@ -83,10 +100,14 @@ Signature                            Date
 ## Questions
 
 **My partner has no children. Do we still need it?**
-Yes, if you're married. Without children, it states that they have none.
+Yes, if you're married: it states that they have none. If you're common-law
+partners, it's recommended, also without children.
 
 **We're common-law partners. Do we need it?**
-No. Common-law couples (ידועים בציבור) don't bring it.
+It's usually only asked of married couples, but it's recommended for you too.
+The office can ask for it later, so having it from the start can speed up the
+process. And if the foreign partner already makes another affidavit, adding a
+sentence about children to it costs nothing more.
 
 **Does the Israeli partner sign it too?**
 No. Only the foreign partner signs it, in front of the lawyer.

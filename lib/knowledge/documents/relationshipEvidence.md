@@ -20,3 +20,9 @@ relationship: how you met and how long you've been together.
   per file.
 - **More photos for the appointment:** prepare more, arranged the same way,
   4 to 9 photos per page, and attach them.
+
+## Questions
+
+**What's the ideal number of photos?**
+20 to 30 photos, from different times. 10 is only the minimum. You can add a
+title to each photo.

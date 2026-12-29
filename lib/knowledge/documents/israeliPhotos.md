@@ -23,6 +23,11 @@ The Population and Immigration Authority's format for passport photos:
 No. These are photos of the face in the format used for passports, printed
 at a photo shop or photo booth, not a scan or photo of a passport's pages.
 
+**Can we take the picture ourselves?**
+Yes, but it's best to go to a local photo shop and pay about 30 NIS. They
+take it in the exact format Misrad Hapnim requires, so you don't risk getting
+it wrong.
+
 **What do we upload?**
 A scan of the printed photo, or the digital file the photo shop gives you:
 either is fine, as long as it's in the passport format. Bring the printed

@@ -162,11 +162,11 @@ export function SentimentBar({ stats, t, locale }: { stats: BranchStats; t: Bran
   );
 }
 
-/** Which color is which, once for every card's bar. */
-export function SentimentLegend({ t }: { t: BranchesTexts }) {
+/** Which color is which, once for every card's bar. `titleRow`: on a phone, with its title on a row of its own. */
+export function SentimentLegend({ t, titleRow = false }: { t: BranchesTexts; titleRow?: boolean }) {
   return (
     <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-      <span className="font-semibold text-navy-900">{t.sentiment.title}:</span>
+      <span className={`font-semibold text-navy-900 ${titleRow ? "max-md:w-full" : ""}`}>{t.sentiment.title}:</span>
       {sentimentIds.map((id) => (
         <span key={id} className="flex items-center gap-1.5 text-slate-700">
           <span className="size-3 rounded-[4px]" style={{ background: SENTIMENT_COLOR[id] }} />

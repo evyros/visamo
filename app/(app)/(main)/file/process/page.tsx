@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
+import { branchesPath, getBranchesTexts } from "@/content/branches";
 import { coupleOf, stageText } from "@/content/journey";
 import { getAppDictionary, getAppLocale } from "@/i18n/app-locale";
 import { branchNameParts, calendarPage, formatDaysAhead, todayInIsrael } from "@/i18n/format";
 import { format } from "@/i18n/messages";
 import { caseOptions } from "@/i18n/options";
 import { branchLoad } from "@/lib/branch-load";
+import { getBranchStats } from "@/lib/branch-reports";
 import { caseDetails } from "@/lib/case-documents";
 import { requireCase } from "@/lib/session";
+import { localePath, site } from "@/lib/site";
 import { shownDates } from "@/lib/stage-dates";
 import { dateKind, isDated, trackOf, type Stage } from "@/lib/stages";
 import { BranchChange } from "@/components/app/branch-change";
 import { AskChatFooter, hereId, ProcessTimeline, type TimelineStage } from "@/components/app/process-timeline";
 import { ScrollTo } from "@/components/app/scroll-to";
 import { UpdateStage } from "@/components/app/update-stage";
+import { SentimentBar, SentimentLegend } from "@/components/branch-stats";
 import { Icon } from "@/components/icons";
 
 /** The timeline's two buttons: updating the stage, and choosing a branch. */
@@ -28,10 +32,11 @@ export async function generateMetadata(): Promise<Metadata> {
 // couple's answers. It only explains: nothing here is ticked off.
 export default async function ProcessPage() {
   const { caseId } = await requireCase();
-  const [{ row, details, branch }, messages, locale] = await Promise.all([
+  const [{ row, details, branch }, messages, locale, reports] = await Promise.all([
     caseDetails(caseId),
     getAppDictionary(),
     getAppLocale(),
+    getBranchStats(),
   ]);
   const t = messages.app.process;
   const labels = messages.app.overview.stage;
@@ -40,8 +45,11 @@ export default async function ProcessPage() {
   const current = track.indexOf(stage);
   // Without the street, like on the overview: the area stays, as Jerusalem has a few.
   const city = branch && branchNameParts(messages.app.onboarding.branches[branch]).city;
+  // How couples felt about it, as on the website's branches page: only once enough of them reported on it.
+  const felt = branch && reports.branches[branch].sentiment ? reports.branches[branch] : null;
+  const branchesTexts = getBranchesTexts(locale);
   const couple = coupleOf(details, {
-    branch: branch && city ? { name: city, load: branchLoad[branch] } : null,
+    branch: branch && city ? { name: city, load: branchLoad[branch], felt: !!felt } : null,
     filed: current >= track.indexOf("filed"),
   });
   const { shown } = shownDates({ stage, dates: row.stageDates, track }, labels, locale);
@@ -92,6 +100,15 @@ export default async function ProcessPage() {
             className={`inline-flex items-center gap-2.5 text-start ${buttonLook}`}
           />
         }
+        branchFelt={
+          felt && (
+            <div className="space-y-3">
+              <SentimentLegend t={branchesTexts} titleRow />
+              <SentimentBar stats={felt} t={branchesTexts} locale={locale} />
+            </div>
+          )
+        }
+        branchesUrl={new URL(localePath(locale, branchesPath), site.url).toString()}
         update={
           <UpdateStage
             t={labels}

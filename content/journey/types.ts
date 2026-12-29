@@ -28,8 +28,8 @@ export type Couple = {
   nativ: boolean;
   /** Children are moving, and the ministry has to hear from their other parent. */
   otherParent: boolean;
-  /** Their branch's name and how busy it is, or null while it isn't chosen. */
-  branch: { name: string; load: BranchLoad } | null;
+  /** Their branch's name, how busy it is, and whether enough couples reported on it to show how they felt. Null while it isn't chosen. */
+  branch: { name: string; load: BranchLoad; felt: boolean } | null;
   /** The application is in: too late for advice on filing it. */
   filed: boolean;
   /** First names, and the genders Hebrew needs. */
@@ -51,6 +51,9 @@ export type BranchWait = {
 
 export type Item = { icon: IconName; title: string; text?: string };
 
+/** `felt`: about how couples felt about their branch. `link`, in the answer, links to the website's branches page. `note`: how to read the numbers, in a bullet of its own. */
+export type Question = { q: string; a: string; felt?: { link: string; note: string } };
+
 /** The parts an open stage is made of, each drawn its own way (components/app/process-timeline.tsx). */
 export type Block =
   /** A sentence or two in larger type, to open with. */
@@ -69,7 +72,8 @@ export type Block =
   | { kind: "road"; title: string; parts: { label: string; years: number }[]; end: string; text: string }
   /** `ask`: with a link to the chat under it. */
   | { kind: "note"; icon: IconName; title: string; text: string; ask?: boolean }
-  | { kind: "faq"; items: { q: string; a: string }[] }
+  /** `felt`: with how couples felt about their branch, charted over the answer. */
+  | { kind: "faq"; items: Question[] }
   /** The link to the couple's documents page. */
   | { kind: "documents"; label: string; text: string };
 

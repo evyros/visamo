@@ -34,9 +34,10 @@ for (const [married, marriedOutsideIsrael] of [[true, false], [true, true], [fal
                   foreign: { name: "Alex", female: foreignFemale },
                 });
 
-// Their branch only changes the wait for the first answer, so one couple is enough for it.
+// Their branch only changes the wait for the first answer and what couples say about it, so one couple is enough for it.
 for (const load of ["lessBusy", "typical", "busier", "unknown"] as const)
-  for (const filed of yesNo) couples.push({ ...couples[0], branch: { name: "Haifa", load }, filed });
+  for (const felt of yesNo)
+    for (const filed of yesNo) couples.push({ ...couples[0], branch: { name: "Haifa", load, felt }, filed });
 
 const stages = Object.keys(journeyEn) as Stage[];
 
@@ -92,7 +93,7 @@ function shape(block: Block) {
     case "range":
       return [block.kind, block.items.length, block.branch?.load];
     case "faq":
-      return [block.kind, block.items.length];
+      return [block.kind, ...block.items.map((item) => !!item.felt)];
     case "road":
       return [block.kind, ...block.parts.map((part) => part.years)];
     case "note":
@@ -131,6 +132,18 @@ describe("both languages", () => {
         for (const block of journey(locale, couple).flatMap((text) => text.blocks)) {
           if (block.kind === "range" && block.branch) expect(block.branch.text).toContain(block.branch.wait);
         }
+      }
+    }
+  });
+
+  it("ask what couples say about the branch only when enough of them reported on it", () => {
+    for (const couple of couples) {
+      for (const locale of ["en", "he"] as const) {
+        const asked = journey(locale, couple)
+          .flatMap((text) => text.blocks)
+          .flatMap((block) => (block.kind === "faq" ? block.items.filter((item) => item.felt) : []));
+        expect(asked).toHaveLength(couple.branch?.felt ? 1 : 0);
+        for (const { a, felt } of asked) expect(a).toContain(felt!.link);
       }
     }
   });

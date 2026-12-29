@@ -1,4 +1,4 @@
-import { only, type Block, type BranchWait, type Couple, type Item, type JourneyTexts } from "./types";
+import { only, type Block, type BranchWait, type Couple, type Item, type JourneyTexts, type Question } from "./types";
 
 /** The form of a word for this partner: masculine, feminine. */
 const by = (person: Couple["foreign"], male: string, female: string) => (person.female ? female : male);
@@ -66,6 +66,18 @@ const branchWait = ({ branch, filed }: Couple): BranchWait | null => {
     }
   }
 };
+
+/** How couples felt about their branch. None while too few reported on it, or it isn't chosen. */
+const branchFelt = ({ branch }: Couple): Question[] =>
+  branch?.felt
+    ? [
+        {
+          q: `מה זוגות אומרים על לשכת ${branch.name}?`,
+          a: `המספרים מבוססים על הסקר שלנו.`,
+          felt: { link: "הסקר שלנו", note: "זכרו, אנשים משתפים יותר כשמשהו משתבש, ולכן המספרים נוטים לצד השלילי." },
+        },
+      ]
+    : [];
 
 export const journeyHe: JourneyTexts = {
   preparing: (c) => ({
@@ -210,9 +222,14 @@ export const journeyHe: JourneyTexts = {
         {
           kind: "faq",
           items: [
+            ...branchFelt(c),
             {
               q: "מה אם לא שומעים כלום?",
               a: "זה תלוי בעומס בלשכה שלכם, אז בחרו את הזמן הנכון לפנות אליה. התחילו במייל, עם השמות של שניכם, מספרי תעודת הזהות והדרכון, ומספר הפנייה. אם לא עונים, לכו ללשכה בשעות קבלת הקהל.",
+            },
+            {
+              q: "מה אם ביקשו מאיתנו תיקון בתיק?",
+              a: "אם הייתה בתיק שלכם טעות, או שהיה חסר בו פרט או מסמך, משרד הפנים יבקש מכם לתקן או להשלים אותו. משיגים את מה שביקשו ושולחים ללשכה. זה כנראה יעלה לכם בעוד המתנה ארוכה לתשובה, תלוי בעומס בלשכה שלכם.",
             },
             c.start === "partnerAbroad"
               ? {
@@ -363,6 +380,10 @@ export const journeyHe: JourneyTexts = {
               q: `${c.foreign.name} ${by(c.foreign, "יכול", "יכולה")} לטוס עם כרטיס בכיוון אחד?`,
               a: `כן. עם היתר הכניסה, חברות התעופה נותנות ${joined("ל", c.foreign)} לעלות לטיסה גם עם כרטיס בכיוון אחד.`,
             },
+            ...only(!together, {
+              q: `מה אם ${c.foreign.name} לא ${by(c.foreign, "יכול", "יכולה")} להגיע תוך 3 חודשים?`,
+              a: `פנו ללשכה, ספרו לה על התוכניות שלכם ולמה ${c.foreign.name} לא ${by(c.foreign, "יכול", "יכולה")} להגיע תוך 3 חודשים, ובקשו הארכה.`,
+            }),
           ],
         },
       ],
@@ -421,6 +442,15 @@ export const journeyHe: JourneyTexts = {
               title: "ההמתנה לראיון יכולה להיות ארוכה",
               text: "היא עוברת לעיתים קרובות את 6 החודשים, ובלשכות העמוסות ביותר היא יכולה להגיע לשנה.",
             }),
+            {
+              kind: "faq",
+              items: [
+                {
+                  q: "מה אם ויזת ב/2 פגה לפני שמקבלים את ויזת ב/1?",
+                  a: "קבעו תור בלשכה שלכם, הגיעו אליה ובקשו הארכה. היא אמורה לאשר אותה.",
+                },
+              ],
+            },
           ],
         },
 

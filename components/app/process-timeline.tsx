@@ -35,6 +35,8 @@ export function ProcessTimeline({
   stages,
   branch,
   chooseBranch,
+  branchFelt,
+  branchesUrl,
   update,
 }: {
   t: Labels;
@@ -43,6 +45,10 @@ export function ProcessTimeline({
   branch: string | null;
   /** The button that opens the branches, for while it isn't chosen. */
   chooseBranch: ReactNode;
+  /** How couples felt about their branch, charted, for the question about it. */
+  branchFelt: ReactNode;
+  /** The website's branches page, which that question links to. */
+  branchesUrl: string;
   /** The button that moves the stage, at the end of the current one's details. */
   update: ReactNode;
 }) {
@@ -142,6 +148,8 @@ export function ProcessTimeline({
                         t={t}
                         branch={branch}
                         chooseBranch={chooseBranch}
+                        branchFelt={branchFelt}
+                        branchesUrl={branchesUrl}
                         date={s.date}
                       />
                     ))}
@@ -315,12 +323,46 @@ function BranchHead({ branch: { load, title, level, text, wait } }: { branch: Br
   );
 }
 
+/** How couples felt about their branch: the chart, and under it where the numbers come from, with a link to the branches page, and how to read them. */
+function BranchFelt({
+  answer,
+  link,
+  note,
+  branchesUrl,
+  chart,
+}: {
+  answer: string;
+  link: string;
+  note: string;
+  branchesUrl: string;
+  chart: ReactNode;
+}) {
+  const at = answer.indexOf(link);
+  return (
+    <>
+      <div className="pt-1 pb-4 md:pe-10">{chart}</div>
+      <ul className="list-disc space-y-1 ps-5 pb-[18px] marker:text-teal-600 text-sm leading-[22px] md:pe-10">
+        <li>
+          {answer.slice(0, at)}
+          <a href={branchesUrl} target="_blank" rel="noopener" className="font-medium text-teal-700 underline underline-offset-2">
+            {link}
+          </a>
+          {answer.slice(at + link.length)}
+        </li>
+        <li>{note}</li>
+      </ul>
+    </>
+  );
+}
+
 function BlockView({
   block,
   first,
   t,
   branch,
   chooseBranch,
+  branchFelt,
+  branchesUrl,
   date,
 }: {
   block: Block;
@@ -328,6 +370,8 @@ function BlockView({
   t: Labels;
   branch: string | null;
   chooseBranch: ReactNode;
+  branchFelt: ReactNode;
+  branchesUrl: string;
   date?: TimelineStage["date"];
 }) {
   const section = (title: string, children: ReactNode) => (
@@ -545,7 +589,11 @@ function BlockView({
                   className="mt-0.5 size-5 text-slate-500 transition-transform group-open/question:rotate-180"
                 />
               </summary>
-              <p className="pb-[18px] md:pe-10">{item.a}</p>
+              {item.felt ? (
+                <BranchFelt answer={item.a} link={item.felt.link} note={item.felt.note} branchesUrl={branchesUrl} chart={branchFelt} />
+              ) : (
+                <p className="pb-[18px] md:pe-10">{item.a}</p>
+              )}
             </details>
           ))}
         </div>,

@@ -1,4 +1,4 @@
-import { only, type Block, type BranchWait, type Couple, type Item, type JourneyTexts } from "./types";
+import { only, type Block, type BranchWait, type Couple, type Item, type JourneyTexts, type Question } from "./types";
 
 const permanentEnd = (c: Couple) =>
   c.permanentResident || !c.married || c.sameSex ? "Permanent residency" : "Permanent status";
@@ -62,6 +62,18 @@ const branchWait = ({ branch, filed }: Couple): BranchWait | null => {
     }
   }
 };
+
+/** How couples felt about their branch. None while too few reported on it, or it isn't chosen. */
+const branchFelt = ({ branch }: Couple): Question[] =>
+  branch?.felt
+    ? [
+        {
+          q: `What do couples say about the ${branch.name} branch?`,
+          a: `The numbers come from our branch survey.`,
+          felt: { link: "our branch survey", note: "Remember, people share more when something goes wrong, so they lean negative." },
+        },
+      ]
+    : [];
 
 export const journeyEn: JourneyTexts = {
   preparing: (c) => ({
@@ -207,9 +219,14 @@ export const journeyEn: JourneyTexts = {
         {
           kind: "faq",
           items: [
+            ...branchFelt(c),
             {
               q: "What if we hear nothing?",
               a: "It depends on how busy your branch is, so choose the right time to contact it. Start with an email, with both your names, your ID and passport numbers, and the reference number. If they don't answer, go in person at the walk-in hours.",
+            },
+            {
+              q: "What if they asked for a correction in our file?",
+              a: "If there was a mistake, a missing detail or a missing document in your file, Misrad Hapnim will ask you to provide them with the fix. You get it and send it to the branch. That will probably cost you another long wait for them to reply, depending on your branch's busyness.",
             },
             c.start === "partnerAbroad"
               ? {
@@ -353,6 +370,10 @@ export const journeyEn: JourneyTexts = {
               q: `Can ${c.foreign.name} fly on a one-way ticket?`,
               a: `Yes. With the entry permit, airlines let ${c.foreign.name} board, even on a one-way ticket.`,
             },
+            ...only(!together, {
+              q: `What if ${c.foreign.name} can't come within 3 months?`,
+              a: `Contact your branch, tell them about your plans and why ${c.foreign.name} can't come within 3 months, and ask for an extension.`,
+            }),
           ],
         },
       ],
@@ -411,6 +432,15 @@ export const journeyEn: JourneyTexts = {
               title: "The wait for an interview can be long",
               text: "It often passes 6 months, and at the busiest branches it can reach a year.",
             }),
+            {
+              kind: "faq",
+              items: [
+                {
+                  q: "What if the B/2 runs out before the B/1?",
+                  a: "Schedule an appointment with your branch, go there in person, and ask for an extension. They should grant it.",
+                },
+              ],
+            },
           ],
         },
 

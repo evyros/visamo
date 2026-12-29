@@ -124,11 +124,19 @@ export function StageCard({
           })}
         </StageList>
       </div>
-      {/* The footer, with faint dots in its corner (globals.css). It opens at their stage, except the first, already in view. */}
+      {/* The footer, with faint dots in its corner (globals.css). People kept missing it, so its arrow is in a solid
+          circle, like a button, unlike the plain "See all activity". It opens at their stage, except the first, already in view. */}
       {linked && (
-        <Link href={current > 0 ? `/file/process#${hereId}` : "/file/process"} className={`footer-dots ${cardFooter}`}>
-          {t.process}
-          <Icon name="arrow" className="ms-1.5 inline-block size-4 align-[-0.15em]" />
+        <Link href={current > 0 ? `/file/process#${hereId}` : "/file/process"} className={`group footer-dots ${cardFooter}`}>
+          <span className="flex items-center justify-center gap-2">
+            {t.process}
+            <span
+              aria-hidden
+              className="inline-flex size-[22px] shrink-0 items-center justify-center rounded-full bg-teal-600 text-white transition duration-200 group-hover:translate-x-1 group-hover:bg-teal-700 rtl:group-hover:-translate-x-1"
+            >
+              <Icon name="arrow" className="size-3.5" />
+            </span>
+          </span>
         </Link>
       )}
     </section>

@@ -48,8 +48,8 @@ broken. Not every couple is asked for one, but it isn't rare.
 ## The decision letter
 
 - **It comes in writing,** often by registered mail. If the office tells you
-  a letter was sent and it hasn't arrived, book an appointment at the
-  branch and ask for it by hand: the deadlines run from when you get it.
+  a letter was sent and it hasn't arrived, go to the branch and ask for it
+  by hand: the deadlines run from when you get it.
 - **It says** the amount, the conditions, the deadline to pay (in practice,
   usually 21 to 30 days), and often how long the deposit is held. Keep it.
   When you ask for the deposit back, what counts is what's written in it,

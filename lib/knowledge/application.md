@@ -70,11 +70,11 @@ everything, or it shows an error:
   everything again.
 
 **Can I just go to the branch and have them fix it?**
-Yes, with an appointment, but it's a common problem with the online form, so first try the steps
+Yes, but it's a common problem with the online form, so first try the steps
 above: check the files, use a computer, and try another browser or network.
 If it still won't work, email your branch a screenshot, with both your names
-and ID or passport numbers. If they don't answer, book an appointment and
-go there in person, with the screenshot and your documents printed. Filing is online, so
+and ID or passport numbers. If they don't answer, go at the walk-in hours,
+early, with the screenshot and your documents printed. Filing is online, so
 the branch may send you back to the form; in practice, a clerk can sometimes
 fix the problem in your file, or take the documents on paper.
 
@@ -92,9 +92,9 @@ fix the problem in your file, or take the documents on paper.
   valid visa to return on.
 - **Keep the foreign partner's visa valid.** If the visa they're in Israel
   on expires before Misrad Hapnim has processed your application and given
-  them the first B/1 visa of the gradual process, they must book an
-  appointment at the branch, go there in person and ask for an extension: see
-  "On another visa" in [first-appointment.md](first-appointment.md).
+  them the first B/1 visa of the gradual process, they must go to the
+  branch's walk-in hours and ask for an extension: see "On another visa" in
+  [first-appointment.md](first-appointment.md).
 - **Your documents don't expire while you wait.** The day you filed the
   online application is what counts: a document that was valid then, like a
   police certificate issued in the last 6 months, stays good for your file,
@@ -116,8 +116,7 @@ a few months later.
 
 - **No answer after 3 weeks:** email your branch with both your names, your
   ID and passport numbers, the reference number, and a short question. Many
-  branches don't answer emails; then book an appointment and go there in
-  person.
+  branches don't answer emails; then go in person, at the walk-in hours.
 - **The call center (\*3450)** doesn't book visa appointments, and its staff
   aren't trained on visas: don't rely on what it tells you about the process.
 

@@ -115,16 +115,17 @@ What makes it longer:
 A complete, accurate file from the start is the best way to keep the waits
 short: most of the extra time comes from documents asked for later.
 
-## Going to your branch: by appointment only
+## Going to your branch: walk-in hours and appointments
 
-**This is a new rule: from January 1, 2027, every service at every Misrad
-Hapnim branch is by appointment only.** There are no more walk-in hours
-(קבלת קהל ללא תור). Whenever you need to go to your branch, for example to ask
-about an application they haven't answered or to extend a visa, book an
-appointment online and go there in person. For the visa department (מחלקת
-אשרות), book with its online form:
-https://www.gov.il/he/service/schedule_meeting_visas_department. Advice to come without an appointment,
-early in the morning, is from before this rule.
+In December 2026, the Population and Immigration Authority announced that from
+January 1, 2027, every service at its branches is by appointment only. **This
+does NOT apply to visa services:** the Authority confirmed that they continue
+as before. You can still go to your branch's walk-in hours without an
+appointment, for example to ask about an application they haven't answered or
+to extend a visa.
+
+The new rule does apply to the branches' other services, like registering a
+marriage: for those, book an appointment online and go there in person.
 
 ## Who can sponsor
 

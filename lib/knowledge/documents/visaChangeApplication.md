@@ -31,8 +31,10 @@ The form is on the Population and Immigration Authority's site (see
   with a phone number.
 - **The spouse's details** (פרטים של בן/בת הזוג): the Israeli partner's name,
   ID number and citizenship, and their status in Israel.
-- **Children under 18,** if any: their names, country and date of birth.
-  Each family member who applies needs their own form.
+- **Children under 18** (ילדים עד גיל 18), if any: their names, country and
+  date of birth. List all of the foreign partner's children under 18, also
+  those who live abroad and aren't moving to Israel. A child who is in Israel
+  and applies too also needs a form of their own (see the questions below).
 - **The declaration,** signed: that the details are true, that they haven't
   committed a criminal offense or acted against the Jewish people or the
   security of Israel, have no disease that endangers public health, aren't
@@ -43,3 +45,17 @@ The form is on the Population and Immigration Authority's site (see
 
 The section about an educational institution is for students: leave it
 empty.
+
+## Questions
+
+**Does a child under 18 need their own AS/3?**
+Only if the child is in Israel and is applying for status too, with the
+foreign partner. The form asks for a separate application for each family
+member (יש למלא טופס נפרד עבור כל בן משפחה), so listing the child in the
+parent's form doesn't replace the child's own. For the child's other
+documents, see [children.md](../children.md).
+
+**The foreign partner's child isn't moving to Israel. Do they need a form?**
+No. A child who stays abroad isn't applying for anything, so they don't need
+their own AS/3. They're still listed in the foreign partner's form, under
+the children under 18.

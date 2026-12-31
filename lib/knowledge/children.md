@@ -2,12 +2,22 @@
 
 This is for children under 18 from the foreign partner's previous
 relationship who move to Israel with them (5.2.0008 calls them "accompanying
-minors", קטין נלווה). Children who stay behind don't need documents.
+minors", קטין נלווה).
+
+**Children who stay behind** don't need documents or an application form of
+their own. The foreign partner still lists them: in their own application
+form, where it asks for their children (form AS/3 or AS/1), and in the
+affidavit about children from previous relationships, if they make one.
 
 ## Documents (5.2.0008 §ד.2.י, §ה.2(9); form AS/6, the application)
 
 For each child: a birth certificate, a passport, and a police certificate
-from age 14. About the other parent, depending on their situation:
+from age 14. A child who is already in Israel and applies with the foreign
+partner also needs their own visa change application (form AS/3): the form
+asks for a separate one for each family member, and being listed in the
+parent's form isn't enough.
+
+About the other parent, depending on their situation:
 
 - **Alive, with parental rights:** both their consent and an official
   document with their current address.

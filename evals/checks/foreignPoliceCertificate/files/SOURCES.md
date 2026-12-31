@@ -18,3 +18,18 @@ app's owner, as phone photos (downsized to 2400px, the rotation kept): an NBI
 clearance (multi-purpose, no derogatory record) printed 11 June 2026, the
 Department of Foreign Affairs' apostille for it (2 September 2026, attached
 with an eyelet), and the copy of the same clearance stamped "PERSONAL COPY".
+
+The ireland-*.pdf files are made up for the evals, for a made-up person, the
+same as foreignBirthCertificate's. The certificate follows a redacted 2025
+Garda Police Certificate published by a document agency, and the apostille a
+published photo of an Irish one. The badge and emblems are simplified.
+ireland-conviction.pdf's wording of the conviction, and
+ireland-data-protection-reply.pdf's layout, had no sample to follow. Issued
+16 November 2026; the cases set their own date.
+
+ireland-real-layout.pdf is the same made-up person on the real documents'
+images: a real Police Certificate from 2025, published with its personal
+details covered (https://china-notaries.com/how-to-apply-ireland-police-certificate/),
+with the details, signer, stamp's office and dates replaced and the agency's
+watermarks removed, and the same real apostille as
+foreignBirthCertificate's ireland-real-layout.pdf.

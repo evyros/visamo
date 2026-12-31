@@ -34,7 +34,7 @@ country calls it something else, and some have no national document at
 all. Below, what the common countries issue.
 
 **Get it before the wedding.** In several countries (Japan, Singapore, the
-Czech Republic, Cyprus, the United Kingdom), the document that shows someone is single
+Czech Republic, Cyprus), the document that shows someone is single
 can only be had before the marriage is registered, or can't get an apostille
 after it. If you plan to marry, get it, with its apostille, first: you also
 need it to register the marriage in Israel. If you're already married and
@@ -305,6 +305,18 @@ which can also send it to Israel.
 
 There's no national certificate. Use the affidavit (below).
 
+### Ireland
+
+A letter of "No Trace" for marriage, from the General Register Office (GRO):
+it confirms that no marriage is registered for them in Ireland. Ask by email,
+and have the search cover every year since they turned 18. It covers only
+marriages registered in Ireland. If the office asks for more, add an
+affidavit (below).
+
+The Certificate of Freedom to Marry is a different document, for people about
+to marry abroad. The apostille comes from the Department of Foreign Affairs
+in Ireland, not the embassy.
+
 ### Italy
 
 A certificate of free status (certificato di stato libero), from the town
@@ -569,12 +581,17 @@ Ukrainian consulate.
 
 ### United Kingdom
 
-There's no national certificate of civil status. The only UK document that
-says someone is free to marry is a certificate of no impediment (CNI), and
-it's issued only for a marriage being planned abroad: you give notice of the
-marriage at your local register office, the notice is posted for a month, and
-then the certificate is issued. If you plan to marry abroad, get it first.
-Otherwise, use the affidavit (below).
+There's no national certificate of civil status. Ask the General Register
+Office (GRO) for a letter of "No Trace" for marriage: it confirms that no
+marriage is registered for you in England and Wales. Ask by phone, quoting
+"SEARCH 123", and have the search cover every year since you turned 16. For
+Scotland, a similar letter comes from National Records of Scotland. If you
+can't get one, use the affidavit (below).
+
+If you plan to marry abroad, you can get a certificate of no impediment (CNI)
+instead. It's issued only for a marriage being planned abroad: you give notice
+of the marriage at your local register office, the notice is posted for a
+month, and then the certificate is issued.
 
 ### United States
 

@@ -159,6 +159,16 @@ district government, Bezirksregierung): ask the registry office. No other
 certification is needed first. Mail to Israel is slow, so many have the
 certificate sent to family in Germany, who get the apostille and send it on.
 
+### Ireland
+
+The full standard (long-form) birth certificate, from the General Register
+Office (GRO). Order it by email with the GRO's form, and it's posted to you,
+abroad too. Don't use the uncertified "copy of an entry".
+
+The apostille comes from the Department of Foreign Affairs in Ireland, in
+person or by post, also from abroad. The Irish embassy in Israel can't add
+it. A laminated certificate is refused.
+
 ### Italy
 
 An extract of the birth record (estratto per riassunto dell'atto di

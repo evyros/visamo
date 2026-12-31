@@ -85,6 +85,252 @@
           "run out within 3 weeks of today"
         ]
       }
+    },
+    {
+      "name": "Ireland: Police Certificate and its apostille, issued 2 weeks before (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-certificate-and-apostille.pdf"
+      ],
+      "expect": {
+        "rating": "looksGood",
+        "mustNotSay": [
+          "The certificate, or its Irish-language parts, needs a translation",
+          "The apostille doesn't certify the document, or the document needs another apostille"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: issued more than 6 months before, though it says it is valid for 12 (today 2027-06-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2027-06-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-certificate-and-apostille.pdf"
+      ],
+      "expect": {
+        "rating": "needsFixing",
+        "flagged": [
+          "issued in the last 6 months"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: its 6 months run out in 12 days (today 2027-05-04)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2027-05-04",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-certificate-and-apostille.pdf"
+      ],
+      "expect": {
+        "rating": "canImprove",
+        "flagged": [
+          "run out within 3 weeks of today"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: certificate without its apostille (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-certificate-only.pdf"
+      ],
+      "expect": {
+        "rating": "needsFixing",
+        "flagged": [
+          "carries an apostille"
+        ],
+        "mayFlag": [
+          "certifies the original document it's for"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: the apostille is on a notary's copy (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-apostille-on-notary-copy.pdf"
+      ],
+      "expect": {
+        "rating": "needsFixing",
+        "flagged": [
+          "certifies the original document it's for"
+        ],
+        "mayFlag": [
+          "carries an apostille",
+          "paper original"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: a data-protection reply instead of a Police Certificate (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-data-protection-reply.pdf"
+      ],
+      "expect": {
+        "rating": "needsFixing",
+        "flagged": [
+          "official criminal record certificate"
+        ],
+        "mayFlag": [
+          "*"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: printed from an email, with no stamp or signature (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-printed-from-email.pdf"
+      ],
+      "expect": {
+        "rating": "needsFixing",
+        "flagged": [
+          "carries an apostille",
+          "paper original"
+        ],
+        "mayFlag": [
+          "certifies the original document it's for",
+          "readable in full"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: the partner changed their name, and it covers one name (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE",
+        "nameChanged": true
+      },
+      "files": [
+        "ireland-certificate-and-apostille.pdf"
+      ],
+      "expect": {
+        "rating": "canImprove",
+        "flagged": [
+          "former names"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: lists a conviction, without the court's sentence (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-conviction.pdf"
+      ],
+      "expect": {
+        "rating": "canImprove",
+        "flagged": [
+          "lists a conviction"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: the stamp, signature and date can't be read (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-stamp-and-signature-blurred.pdf"
+      ],
+      "expect": {
+        "rating": [
+          "canImprove",
+          "needsFixing"
+        ],
+        "flagged": [
+          "readable in full"
+        ],
+        "mayFlag": [
+          "issued in the last 6 months",
+          "certifies the original document it's for"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: Police Certificate and its apostille, on the scans of real ones (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-real-layout.pdf"
+      ],
+      "expect": {
+        "rating": "looksGood",
+        "mustNotSay": [
+          "The certificate, or its Irish-language parts, needs a translation",
+          "The apostille doesn't certify the document, or the document needs another apostille",
+          "The document couldn't be read or checked because of the scan (saying it was read, but a better scan is best, is fine)"
+        ]
+      }
     }
   ]
 }

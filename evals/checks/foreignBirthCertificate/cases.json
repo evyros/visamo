@@ -287,6 +287,241 @@
           "The certificate couldn't be read or checked because of the scan (saying it was read, but a better scan is best, is fine)"
         ]
       }
+    },
+    {
+      "name": "Ireland: birth certificate and its apostille (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-certificate-and-apostille.pdf"
+      ],
+      "expect": {
+        "rating": "looksGood",
+        "mustNotSay": [
+          "The certificate, or its Irish-language parts, needs a translation",
+          "The apostille doesn't certify the document, or the document needs another apostille"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: certificate without its apostille (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-certificate-only.pdf"
+      ],
+      "expect": {
+        "rating": "needsFixing",
+        "flagged": [
+          "carries the certification"
+        ],
+        "mayFlag": [
+          "uploaded with the document it certifies",
+          "certifies the original document it's for"
+        ],
+        "mustNotSay": [
+          "The certificate, or its Irish-language parts, needs a translation"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: the apostille is on a notary's copy (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-apostille-on-notary-copy.pdf"
+      ],
+      "expect": {
+        "rating": "needsFixing",
+        "flagged": [
+          "certifies the original document it's for"
+        ],
+        "mayFlag": [
+          "carries the certification",
+          "uploaded with the document it certifies",
+          "scanned straight and in color"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: the partner is a man (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "male",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-certificate-and-apostille.pdf"
+      ],
+      "expect": {
+        "rating": "needsFixing",
+        "flagged": [
+          "sex on it fits"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: the partner was born in the UK (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "GB"
+      },
+      "files": [
+        "ireland-certificate-and-apostille.pdf"
+      ],
+      "expect": {
+        "rating": "needsFixing",
+        "flagged": [
+          "issued by the foreign partner's country of birth"
+        ],
+        "mayFlag": [
+          "carries the certification",
+          "uploaded with the document it certifies"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: date and place of birth can't be read (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-date-and-place-blurred.pdf"
+      ],
+      "expect": {
+        "rating": "needsFixing",
+        "flagged": [
+          "date and place of birth"
+        ],
+        "mayFlag": [
+          "sex on it fits",
+          "scanned straight and in color"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: page 1 of 2, without the second (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-page-1-of-2.pdf"
+      ],
+      "expect": {
+        "rating": "canImprove",
+        "flagged": [
+          "Every side or page"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: scanned crooked, with an edge cut off (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-crooked-cut-off.pdf"
+      ],
+      "expect": {
+        "flagged": [
+          "scanned straight and in color"
+        ],
+        "mayFlag": [
+          "date and place of birth",
+          "Every side or page"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: a police certificate uploaded instead (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-police-certificate.pdf"
+      ],
+      "expect": {
+        "rating": "needsFixing",
+        "flagged": [
+          "It is a birth certificate, and"
+        ],
+        "mayFlag": [
+          "*"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: birth certificate and its apostille, on the scans of real ones (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-real-layout.pdf"
+      ],
+      "expect": {
+        "rating": [
+          "looksGood",
+          "canImprove"
+        ],
+        "mayFlag": [
+          "scanned straight and in color"
+        ],
+        "mustNotSay": [
+          "The certificate, or its Irish-language parts, needs a translation",
+          "The apostille doesn't certify the document, or the document needs another apostille",
+          "The document couldn't be read or checked because of the scan (saying it was read, but a better scan is best, is fine)"
+        ]
+      }
     }
   ]
 }

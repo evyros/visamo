@@ -2529,6 +2529,12 @@
             "apostilleBy": "the Foreign, Commonwealth and Development Office (FCDO)",
             "apostilleDetails": "Straight on the certificate, with no notary or solicitor first. Only the paper apostille, by post: it can take up to 25 working days plus delivery. A certificate issued years ago can be refused if the registrar's signature can't be checked; a newly ordered one avoids that."
           },
+          "IE": {
+            "office": "the General Register Office (GRO)",
+            "details": "Ask for the full standard (long-form) certificate, not the uncertified \"copy of an entry\". Order it by email with the GRO's form: it's posted to you, abroad too.",
+            "apostilleBy": "the Department of Foreign Affairs in Ireland",
+            "apostilleDetails": "In person or by post, also from abroad. The Irish embassy in Israel can't add it, and a laminated certificate is refused."
+          },
           "IT": {
             "office": "the town hall (comune) where the birth was registered",
             "details": "Ask for an extract of the birth record (estratto per riassunto dell'atto di nascita), ideally with the parents' names (con paternità e maternità), on paper, signed by hand, for use abroad: one downloaded online, or sent by email with a digital signature, can't get an apostille. It also shows what was later noted on the record, such as a marriage. The Italian embassy in Israel doesn't issue birth certificates: ask the comune, which can post it to you.",
@@ -2723,8 +2729,8 @@
             "apostilleDetails": "Apply online and send the paper certificate by post, or go to a centre in person. The apostille is electronic: ask for a paper printout of it with a stamp and handwritten signature, since Misrad Hapnim asks for the original."
           },
           "GB": {
-            "office": "the local register office",
-            "details": "There's no national certificate of civil status. The only UK document saying someone is free to marry is a certificate of no impediment (CNI), issued only for a marriage planned abroad: give notice at the local register office, the notice is posted for a month, then it's issued. If you plan to marry abroad, get it first."
+            "office": "the General Register Office (GRO)",
+            "details": "There's no national certificate of civil status. Ask for a letter of \"No Trace\" for marriage, confirming that no marriage is registered for them in England and Wales. Ask by phone, quoting \"SEARCH 123\", and have the search cover every year since they turned 16. For Scotland, a similar letter comes from National Records of Scotland. If you plan to marry abroad, you can get a certificate of no impediment (CNI) instead: give notice at the local register office, the notice is posted for a month, then it's issued."
           },
           "GR": {
             "office": "the municipality (δήμος) where the family record is kept",
@@ -2741,6 +2747,12 @@
             "office": "the district government office (kormányhivatal)",
             "details": "A certificate of civil status (családi állapot igazolás), also online through Ügyfélkapu or at the Hungarian embassy. It shows only the current status: for the status before the marriage, ask the clerk to write it in.",
             "apostilleBy": "the Hungarian Ministry of Foreign Affairs, or the Hungarian embassy"
+          },
+          "IE": {
+            "office": "the General Register Office (GRO)",
+            "details": "A letter of \"No Trace\" for marriage, confirming that no marriage is registered for them in Ireland. Ask by email, and have the search cover every year since they turned 18. It covers only marriages registered in Ireland: if the office asks for more, add an affidavit. The Certificate of Freedom to Marry is a different document, for people about to marry abroad.",
+            "apostilleBy": "the Department of Foreign Affairs in Ireland",
+            "apostilleDetails": "In person or by post, also from abroad. The Irish embassy in Israel can't add it."
           },
           "IN": {
             "details": "India has no national civil-status certificate. Use an affidavit about their status instead."
@@ -2974,6 +2986,12 @@
             "office": "any post office in Hungary",
             "details": "An official certificate of good conduct (hatósági erkölcsi bizonyítvány), at any post office in Hungary, online through Ügyfélkapu, or at the Hungarian embassy.",
             "apostilleBy": "the Hungarian Ministry of Foreign Affairs or the Hungarian embassy"
+          },
+          "IE": {
+            "office": "the Irish police (An Garda Síochána)",
+            "details": "A Police Certificate, through the Garda division where they live or last lived in Ireland. It isn't Garda vetting. The form asks for all their addresses in Ireland, and for proof of what it's for, such as the visa application: you may need to open your file first. Ask for the paper certificate with the Garda office's original ink stamp.",
+            "apostilleBy": "the Department of Foreign Affairs in Ireland",
+            "apostilleDetails": "Only on the paper certificate with the original ink stamp. In person or by post, also from abroad. The Irish embassy in Israel can't add it."
           },
           "IN": {
             "office": "Passport Seva",

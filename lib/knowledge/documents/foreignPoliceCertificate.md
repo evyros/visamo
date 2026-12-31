@@ -246,6 +246,18 @@ Ministry for Foreign Affairs.
 
 A police clearance certificate (PCC), through Passport Seva.
 
+### Ireland
+
+A Police Certificate from the Irish police (An Garda Síochána), through the
+Garda division where they live or last lived in Ireland. It isn't Garda
+vetting. The form asks for all their addresses in Ireland, and for proof of
+what it's for, such as the visa application: you may need to open your file
+first.
+
+Ask for the paper certificate with the Garda office's original ink stamp:
+without it, there's no apostille. The apostille comes from the Department of
+Foreign Affairs in Ireland, not the embassy.
+
 ### Italy
 
 Two certificates: the criminal record certificate (certificato del casellario

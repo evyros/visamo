@@ -1899,7 +1899,7 @@ export const guidesEn: Guides = {
                 {
                   icon: "certificate",
                   then: "An affidavit of their personal status",
-                  text: "Most countries issue an official document that shows someone's status: married, divorced, single and so on. Where the country doesn't, or issues it only before the marriage, like the United Kingdom, the affidavit takes its place. One signed in front of a lawyer isn't enough here. A local notary's confirmation also needs that country's apostille.",
+                  text: "Most countries issue an official document that shows someone's status: married, divorced, single and so on. Where the country doesn't, or issues it only before the marriage, like Cyprus, the affidavit takes its place. One signed in front of a lawyer isn't enough here. A local notary's confirmation also needs that country's apostille.",
                   by: [
                     { icon: "stamp", label: "Israeli notary" },
                     { icon: "consulate", label: "Their country's consul in Israel" },

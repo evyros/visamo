@@ -42,3 +42,13 @@ on 3 June 2026, with the Department of Foreign Affairs' electronic apostille
 May 2024), with its electronic apostille (3 September 2026). The same woman
 as marriageCertificateAbroad's and foreignBirthCertificate's Philippine
 files. For Israel, the Philippines issues all of them only as files.
+
+The ireland-*.pdf files are made up for the evals, for a made-up person, the
+same as foreignBirthCertificate's. ireland-freedom-to-marry.pdf follows the
+official sample of the Certificate of Freedom to Marry in the EU's IMI
+repository of public documents
+(https://ec.europa.eu/internal_market/imi-net/repositories/commonly-used-public-documents/ie_en.htm).
+No sample of the General Register Office's "No Trace" letter was found: its
+layout and wording are a guess from the office's description of it. Replace
+it when a real one comes in. The affidavits and the notaries are made up.
+Dated November 2026; the cases' date is 2026-12-01.

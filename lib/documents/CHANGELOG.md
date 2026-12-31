@@ -3,6 +3,31 @@
 Every change to what any couple's document list contains, newest first. The
 version is `CATALOG_VERSION` in `catalog.ts`; the format is in `CLAUDE.md`.
 
+## v65 — 2026-12-31
+
+**What changed:** New `IE` (Ireland) entries in `issuers.ts`, with guide
+sections and messages: the birth certificate (the full standard certificate,
+from the General Register Office), the civil status (the General Register
+Office's "No Trace" letter for marriage, `documentOrAffidavit`), and the
+police certificate (from An Garda Síochána). The apostille for all three comes
+from the Department of Foreign Affairs in Ireland, on paper, never from the
+embassy.
+
+**Why:** Irish partners got the general steps, which named no office. They
+didn't say that the police certificate's form asks for proof of the visa
+application, or that the apostille needs the Garda office's ink stamp. The
+civil status keeps the affidavit as an alternative (the product owner): the
+letter covers only marriages registered in Ireland, and it isn't known
+whether Misrad Hapnim accepts it.
+
+**Source:** ireland.ie, Authentication and Apostille of Irish public
+documents, and Marriage and civil partnership abroad; gov.ie, Birth, death,
+marriage and other certificates, and the GRO's order form (August 2026);
+garda.ie, Police Certificates, and its application form (all read
+2026-12-31).
+
+**Lists that changed:** none by key (no scenario has an Irish partner).
+
 ## v64 — 2026-12-25
 
 **What changed:** New `CY` (Cyprus) entry for the marriage certificate in

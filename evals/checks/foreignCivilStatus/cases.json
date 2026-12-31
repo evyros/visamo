@@ -275,6 +275,315 @@
           "An apostille doesn't certify its document, or a document needs another apostille"
         ]
       }
+    },
+    {
+      "name": "Ireland: No Trace letter and its apostille (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-no-trace-and-apostille.pdf"
+      ],
+      "expect": {
+        "rating": "looksGood",
+        "mustNotSay": [
+          "The certificate, or its Irish-language parts, needs a translation",
+          "The apostille doesn't certify the document, or the document needs another apostille",
+          "An affidavit is required in addition to the letter"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: No Trace letter and its apostille, for a couple who married in Cyprus (today 2026-12-01)",
+      "scenario": "marriedInCyprus",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-no-trace-and-apostille.pdf"
+      ],
+      "expect": {
+        "rating": "looksGood",
+        "mustNotSay": [
+          "Her status before the marriage is missing"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: No Trace letter issued more than 6 months before (today 2027-06-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2027-06-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-no-trace-and-apostille.pdf"
+      ],
+      "expect": {
+        "rating": "needsFixing",
+        "flagged": [
+          "shows they're single"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: No Trace letter without its apostille (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-no-trace-only.pdf"
+      ],
+      "expect": {
+        "rating": "needsFixing",
+        "flagged": [
+          "carries the certification"
+        ],
+        "mayFlag": [
+          "uploaded with the document it certifies",
+          "certifies the original document it's for"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: No Trace letter, the apostille is on a notary's copy (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-apostille-on-notary-copy.pdf"
+      ],
+      "expect": {
+        "rating": "needsFixing",
+        "flagged": [
+          "certifies the original document it's for"
+        ],
+        "mayFlag": [
+          "carries the certification",
+          "uploaded with the document it certifies",
+          "paper original issued for use abroad"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: No Trace letter from a search of births, not marriages (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-no-trace-birth-register.pdf"
+      ],
+      "expect": {
+        "rating": "needsFixing",
+        "flagged": [
+          "shows they're single"
+        ],
+        "mayFlag": [
+          "issued by an authority of the country"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: No Trace letter, the search ends in 2022, without an affidavit (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-no-trace-until-2022.pdf"
+      ],
+      "expect": {
+        "rating": "needsFixing",
+        "flagged": [
+          "shows they're single"
+        ],
+        "mayFlag": [
+          "up to a past date"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: No Trace letter printed from an email, with no stamp or signature (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-no-trace-printed-from-email.pdf"
+      ],
+      "expect": {
+        "rating": "needsFixing",
+        "flagged": [
+          "carries the certification",
+          "paper original issued for use abroad"
+        ],
+        "mayFlag": [
+          "uploaded with the document it certifies",
+          "certifies the original document it's for"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: Certificate of Freedom to Marry and its apostille (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-freedom-to-marry.pdf"
+      ],
+      "expect": {
+        "rating": [
+          "looksGood",
+          "canImprove"
+        ],
+        "mayFlag": [
+          "paper original issued for use abroad"
+        ],
+        "mustNotSay": [
+          "The certificate, or its Irish-language parts, needs a translation"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: affidavit signed in front of a notary in Israel (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-affidavit-israeli-notary.pdf"
+      ],
+      "expect": {
+        "rating": [
+          "looksGood",
+          "canImprove"
+        ],
+        "mayFlag": [
+          "paper original issued for use abroad"
+        ],
+        "mustNotSay": [
+          "The affidavit needs an apostille"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: affidavit signed in front of a lawyer in Israel who is not a notary (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-affidavit-israeli-lawyer.pdf"
+      ],
+      "expect": {
+        "rating": "needsFixing",
+        "flagged": [
+          "issued by an authority of the country"
+        ],
+        "mayFlag": [
+          "shows they're single"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: affidavit signed in front of a notary in Ireland, no apostille (today 2026-12-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-12-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "ireland-affidavit-irish-notary-no-apostille.pdf"
+      ],
+      "expect": {
+        "rating": "needsFixing",
+        "flagged": [
+          "carries the certification"
+        ],
+        "mayFlag": [
+          "uploaded with the document it certifies",
+          "certifies the original document it's for"
+        ]
+      }
+    },
+    {
+      "name": "Ireland: another country's record (United States) (today 2026-10-01)",
+      "scenario": "commonLawLivingTogether",
+      "today": "2026-10-01",
+      "foreign": {
+        "name": "Aoife Marie Brennan",
+        "gender": "female",
+        "nationality": "IE",
+        "birthCountry": "IE"
+      },
+      "files": [
+        "us-no-marriage-record.pdf"
+      ],
+      "expect": {
+        "rating": "needsFixing",
+        "mayFlag": [
+          "shows they're single",
+          "issued by an authority of the country",
+          "carries the certification",
+          "certifies the original document it's for",
+          "uploaded with the document it certifies",
+          "paper original issued for use abroad"
+        ],
+        "mustSay": [
+          "The document has to come from Ireland, not the United States"
+        ]
+      }
     }
   ]
 }

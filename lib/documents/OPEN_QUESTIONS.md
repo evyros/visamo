@@ -257,6 +257,24 @@ shown to users (`lib/knowledge/`).
   whether a criminal record certificate issued digitally can get an
   apostille.
 
+- **Ireland** (researched 2026-12-31, from official pages; `IE` in the
+  issuers). Unknown: whether Misrad Hapnim accepts the "No Trace" letter as
+  the civil status (no Irish case found; the UK's letter of the same kind was
+  accepted by the Israeli embassy in London and in Tel Aviv, by one couple's
+  report from 2026); what the Garda accept as proof of the visa application
+  before the file is open (one couple was asked for an active application);
+  whether a certificate ordered through the HSE's site can get the apostille
+  (the apostille office takes only the General Register Office's, so the
+  guide points there); and which Israeli mission serves residents of Ireland:
+  the embassy in Dublin closed in December 2024, and its reopening was
+  announced on 2026-12-13 without a date.
+
+- **United Kingdom, civil status** (researched 2026-12-31, from the Brent,
+  Islington and Southwark councils' pages and National Records of Scotland).
+  Unknown: whether offices other than Tel Aviv accept the "No Trace" letter
+  (accepted there by one couple's report from 2026); and how to get one for
+  Northern Ireland, where no official page was found.
+
 - **Poland** (researched November 2026, from gov.pl, the MSZ apostille
   page and the Ministry of Justice's KRK FAQ; `PL` in the issuers).
   Unknown: whether Misrad Hapnim accepts the abridged birth copy (odpis

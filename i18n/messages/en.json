@@ -2533,7 +2533,7 @@
             "office": "the town hall (comune) where the birth was registered",
             "details": "Ask for an extract of the birth record (estratto per riassunto dell'atto di nascita), ideally with the parents' names (con paternità e maternità), on paper, signed by hand, for use abroad: one downloaded online, or sent by email with a digital signature, can't get an apostille. It also shows what was later noted on the record, such as a marriage. The Italian embassy in Israel doesn't issue birth certificates: ask the comune, which can post it to you.",
             "apostilleBy": "the prefecture (prefettura) of the province the comune is in",
-            "apostilleDetails": "Many prefectures accept it by post, with a prepaid return envelope."
+            "apostilleDetails": "Many prefectures accept it by post, with a prepaid return envelope. The Italian embassy in Israel can't add the apostille."
           },
           "JP": {
             "office": "the municipality where the birth was registered",
@@ -2754,7 +2754,8 @@
           "IT": {
             "office": "the town hall (comune) where they're registered",
             "details": "A certificate of free status (certificato di stato libero). One downloaded from the national registry (ANPR) can't get an apostille. Italians registered abroad (AIRE) get it from the comune of their AIRE registration: Italian consulates don't issue it, and some comuni certify the status only as of the date they left Italy.",
-            "apostilleBy": "the prefecture (prefettura) of the province the comune is in"
+            "apostilleBy": "the prefecture (prefettura) of the province the comune is in",
+            "apostilleDetails": "The Italian embassy in Israel can't add the apostille."
           },
           "JP": {
             "office": "the municipality where the family register (戸籍) is kept",
@@ -2987,7 +2988,7 @@
             "office": "a public prosecutor's office (Procura della Repubblica)",
             "details": "Two certificates: the criminal record certificate (certificato del casellario giudiziale) and the certificate of pending charges (certificato dei carichi pendenti). The Italian embassy in Israel doesn't issue them. From abroad, apply by post, online with an Italian digital identity (SPID, CIE or CNS), or through someone in Italy with a written delegation (delega). The criminal record certificate can come from any prosecutor's office; the certificate of pending charges from the one for the place of residence (for those living abroad, the last one in Italy), since another office's shows only the cases pending there. Ask for the apostille in the request.",
             "apostilleBy": "the prosecutor's office at the court (Procura della Repubblica presso il Tribunale)",
-            "apostilleDetails": "Not the prefecture that apostilles other Italian documents."
+            "apostilleDetails": "Not the prefecture that apostilles other Italian documents. The Italian embassy in Israel can't add the apostille."
           },
           "JP": {
             "office": "the Japanese embassy in Israel",

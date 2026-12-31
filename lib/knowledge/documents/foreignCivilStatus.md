@@ -313,7 +313,8 @@ it from the comune of their AIRE registration, not the consulate; some
 comuni certify the status only as of the date they left Italy. Ask for it on
 paper, signed by hand: one downloaded from the national registry (ANPR)
 can't get an apostille. The apostille comes from the prefecture (prefettura)
-of the province the comune is in.
+of the province the comune is in. The Italian embassy in Israel can't add the
+apostille.
 
 ### Japan
 

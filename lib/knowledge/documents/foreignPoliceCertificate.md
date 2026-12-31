@@ -253,7 +253,8 @@ giudiziale) and the certificate of pending charges (certificato dei carichi
 pendenti). You ask for each in writing at a public prosecutor's office
 (Procura della Repubblica). Their apostille comes from the prosecutor's office
 at the court (Procura della Repubblica presso il Tribunale), not from the
-prefecture that apostilles other Italian documents.
+prefecture that apostilles other Italian documents. The Italian embassy in
+Israel can't add the apostille.
 
 The Italian embassy in Israel doesn't issue them. From abroad, apply by
 post, online with an Italian digital identity (SPID, CIE or CNS), or through

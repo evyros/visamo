@@ -1939,17 +1939,17 @@
         "utilityBills": {
           "title": "Bills for your home",
           "shortTitle": "Bills for your home",
-          "description": "Bills for your shared house from the last 12 months, in the landlord's name or yours, for example: electricity bill, water bill, arnona bill, phone bill, etc."
+          "description": "Bills for your shared house from the last 12 months, in the landlord's name or yours, for example: electricity bill, water bill, arnona bill, phone bill, etc. For a home in Israel, the address on the bills has to match the one in {name}'s Teudat Zehut."
         },
         "israeliUtilityBills": {
           "title": "Bills for the Israeli partner's home",
           "shortTitle": "Bills for the home",
-          "description": "Bills for the Israeli partner's house in Israel from the last 12 months, in their name, for example: electricity bill, water bill, arnona bill, phone bill, etc."
+          "description": "Bills for the Israeli partner's house in Israel from the last 12 months, in their name, for example: electricity bill, water bill, arnona bill, phone bill, etc. The address on the bills has to match the one in {name}'s Teudat Zehut."
         },
         "governmentServices": {
           "title": "Proof of government services",
           "shortTitle": "Proof of government services",
-          "description": "Confirmations of services you receive in Israel, such as National Insurance (Bituach Leumi - ביטוח לאומי), health, education, or a vehicle license."
+          "description": "Confirmations of services you receive in Israel, such as National Insurance (Bituach Leumi - ביטוח לאומי), health, education, or a vehicle license. The address registered with each service has to match the one in {name}'s Teudat Zehut."
         },
         "foreignHealthInsurance": {
           "title": "Health insurance of the foreign partner",

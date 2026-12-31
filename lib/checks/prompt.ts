@@ -4,6 +4,7 @@ import { regionInSentence, regionName } from "@/i18n/format";
 import { format, type Messages } from "@/i18n/messages";
 import { inIsrael, type BranchCode, type CaseDetails, type PersonInput } from "@/lib/case-options";
 import { lines, personLines, relationshipLines } from "@/lib/case-prompt";
+import { firstName } from "@/lib/first-name";
 import type { ContentPart, ModelMessage } from "@/lib/chat/openrouter";
 import type { RequiredDocument } from "@/lib/documents/build";
 import type { Signing, Translation } from "@/lib/documents/catalog";
@@ -114,7 +115,7 @@ export function checkContext(details: CaseDetails, branch: BranchCode | null, it
   const stepCase = { points: item.points, foreign: details.foreign.name, israeli: details.israeli.name, foreignInIsrael: inIsrael(details.foreign.location) };
   const document = lines([
     ["Name", format(text.title, { country: where })],
-    ["What it is", [format(text.description, { country: item.country ? regionInSentence(item.country, "en") : "" }), ...documentBullets(text)].join(" ")],
+    ["What it is", [format(text.description, { country: item.country ? regionInSentence(item.country, "en") : "", name: firstName(details.israeli.name) ?? details.israeli.name }), ...documentBullets(text)].join(" ")],
     ["What it has to show", item.points.length ? item.points.map((p) => t.app.documents.points[p]).join(" ") : null],
     ["Whose", { israeli: "the Israeli partner", foreign: "the foreign partner", couple: "the couple", children: "the children" }[item.owner]],
     ["For the country", item.country && where],

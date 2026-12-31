@@ -14,7 +14,7 @@ import { documentBullets } from "@/lib/documents/titles";
  * version: lib/prompts.test.ts fails until it's raised and recorded
  * (npm run prompts:lock).
  */
-export const KNOWLEDGE_VERSION = 225;
+export const KNOWLEDGE_VERSION = 228;
 
 /** In reading order. lib/knowledge/CLAUDE.md is for its authors, not the models. */
 const KNOWLEDGE_FILES = [
@@ -50,8 +50,8 @@ const CATEGORY_HEADINGS: Record<Category, string> = {
   children: "Children moving to Israel",
 };
 
-/** A message with its `{country}` left general: a guide covers every country at once. */
-const general = (text: string) => format(text.replace(/:\s*\{country\}/, ""), { country: "the country" });
+/** A message with its `{country}` and the Israeli partner's `{name}` left general: a guide covers every couple at once. */
+const general = (text: string) => format(text.replace(/:\s*\{country\}/, ""), { country: "the country", name: "the Israeli partner" });
 
 /**
  * How every guide opens: its title in English and Hebrew, and the page's

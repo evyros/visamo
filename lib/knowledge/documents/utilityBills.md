@@ -1,6 +1,6 @@
 # Bills for your home (חשבונות של הדירה)
 
-Bills for your shared house from the last 12 months, in the landlord's name or yours, for example: electricity bill, water bill, arnona bill, phone bill, etc.
+Bills for your shared house from the last 12 months, in the landlord's name or yours, for example: electricity bill, water bill, arnona bill, phone bill, etc. For a home in Israel, the address on the bills has to match the one in the Israeli partner's Teudat Zehut.
 
 The bills of the home you live in together, or lived in together, in Israel
 or abroad: for example electricity, water, arnona (municipal tax) and phone.
@@ -26,6 +26,8 @@ you download past bills from your personal area on their website or app.
 - **The last 12 months,** the period your center of life is proven for.
 - **In the landlord's name, or in either or both of your names.**
 - **The home's address** on each bill, the same as on your lease.
+- **If the address on the bills doesn't match the Teudat Zehut (תעודת זהות):**
+  update it with the provider.
 - **If you live, or lived, together abroad:** the bills of the home you
   share, or shared, there, in both your names (recommended), or either of
   yours. They need no apostille. If they aren't in Hebrew, Arabic or
@@ -41,3 +43,7 @@ No. Bills in the landlord's name or yours are accepted.
 At least 3 types of household bills, for the last 12 months. Any bill of
 the home counts: electricity, water, arnona, phone, gas, internet, TV or
 vaad bayit. Bring more if your home has them.
+
+**What if all our old bills are on the previous address?**
+That's okay. Explain to the clerk that you changed the address recently, and
+show that the most recent bill is on the updated address.

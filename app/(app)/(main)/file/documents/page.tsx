@@ -126,7 +126,7 @@ export default async function DocumentsPage() {
       // Outside the groups (the free findings' list): with the partner's name for one of theirs.
       namedTitle: documentTitle(d.key, catalog, locale, { israeli, foreign }) ?? title,
       // In a sentence: "for the Philippines", where the title says "Philippines".
-      description: format(text.description, { country: d.country ? regionInSentence(d.country, locale) : "" }),
+      description: format(text.description, { country: d.country ? regionInSentence(d.country, locale) : "", name: firstName(israeli) }),
       // The document's own bullets, then what it has to show by the couple's case.
       points: [...documentBullets(text), ...d.points.map((point) => catalog.points[point])],
       ...(d.form && { form: { name: t.formNames[d.form], url: formUrls[d.form] } }),

@@ -82,6 +82,8 @@ its CLAUDE.md). What's unverified or not modelled yet goes in
 - **Every document has messages** in `i18n/messages/en.json` and `he.json`,
   under `app.documents.items.<id>` (`title`, `shortTitle`, `description`). A
   document with `each` has `{country}` in its titles. The tests check this.
+  `{name}` in a description is the Israeli partner's first name (the guides'
+  openings say "the Israeli partner").
   `title` is the full name, `shortTitle` the documents page's label, which
   never says whose it is; the points are impersonal: see `i18n/CLAUDE.md`.
   A document can also have `bullets`: a few short lines under the

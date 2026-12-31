@@ -1,6 +1,6 @@
 # Proof of government services (אישורים על שירותים ממשלתיים)
 
-Confirmations of services you receive in Israel, such as National Insurance (Bituach Leumi - ביטוח לאומי), health, education, or a vehicle license.
+Confirmations of services you receive in Israel, such as National Insurance (Bituach Leumi - ביטוח לאומי), health, education, or a vehicle license. The address registered with each service has to match the one in the Israeli partner's Teudat Zehut.
 
 Confirmations of the services you receive from government institutions in
 Israel (5.2.0008 §ד.2.ח), such as National Insurance (Bituach Leumi),
@@ -30,6 +30,8 @@ The children's school records are a document of their own.
 - **Covering the last 12 months**, the period your center of life is proven
   for.
 - **The full document**, as downloaded or printed: every page.
+- **If the address registered with a service doesn't match the Teudat Zehut
+  (תעודת זהות):** update it with that service.
 
 They're Israeli documents, in Hebrew: no certification or translation.
 

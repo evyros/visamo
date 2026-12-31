@@ -1,8 +1,9 @@
 import "server-only";
-import { loadMessages } from "@/i18n/messages";
+import { format, loadMessages } from "@/i18n/messages";
 import { regionInSentence, regionName, todayInIsrael } from "@/i18n/format";
 import { caseDetails, caseFiles, listOf } from "@/lib/case-documents";
 import { inIsrael } from "@/lib/case-options";
+import { firstName } from "@/lib/first-name";
 import type { Owner } from "@/lib/documents/catalog";
 import { documentBullets } from "@/lib/documents/titles";
 import { awaitingDecision, awaitingEntryPermit, stageDefinitions, trackOf, type DatedStage, type Stage } from "@/lib/stages";
@@ -142,12 +143,13 @@ export async function casePrompt(caseId: string, userId: string) {
       ? "done once you're both in Israel with the entry permit, not before"
       : "done once the foreign partner is in Israel with the entry permit, not before: the online application is filed without it";
   const stepCase = { foreign: details.foreign.name, israeli: details.israeli.name, foreignInIsrael: inIsrael(details.foreign.location) };
+  const israeliName = firstName(details.israeli.name) ?? details.israeli.name;
   const documents = list
     .map((d) => {
       const text = t.app.documents.items[d.id];
       const where = d.country ? regionName(d.country, "en") : "";
       const title = text.title.replace("{country}", where);
-      const description = [text.description.replace("{country}", d.country ? regionInSentence(d.country, "en") : ""), ...documentBullets(text), ...d.points.map((p) => t.app.documents.points[p])].join(" ");
+      const description = [format(text.description, { country: d.country ? regionInSentence(d.country, "en") : "", name: israeliName }), ...documentBullets(text), ...d.points.map((p) => t.app.documents.points[p])].join(" ");
       const flags = [
         d.optional && "optional",
         d.copies && `bring ${d.copies} copies`,

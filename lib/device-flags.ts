@@ -5,7 +5,7 @@
 /** Set when the invite-your-partner banner on the overview is dismissed. */
 export const INVITE_DISMISSED_COOKIE = "visamo_invite_dismissed";
 
-/** Set when the free-check box on the overview is dismissed: to the state it was in ("waiting", "ready" or "bought"). */
+/** Set when the free-check box on the overview is dismissed: to the state it was in ("waiting", "ready", "found" or "bought"). */
 export const FREE_CHECK_DISMISSED_COOKIE = "visamo_free_check_dismissed";
 
 /** Set once the free-check box's picture has played on this device: to the state it was in, as each has its own. */

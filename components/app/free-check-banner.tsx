@@ -16,10 +16,11 @@ const PREVIEW_MS = 2500;
  * and where to start: the uploaded document most likely to need fixing,
  * linking to its card. Once the admin's first approved result is shown in full
  * ("ready", lib/checks/free.ts), a link to it, with a picture that doesn't tell
- * whether it's good or bad. With Full file check, the same as "waiting" until
- * they first check a document ("bought"). Dismissing it is remembered on this
- * device (a cookie the overview reads), not on the account, for this `state`
- * only: the others still show.
+ * whether it's good or bad. When their own free check found something to fix
+ * ("found"), a link to it, with the marked document. With Full file check, the
+ * same as "waiting" until they first check a document ("bought"). Dismissing
+ * it is remembered on this device (a cookie the overview reads), not on the
+ * account, for this `state` only: the others still show.
  */
 export function FreeCheckBanner({
   state,
@@ -32,12 +33,12 @@ export function FreeCheckBanner({
   demo,
   firstTime,
 }: {
-  state: "waiting" | "ready" | "bought";
+  state: "waiting" | "ready" | "found" | "bought";
   title: string;
   body: string;
-  /** The line above the link: "I recommend starting with:"; none for a result that's ready. */
+  /** The line above the link: "I recommend starting with:"; none for a result. */
   linkLabel: string | null;
-  /** The document to check first, or whose result is ready; none before anything's uploaded. */
+  /** The document to check first, or whose result it is about; none before anything's uploaded. */
   link: { title: string; href: string } | null;
   dismiss: string;
   /** "See how it works", which opens the window. */
@@ -79,24 +80,30 @@ export function FreeCheckBanner({
       "group relative grid w-full shrink-0 place-items-center overflow-hidden bg-navy-900 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-sage-200 sm:w-[276px]",
   };
   const play = { "data-play": plays === 0 ? undefined : plays === 1 && first ? "first" : "again" };
+  /** It's about a result: there's nothing to explain, so the picture leads to it too. */
+  const checked = state === "ready" || state === "found";
   const openDemo = () => demoWindow.current?.open();
   const main =
     "inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-navy-900 px-4 py-2 text-start text-[15px] font-semibold text-white transition-colors hover:bg-navy-800";
 
   return (
     <section className="relative mt-6 flex flex-col overflow-hidden rounded-card border border-blue-200 bg-blue-50 sm:flex-row">
-      {state === "ready" && link ? (
+      {checked && link ? (
         <Link href={link.href} aria-hidden="true" tabIndex={-1} {...picture}>
-          <ReadyPicture key={plays} {...play} />
+          {state === "ready" ? (
+            <ReadyPicture key={plays} {...play} />
+          ) : (
+            <MarkedPicture key={plays} label={demo.needsFixing} {...play} />
+          )}
         </Link>
       ) : link ? (
         // The window's only opener here, so it has a name and a place in the tab order.
         <button ref={opener} type="button" aria-label={see} onClick={openDemo} {...picture}>
-          <DemoPicture key={plays} label={demo.needsFixing} {...play} />
+          <MarkedPicture key={plays} label={demo.needsFixing} opens {...play} />
         </button>
       ) : (
         <button type="button" aria-hidden="true" tabIndex={-1} onClick={openDemo} {...picture}>
-          <DemoPicture key={plays} label={demo.needsFixing} {...play} />
+          <MarkedPicture key={plays} label={demo.needsFixing} opens {...play} />
         </button>
       )}
       <div className="min-w-0 flex-1 self-stretch p-4 sm:self-center sm:py-[18px] sm:ps-6 sm:pe-5">
@@ -126,17 +133,18 @@ export function FreeCheckBanner({
       >
         <Icon name="x" className="size-5" />
       </button>
-      {state !== "ready" && <CheckDemo handle={demoWindow} t={demo} onClose={() => opener.current?.focus()} />}
+      {!checked && <CheckDemo handle={demoWindow} t={demo} onClose={() => opener.current?.focus()} />}
     </section>
   );
 }
 
 /**
- * The window's story in one picture: the document, its seal marked, "Needs
- * fixing", and a play sign. With `data-play`, the mark draws itself, the label
- * pops in and the play sign pulses, once (globals.css).
+ * What a check does, in one picture: the document, its seal marked, "Needs
+ * fixing", and a play sign when it `opens` the window that shows how. With
+ * `data-play`, the mark draws itself, the label pops in and the play sign
+ * pulses, once (globals.css).
  */
-function DemoPicture({ label, ...play }: { label: string; "data-play"?: string }) {
+function MarkedPicture({ label, opens = false, ...play }: { label: string; opens?: boolean; "data-play"?: string }) {
   return (
     <span {...play} className="relative my-3.5 block h-[95px] w-[214px] text-start sm:my-5">
       <DocumentDrawing mark className="absolute start-0 top-0 h-[95px] w-[76px]" />
@@ -149,12 +157,14 @@ function DemoPicture({ label, ...play }: { label: string; "data-play"?: string }
         </svg>
         {label}
       </span>
-      <span className="absolute start-32 top-[3px] size-12 transition-transform group-hover:scale-105">
-        <span className="preview-pulse absolute inset-0 rounded-full border-[2.5px] border-white opacity-0" />
-        <span className="preview-play absolute inset-0 grid place-items-center rounded-full bg-white">
-          <PlaySign className="ml-0.5 size-[23px] text-teal-600" />
+      {opens && (
+        <span className="absolute start-32 top-[3px] size-12 transition-transform group-hover:scale-105">
+          <span className="preview-pulse absolute inset-0 rounded-full border-[2.5px] border-white opacity-0" />
+          <span className="preview-play absolute inset-0 grid place-items-center rounded-full bg-white">
+            <PlaySign className="ml-0.5 size-[23px] text-teal-600" />
+          </span>
         </span>
-      </span>
+      )}
     </span>
   );
 }

@@ -101,19 +101,21 @@ export default async function FileOverviewPage() {
   // while the free check is left ("waiting"), it recommends the uploaded document
   // most likely to need fixing (none before any upload). Once the admin's first approved result
   // is shown in full ("ready", lib/checks/free.ts), it links to it, while that result still
-  // applies: once its files or the couple's details change, there's nothing ready to see. With
-  // Full file check ("bought"), as while waiting, until either of them first checks a document.
+  // applies: once its files or the couple's details change, there's nothing ready to see. When
+  // the couple's own free check found something to fix ("found"), it links to it, while it applies
+  // too. With Full file check ("bought"), as while waiting, until either of them first checks a document.
   // Dismissing it on this device hides that state only, so the others still show.
   const names = { israeli: details.israeli.name, foreign: details.foreign.name };
   const fullKey = row.freeFullKey;
-  // Only when the box can show, and only that document's latest result.
-  const fullByAdmin =
-    !row.fileCheck &&
-    !!fullKey &&
-    (await latestRun(caseId, fullKey))?.approval === "approved" &&
-    !!(await caseChecks(caseId)).get(fullKey)?.fresh;
+  // Only without Full file check, once a result is shown in full: whose check it was, and what they all say now.
+  const [fullRun, freeChecks] =
+    !row.fileCheck && fullKey ? await Promise.all([latestRun(caseId, fullKey), caseChecks(caseId)]) : [];
+  const fullCheck = fullKey ? freeChecks?.get(fullKey) : undefined;
+  const ownState = fullCheck?.result?.rating === "needsFixing" ? "found" : null;
+  const resultState = fullRun?.approval === "approved" ? "ready" : ownState;
+  const checkedState = fullCheck?.fresh ? resultState : null;
+  const waitingState = !fullKey && row.checksLeft > 0 ? "waiting" : checkedState;
   const boughtState = checkedBefore ? null : "bought";
-  const waitingState = !fullKey && row.checksLeft > 0 ? "waiting" : fullByAdmin ? "ready" : null;
   const freeState = row.fileCheck ? boughtState : waitingState;
   const freeCheck = freeState && cookieJar.get(FREE_CHECK_DISMISSED_COOKIE)?.value !== freeState ? freeState : null;
   const linkTo = (key: string) => ({
@@ -122,11 +124,28 @@ export default async function FileOverviewPage() {
   });
   // One the admin already checked, whose result still applies, isn't where to start.
   const toCheck = list.filter((d) => !checks?.get(d.key)?.fresh);
-  const [first] = freeCheck && freeCheck !== "ready" ? checkFirst(toCheck, uploaded, 1) : [];
-  const freeLink = freeCheck === "ready" && fullKey ? linkTo(fullKey) : first ? linkTo(first.key) : null;
+  const recommends = freeCheck === "waiting" || freeCheck === "bought";
+  const [first] = recommends ? checkFirst(toCheck, uploaded, 1) : [];
+  // As the documents page counts them: with the admin's checks of other documents, there can be more than theirs.
+  const fixing = list.filter((d) => {
+    const check = freeChecks?.get(d.key);
+    return check?.fresh && check.result?.rating === "needsFixing";
+  }).length;
+  const linkKey = recommends ? first?.key : fullKey;
+  const freeLink =
+    freeCheck === "found" && fixing > 1
+      ? { title: t.documentsButton.action, href: "/file/documents" }
+      : linkKey
+        ? linkTo(linkKey)
+        : null;
+  const findings = messages.app.documentsPage.freeFindings;
   const freeCheckText = {
     waiting: { title: t.freeCheck.title, body: t.freeCheck.body },
     ready: { title: t.freeCheck.readyTitle, body: t.freeCheck.readyBody },
+    found: {
+      title: findings.titleFix,
+      body: format(new Intl.PluralRules(locale).select(fixing) === "one" ? findings.fix.one : findings.fix.other, { count: fixing }),
+    },
     bought: { title: t.freeCheck.boughtTitle, body: freeLink ? t.freeCheck.boughtBodyUploaded : t.freeCheck.boughtBody },
   };
 
@@ -152,7 +171,7 @@ export default async function FileOverviewPage() {
           key={freeCheck}
           state={freeCheck}
           {...freeCheckText[freeCheck]}
-          linkLabel={freeCheck === "ready" ? null : t.freeCheck.startWith}
+          linkLabel={recommends ? t.freeCheck.startWith : null}
           link={freeLink}
           dismiss={t.freeCheck.dismiss}
           see={t.freeCheck.see}

@@ -8,8 +8,8 @@ import { caseOptions } from "@/i18n/options";
 import type { BranchCode, CaseDetails } from "@/lib/case-options";
 import { otherMembers, pendingInvite } from "@/lib/case";
 import { caseFiles, getCaseDetails, listOf } from "@/lib/case-documents";
-import { FREE_CHECK_DISMISSED_COOKIE, INVITE_DISMISSED_COOKIE } from "@/lib/device-flags";
-import { caseChecks, latestRun } from "@/lib/checks/store";
+import { FREE_CHECK_DISMISSED_COOKIE, FREE_CHECK_SEEN_COOKIE, INVITE_DISMISSED_COOKIE } from "@/lib/device-flags";
+import { caseChecks, hasOwnCheck, latestRun } from "@/lib/checks/store";
 import { checkFirst } from "@/lib/documents/check-priority";
 import {
   checkedProgressByGroup,
@@ -82,8 +82,9 @@ export default async function FileOverviewPage() {
     children: g.children,
     afterArrival: details.israeli.residence === "abroad" ? g.afterArrivalBoth : format(g.afterArrival, { name: nameOf(details.foreign) }),
   };
-  const documents = row.fileCheck
-    ? checkedDocuments(list, uploaded, await caseChecks(caseId), messages, locale)
+  const [checks, checkedBefore] = row.fileCheck ? await Promise.all([caseChecks(caseId), hasOwnCheck(caseId)]) : [];
+  const documents = checks
+    ? checkedDocuments(list, uploaded, checks, messages, locale)
     : uploadedDocuments(list, uploaded, messages);
   const groups = documents.groups.map(({ group, ...rest }) => ({
     href: `/file/documents#${group}`,
@@ -91,34 +92,43 @@ export default async function FileOverviewPage() {
     ...rest,
   }));
 
-  // The partner the invite banner is about: the other person in the case, by first name.
+  // The invite banner's drawing has both partners' initials; it's about the other one, by first name.
+  const you = people.find((p) => p.userId === user.id)?.name ?? "";
   const partner = people.find((p) => p.userId !== user.id)?.name ?? "";
   const partnerName = firstName(partner) ?? partner;
 
-  // The free-check box, in the invite banner's place when that one isn't shown, without Full
-  // file check. While the free check is left ("waiting"), it recommends the uploaded document
+  // The free-check box, under the invite banner when both show. Without Full file check:
+  // while the free check is left ("waiting"), it recommends the uploaded document
   // most likely to need fixing (none before any upload). Once the admin's first approved result
   // is shown in full ("ready", lib/checks/free.ts), it links to it, while that result still
-  // applies: once its files or the couple's details change, there's nothing ready to see. Dismissing
-  // it on this device hides that state only, so a result that's ready still shows.
+  // applies: once its files or the couple's details change, there's nothing ready to see. With
+  // Full file check ("bought"), as while waiting, until either of them first checks a document.
+  // Dismissing it on this device hides that state only, so the others still show.
   const names = { israeli: details.israeli.name, foreign: details.foreign.name };
   const fullKey = row.freeFullKey;
   // Only when the box can show, and only that document's latest result.
   const fullByAdmin =
-    !invite &&
     !row.fileCheck &&
     !!fullKey &&
     (await latestRun(caseId, fullKey))?.approval === "approved" &&
     !!(await caseChecks(caseId)).get(fullKey)?.fresh;
-  const freeState =
-    invite || row.fileCheck ? null : !fullKey && row.checksLeft > 0 ? "waiting" : fullByAdmin ? "ready" : null;
+  const boughtState = checkedBefore ? null : "bought";
+  const waitingState = !fullKey && row.checksLeft > 0 ? "waiting" : fullByAdmin ? "ready" : null;
+  const freeState = row.fileCheck ? boughtState : waitingState;
   const freeCheck = freeState && cookieJar.get(FREE_CHECK_DISMISSED_COOKIE)?.value !== freeState ? freeState : null;
   const linkTo = (key: string) => ({
     title: documentTitle(key, messages.app.documents, locale, names) ?? key,
     href: `/file/documents#doc-${encodeURIComponent(key)}`,
   });
-  const [first] = freeCheck === "waiting" ? checkFirst(list, uploaded, 1) : [];
+  // One the admin already checked, whose result still applies, isn't where to start.
+  const toCheck = list.filter((d) => !checks?.get(d.key)?.fresh);
+  const [first] = freeCheck && freeCheck !== "ready" ? checkFirst(toCheck, uploaded, 1) : [];
   const freeLink = freeCheck === "ready" && fullKey ? linkTo(fullKey) : first ? linkTo(first.key) : null;
+  const freeCheckText = {
+    waiting: { title: t.freeCheck.title, body: t.freeCheck.body },
+    ready: { title: t.freeCheck.readyTitle, body: t.freeCheck.readyBody },
+    bought: { title: t.freeCheck.boughtTitle, body: freeLink ? t.freeCheck.boughtBodyUploaded : t.freeCheck.boughtBody },
+  };
 
   // Details.
   const editsLeft = Math.max(0, row.detailEditsAllowed - edits);
@@ -133,16 +143,28 @@ export default async function FileOverviewPage() {
           body={format(t.invite.body, { name: partnerName })}
           action={format(t.invite.action, { name: partnerName })}
           dismiss={t.invite.dismiss}
+          you={you}
+          partner={partnerName}
         />
       )}
       {freeCheck && (
         <FreeCheckBanner
+          key={freeCheck}
           state={freeCheck}
-          title={freeCheck === "ready" ? t.freeCheck.readyTitle : t.freeCheck.title}
-          body={freeCheck === "ready" ? t.freeCheck.readyBody : t.freeCheck.body}
+          {...freeCheckText[freeCheck]}
           linkLabel={freeCheck === "ready" ? null : t.freeCheck.startWith}
           link={freeLink}
           dismiss={t.freeCheck.dismiss}
+          see={t.freeCheck.see}
+          demo={{
+            ...t.freeCheck.demo,
+            close: messages.app.documentsPage.file.close,
+            upload: messages.app.documentsPage.choose,
+            drop: messages.app.documentsPage.drop,
+            needsFixing: messages.app.documentsPage.check.ratings.needsFixing,
+            action: t.documentsButton.action,
+          }}
+          firstTime={cookieJar.get(FREE_CHECK_SEEN_COOKIE)?.value !== freeCheck}
         />
       )}
 

@@ -227,6 +227,97 @@ body {
   }
 }
 
+/* The free check banner's pictures (components/app/free-check-banner.tsx):
+   under [data-play], the red mark draws itself around the seal, the label pops
+   in and the play sign pulses; or, for a result that's ready, the document
+   rises and its dot pops in. Once, then still. "again" (pointing at it) skips
+   the wait before it starts. */
+.preview-ring {
+  stroke-dasharray: 1;
+}
+[data-play] {
+  --wait: 0.6s;
+}
+[data-play="again"] {
+  --wait: 0.1s;
+}
+[data-play] .preview-ring {
+  animation: preview-ring 0.7s cubic-bezier(0.6, 0, 0.25, 1) var(--wait) backwards;
+}
+[data-play] .preview-line {
+  animation: preview-line 0.2s ease-in-out calc(var(--wait) + 0.5s) backwards;
+}
+[data-play] .preview-label {
+  animation: preview-label 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--wait) + 0.65s) backwards;
+}
+[data-play] .preview-play {
+  animation: preview-play 0.5s ease-in-out calc(var(--wait) + 1.05s);
+}
+[data-play] .preview-pulse {
+  animation: preview-pulse 0.75s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--wait) + 1.15s);
+}
+[data-play] .preview-rise {
+  animation: preview-rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--wait) - 0.1s) backwards;
+}
+[data-play] .preview-dot {
+  animation: preview-dot 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--wait) + 0.7s) backwards;
+}
+@keyframes preview-ring {
+  0% {
+    stroke-dashoffset: 1;
+    stroke-opacity: 0;
+    fill-opacity: 0;
+  }
+  1% {
+    stroke-opacity: 1;
+  }
+  78% {
+    stroke-dashoffset: 0;
+    fill-opacity: 0;
+  }
+}
+@keyframes preview-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes preview-label {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+}
+@keyframes preview-play {
+  40% {
+    transform: scale(1.12);
+  }
+}
+@keyframes preview-pulse {
+  from {
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+@keyframes preview-rise {
+  from {
+    transform: translateY(130px);
+  }
+}
+@keyframes preview-dot {
+  from {
+    transform: scale(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-play] [class*="preview-"] {
+    animation: none;
+  }
+}
+
 @keyframes pop {
   0% {
     transform: scale(0.4);

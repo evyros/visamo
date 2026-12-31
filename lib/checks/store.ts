@@ -1,5 +1,5 @@
 import "server-only";
-import { and, desc, eq, inArray, isNotNull, isNull, lt, or, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, isNotNull, isNull, lt, ne, or, sql } from "drizzle-orm";
 import { caseDetails, caseFiles, listOf } from "@/lib/case-documents";
 import { callTotals, type Completion } from "@/lib/chat/openrouter";
 import { db } from "@/lib/db";
@@ -38,6 +38,27 @@ export async function checkBalance(caseId: string) {
     caseCreditTotals(caseId),
   ]);
   return { fileCheck: row?.fileCheck ?? false, left: row?.left ?? 0, ...totals.checks };
+}
+
+/**
+ * Whether either partner ever ran a check that ended with a result, even of
+ * a document no longer on their list. One that couldn't read the files wasn't
+ * counted, and the admin's free checks aren't theirs.
+ */
+export async function hasOwnCheck(caseId: string) {
+  const [row] = await db
+    .select({ id: documentCheck.id })
+    .from(documentCheck)
+    .where(
+      and(
+        eq(documentCheck.caseId, caseId),
+        eq(documentCheck.state, "done"),
+        ne(documentCheck.rating, "unreadable"),
+        isNull(documentCheck.approval),
+      ),
+    )
+    .limit(1);
+  return !!row;
 }
 
 /** What a run is checked against, recorded when it starts. */

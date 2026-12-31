@@ -3138,7 +3138,30 @@
         "startWith": "I recommend starting with:",
         "readyTitle": "Your document check is ready",
         "readyBody": "See what Visamo found:",
-        "dismiss": "Dismiss"
+        "boughtTitle": "Full file check is on",
+        "boughtBody": "Upload a document and press “Check the document” to see what to fix before you submit it.",
+        "boughtBodyUploaded": "Press “Check the document” on any document to see what to fix before you submit it.",
+        "dismiss": "Dismiss",
+        "see": "See how it works",
+        "demo": {
+          "title": "How the document check works",
+          "steps": [
+            "Upload",
+            "Visamo check",
+            "See the issues"
+          ],
+          "description": "You upload a document, Visamo checks it and shows what to fix. For example: the apostille isn’t translated. In this case, Misrad Hapnim requires a notary translation for the apostille as well.",
+          "document": "Police certificate",
+          "fileName": "police-certificate.pdf",
+          "checking": "Checking…",
+          "finding": {
+            "title": "The apostille isn’t translated",
+            "detail": "In this case, Misrad Hapnim requires a notary translation for the apostille as well."
+          },
+          "pause": "Pause",
+          "play": "Play",
+          "replay": "Replay"
+        }
       },
       "stage": {
         "title": "Where you are",

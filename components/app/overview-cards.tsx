@@ -105,7 +105,7 @@ export function DocumentsCard({
 
 /**
  * Two sheets of paper, the front one with a seal: a heart on a ribbon. The
- * same style as the free check's drawing (free-check-banner.tsx): navy
+ * same style as the free check's drawing (document-drawing.tsx): navy
  * outlines on flat fills. The seal is coral, as teal is lost on the card.
  * Decorative.
  */

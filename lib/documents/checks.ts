@@ -612,6 +612,7 @@ export const checks = {
     recommended: [
       "What it confirms covers the last 12 months, the period the center of life is proven for.",
       "It was issued recently, in the last few months.",
+      "There are confirmations of at least 2 different types of services, from both partners' confirmations together: for example, a vehicle license and a health fund membership confirmation. Several confirmations of the same service count as one type. When there's only one type, say that it's good proof, and suggest adding another, such as a health fund (Kupat Holim) membership confirmation if it isn't the one uploaded.",
     ],
   },
   foreignHealthInsurance: {

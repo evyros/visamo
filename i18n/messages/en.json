@@ -1468,7 +1468,8 @@
       "nav": "My file",
       "overview": "Overview",
       "process": "Your process",
-      "documents": "Documents"
+      "documents": "Documents",
+      "new": "New"
     },
     "chat": {
       "nav": "Chats",

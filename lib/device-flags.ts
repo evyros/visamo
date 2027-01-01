@@ -11,6 +11,9 @@ export const FREE_CHECK_DISMISSED_COOKIE = "visamo_free_check_dismissed";
 /** Set once the free-check box's picture has played on this device: to the state it was in, as each has its own. */
 export const FREE_CHECK_SEEN_COOKIE = "visamo_free_check_seen";
 
+/** Set once "Your process" is opened on this device, which takes the "New" tag off it in the menu. */
+export const PROCESS_OPENED_COOKIE = "visamo_process_opened";
+
 /** How the documents page groups its list on this device: "type" (the default) or "person". */
 export const DOCUMENTS_VIEW_COOKIE = "visamo_documents_view";
 

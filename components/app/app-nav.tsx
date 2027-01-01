@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useSyncExternalStore } from "react";
 import { Icon, type IconName } from "@/components/icons";
+import { DISMISS_MAX_AGE } from "@/lib/device-flags";
 import { LinkPendingHighlight } from "./link-pending";
 
 export type NavItem = {
@@ -13,6 +15,8 @@ export type NavItem = {
   includeSubpages?: boolean;
   /** An outside page (the website's contact page): opens in a new tab. */
   newTab?: boolean;
+  /** In a sidebar or pills: a "New" tag until the page is opened on this device, which `cookie` remembers. */
+  tag?: { label: string; cookie: string };
 };
 
 /** A section tab is active on its own page and every page under it. */
@@ -87,6 +91,40 @@ function isCurrentPage(pathname: string, item: NavItem) {
   return item.includeSubpages ? inSection(pathname, item.href) : pathname === item.href;
 }
 
+const noSubscription = () => () => {};
+
+/**
+ * A menu item's "New" tag, until its page is opened. The layout that shows it
+ * stays as it was while they move between pages, so the cookie is read here
+ * too. On a narrow phone it's a dot in the pill's corner: the pills fill the row.
+ */
+function NewTag({ tag, active, pill = false }: { tag: NonNullable<NavItem["tag"]>; active: boolean; pill?: boolean }) {
+  const { label, cookie } = tag;
+  const opened = useSyncExternalStore(
+    noSubscription,
+    () => document.cookie.split("; ").some((c) => c.startsWith(`${cookie}=`)),
+    () => false,
+  );
+
+  useEffect(() => {
+    if (active) document.cookie = `${cookie}=1; path=/; max-age=${DISMISS_MAX_AGE}; samesite=lax`;
+  }, [active, cookie]);
+
+  if (active || opened) return null;
+  const word = "rounded-full bg-teal-600 px-2 py-0.5 text-xs leading-4 font-semibold text-white";
+  // The spaces keep it a separate word from the item's name for screen readers.
+  if (!pill) return <span className={`ms-auto ${word}`}> {label}</span>;
+  return (
+    <>
+      {" "}
+      <span className={`ms-0.5 inline-block align-[1px] max-[412px]:hidden ${word}`}>{label}</span>
+      <span className="absolute end-1 top-1.5 size-2 max-[360px]:end-0 rounded-full bg-teal-600 min-[412px]:hidden">
+        <span className="sr-only">{label}</span>
+      </span>
+    </>
+  );
+}
+
 /** A section's pages, in its sidebar. */
 export function SidebarNav({ items, label }: { items: NavItem[]; label: string }) {
   const pathname = usePathname();
@@ -106,6 +144,7 @@ export function SidebarNav({ items, label }: { items: NavItem[]; label: string }
               >
                 <Icon name={item.icon} className="size-5" />
                 {item.label}
+                {item.tag && <NewTag tag={item.tag} active={active} />}
               </Link>
             </li>
           );
@@ -138,6 +177,7 @@ export function SectionPills({ items, label }: { items: NavItem[]; label: string
             }`}
           >
             {item.label}
+            {item.tag && <NewTag tag={item.tag} active={active} pill />}
             <LinkPendingHighlight />
           </Link>
         );

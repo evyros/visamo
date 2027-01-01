@@ -447,13 +447,20 @@ body {
 
 /* The app's background: dots along the top of every page, wide and shallow,
    from the end corner. They're part of the page and scroll away with it: fixed,
-   they'd stay behind whatever is being read. */
+   they'd stay behind whatever is being read. On phones, only the sign-in
+   pages have them (.on-phones): elsewhere, the strip of background by the
+   title is so small that they fill it. */
 .page-dots {
   top: 0;
   inset-inline-end: 0;
   width: 75%;
   height: 110px;
   mask-image: radial-gradient(farthest-side at 100% 0, #000 10%, rgb(0 0 0 / 0.6) 50%, transparent);
+}
+@media (width < 40rem) {
+  .page-dots:not(.on-phones) {
+    display: none;
+  }
 }
 @media (width >= 64rem) {
   .page-dots {

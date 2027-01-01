@@ -5,10 +5,9 @@ import { requireCase } from "@/lib/session";
 import { ChatBalanceProvider, MessagesLeft } from "@/components/app/chat-balance";
 import { ChatHistory } from "@/components/app/chat-history";
 import { PendingChatProvider } from "@/components/app/chat-pending";
-import { SectionShell } from "@/components/app/section-shell";
+import { ChatShell, NewChatLink } from "@/components/app/chat-shell";
 import { BuyLink } from "@/components/app/purchase";
 import { Icon } from "@/components/icons";
-import { ButtonLink } from "@/components/ui";
 
 // The sidebar: new chat, the case's chats (both partners see them all, and
 // either can share or delete one), and the messages left with a way to buy
@@ -28,14 +27,12 @@ export default async function ChatLayout({ children }: { children: ReactNode }) 
     // the messages left.
     <PendingChatProvider>
       <ChatBalanceProvider messagesLeft={messagesLeft}>
-        <SectionShell
+        <ChatShell
           title={c.nav}
           labels={{ open: t.app.shell.sectionMenu, close: t.app.shell.closeSectionMenu }}
           sidebar={
             <div className="flex flex-1 flex-col gap-6">
-              <ButtonLink href="/chat" size="sm" icon="compose">
-                {c.newChat}
-              </ButtonLink>
+              <NewChatLink>{c.newChat}</NewChatLink>
               <ChatHistory
                 chats={chats}
                 locale={locale}
@@ -63,7 +60,7 @@ export default async function ChatLayout({ children }: { children: ReactNode }) 
           }
         >
           {children}
-        </SectionShell>
+        </ChatShell>
       </ChatBalanceProvider>
     </PendingChatProvider>
   );

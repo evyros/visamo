@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, useTransition, type CSSProperties, type ToggleEvent } from "react";
 import { deleteChat } from "@/app/(app)/(main)/chat/actions";
@@ -8,6 +7,7 @@ import type { Locale } from "@/i18n/config";
 import { format, type Messages } from "@/i18n/messages";
 import { Icon } from "@/components/icons";
 import { usePendingChat } from "./chat-pending";
+import { ChatLink } from "./chat-shell";
 import { LinkPendingHighlight } from "./link-pending";
 import { ShareChatDialog } from "./share-chat-dialog";
 
@@ -68,13 +68,13 @@ export function ChatHistory({
                 </span>
               ) : (
                 // The user went elsewhere while it was being answered.
-                <Link
+                <ChatLink
                   href={pending.id ? `/chat/${pending.id}` : "/chat"}
                   className="relative block rounded-lg px-3 py-2 text-[15px] text-slate-700 transition-colors hover:bg-sand-50 hover:text-navy-900"
                 >
                   <SlidingTitle text={pending.title} />
                   <LinkPendingHighlight />
-                </Link>
+                </ChatLink>
               )}
             </li>
           )}
@@ -83,7 +83,7 @@ export function ChatHistory({
             const title = chat.title ?? t.newChat;
             return (
               <li key={chat.id} className="group relative">
-                <Link
+                <ChatLink
                   href={`/chat/${chat.id}`}
                   aria-current={active ? "page" : undefined}
                   // The title takes the whole row; on a desktop the ⋯ button shows over its end.
@@ -96,7 +96,7 @@ export function ChatHistory({
                 >
                   <SlidingTitle text={title} menu />
                   <LinkPendingHighlight />
-                </Link>
+                </ChatLink>
                 <ChatMenu
                   label={format(t.chatMenu, { title })}
                   disabled={deleting}

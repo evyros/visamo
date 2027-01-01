@@ -21,6 +21,19 @@ you start at the consulate instead, and file online after you arrive (see
   Zehut. If you moved, update the address (שינוי כתובת) before you file, or
   the file goes to the wrong branch.
 
+## If you can't get a document
+
+- **Required official documents have to be in the file:** for example, the
+  foreign partner's passport, their police certificate and, if you're
+  married, your marriage certificate. Other evidence doesn't replace them.
+  The exception is proof of civil status: if the country doesn't issue one,
+  an affidavit can take its place. If there's no way to get a required
+  document at all, see "Missing documents" below.
+- **The evidence of your life together is more flexible:** your center of
+  life, your relationship, and how you share your money. There's almost
+  always something else that shows the same thing: bring the strongest
+  evidence you have of it, and more than one kind.
+
 ## The online form
 
 The application is on the government's service page (see

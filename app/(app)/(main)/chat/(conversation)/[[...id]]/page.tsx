@@ -22,7 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
 // /chat is a new chat; /chat/<id> is one of the case's chats. A new chat from
 // a document's card (/chat?about=<document key>) starts with a question about
 // it in the box, in the app's language, for the user to finish and send. A
-// new chat suggests three questions from where the case is (lib/chat/suggestions.ts).
+// new chat suggests three questions that fit where the case is, not always the
+// same ones (lib/chat/suggestions.ts).
 export default async function ChatPage({ params, searchParams }: PageProps<"/chat/[[...id]]">) {
   const [{ id: segments }, { about }] = await Promise.all([params, searchParams]);
   if (segments && segments.length > 1) notFound();

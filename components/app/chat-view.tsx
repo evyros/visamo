@@ -29,7 +29,7 @@ export function ChatView({
   chatId,
   initialMessages,
   draft,
-  suggestions,
+  suggestions: picked,
   maxLength,
   termsUrl,
   t,
@@ -48,6 +48,8 @@ export function ChatView({
   const { setPending } = usePendingChat();
   const [messages, setMessages] = useState(initialMessages);
   const [input, setInput] = useState(draft);
+  // Picked at random on the server: a refresh of the page must not swap them under the reader.
+  const [suggestions] = useState(picked);
   const [streaming, setStreaming] = useState(false);
   const [error, setError] = useState<ErrorKey | null>(null);
   // Shared with the sidebar: a message sent comes off both at once.

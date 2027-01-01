@@ -1496,6 +1496,7 @@
         },
         "stage": {
           "preparing": "What happens at the first appointment?",
+          "cantGet": "What if we can't get a document?",
           "consulate": "What should we bring to the consulate appointment?",
           "filed": "What happens while we wait for an answer?",
           "firstAppointment": "What should we bring to the first appointment?",

@@ -5,9 +5,10 @@ import type { Certification } from "@/lib/documents/certification";
 
 // The three questions a new chat suggests, one for each thing the chat can do
 // that a general answer can't: it knows the couple's file, it knows each of
-// their documents, and it knows what comes next at their stage. Picked from
-// the case by fixed rules, never written by a model, so a case gets the same
-// three until it changes.
+// their documents, and it knows what comes next at their stage. Fixed rules
+// find the questions that fit the case, never a model; where more than one
+// fits, each new chat picks one at random, so the chat doesn't look static. To
+// add a question, add its text (i18n/messages) to the list it fits below.
 
 type Texts = Messages["app"]["chat"]["suggestions"];
 
@@ -31,28 +32,44 @@ export type SuggestionCase = {
   toFix: ReadonlySet<string>;
 };
 
-/** The file, a document, then the stage. `title` names a document by its list key. */
-export function suggestionsFor(c: SuggestionCase, t: Texts, title: (key: string) => string): string[] {
+/** The file, a document, then the stage. `title` names a document by its list key; `random` is for the tests. */
+export function suggestionsFor(
+  c: SuggestionCase,
+  t: Texts,
+  title: (key: string) => string,
+  random: () => number = Math.random,
+): string[] {
   const missing = c.items.filter((i) => !i.optional && !c.uploaded.has(i.key));
-  return [fileQuestion(c, missing, t), documentQuestion(c, missing, t, title), stageQuestion(c, t)];
+  return [fileQuestions(c, missing, t), documentQuestions(c, missing, t, title), stageQuestions(c, missing, t)].map(
+    (fitting) => fitting[Math.floor(random() * fitting.length)],
+  );
 }
 
-function fileQuestion(c: SuggestionCase, missing: readonly Item[], t: Texts) {
-  if (missing.length) return t.file.missing;
-  if (c.stage !== "preparing") return t.file.complete;
+// Each returns every question that fits, at least one.
+
+function fileQuestions(c: SuggestionCase, missing: readonly Item[], t: Texts): string[] {
+  if (missing.length) return [t.file.missing];
+  if (c.stage !== "preparing") return [t.file.complete];
   // Couples who both live abroad apply at the consulate first, and file with Misrad Hapnim after arriving.
-  return c.track.includes("consulate") ? t.file.readyConsulate : t.file.ready;
+  return [c.track.includes("consulate") ? t.file.readyConsulate : t.file.ready];
 }
 
-function stageQuestion(c: SuggestionCase, t: Texts) {
-  if (c.awaitingDecision) return t.stage.awaitingDecision;
+function stageQuestions(c: SuggestionCase, missing: readonly Item[], t: Texts): string[] {
+  if (c.awaitingDecision) return [t.stage.awaitingDecision];
+  if (c.stage !== "preparing") return [t.stage[c.stage]];
   // Couples who both live abroad go to the consulate first, not to the branch.
-  if (c.stage === "preparing" && c.track.includes("consulate")) return t.stage.consulate;
-  return t.stage[c.stage];
+  const next = c.track.includes("consulate") ? t.stage.consulate : t.stage.preparing;
+  // Only while preparing: later, what's next matters more than a document they can't get.
+  return missing.length ? [next, t.stage.cantGet] : [next];
 }
 
-function documentQuestion(c: SuggestionCase, missing: readonly Item[], t: Texts, title: (key: string) => string) {
-  const ask = (template: string, item: Item) => format(template, { document: title(item.key) });
+function documentQuestions(
+  c: SuggestionCase,
+  missing: readonly Item[],
+  t: Texts,
+  title: (key: string) => string,
+): string[] {
+  const ask = (template: string, item: Item) => [format(template, { document: title(item.key) })];
   // A check's finding first: it's the couple's own document, and the chat has the result.
   const fix = c.items.find((i) => c.uploaded.has(i.key) && c.toFix.has(i.key));
   if (fix) return ask(t.document.fix, fix);
@@ -66,5 +83,5 @@ function documentQuestion(c: SuggestionCase, missing: readonly Item[], t: Texts,
   const translation = missing.find((i) => i.translation === "notarized");
   if (translation) return ask(t.document.translation, translation);
   if (missing[0]) return ask(t.document.show, missing[0]);
-  return t.document.general;
+  return [t.document.general];
 }

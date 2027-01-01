@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 import en from "@/i18n/messages/en.json";
-import { suggestionsFor, type SuggestionCase } from "./suggestions";
+import { suggestionsFor as pick, type SuggestionCase } from "./suggestions";
 
 const t = en.app.chat.suggestions;
 const title = (key: string) => key;
+/** The first of the questions that fit, or what `random` picks. */
+const suggestionsFor = (c: SuggestionCase, texts: typeof t, name: typeof title, random = () => 0) =>
+  pick(c, texts, name, random);
 
 const form = { key: "form", optional: false, certification: null, translation: "none" as const };
 const birth = { key: "birth", optional: false, certification: { authentication: "apostille" as const }, translation: "notarized" as const };
@@ -27,6 +30,30 @@ describe("suggestionsFor", () => {
       "Does “birth” need an apostille?",
       t.stage.preparing,
     ]);
+  });
+
+  it("varies the third question while preparing, if a document is missing", () => {
+    const at = (c: SuggestionCase, random: number) => suggestionsFor(c, t, title, () => random);
+    expect(at(base, 0.49)[2]).toBe(t.stage.preparing);
+    expect(at(base, 0.5)).toEqual([t.file.missing, "Does “birth” need an apostille?", t.stage.cantGet]);
+    const abroad = { ...base, track: ["preparing", "consulate", "entryPermit", "arrived", "filed"] as const };
+    expect(at(abroad, 0)[2]).toBe(t.stage.consulate);
+    expect(at(abroad, 0.999)[2]).toBe(t.stage.cantGet);
+    // Not once everything's uploaded, nor at a later stage.
+    const complete = { ...base, uploaded: new Set(["form", "letters", "police", "birth"]) };
+    expect(at(complete, 0.999)[2]).toBe(t.stage.preparing);
+    expect(at({ ...base, stage: "interview" }, 0.999)[2]).toBe(t.stage.interview);
+  });
+
+  it("always suggests three, with the real random", () => {
+    const seen = new Set<string>();
+    for (let i = 0; i < 200; i++) {
+      const questions = pick(base, t, title);
+      expect(questions.every(Boolean) && questions.length).toBe(3);
+      expect(questions[0]).toBe(t.file.missing);
+      seen.add(questions[2]);
+    }
+    expect(seen).toEqual(new Set([t.stage.preparing, t.stage.cantGet]));
   });
 
   it("asks about the consulate while preparing, when both live abroad", () => {

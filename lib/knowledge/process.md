@@ -30,6 +30,19 @@ what happens while you wait, is in [application.md](application.md).
   pareja de hecho, say) goes through this procedure too: in Israel you're a
   common-law couple.
 
+## What decides your application
+
+In the end, what matters is a strong case: firm evidence for each thing you
+have to show. That your relationship is genuine, that you share a home and a
+life, and that you share your money.
+
+- **No single lease, bill or photo decides it.** If one of them is missing or
+  weak, make the rest of the evidence for the same thing stronger.
+- **The required official documents are separate.** The passport, the police
+  certificate or the marriage certificate have to be there, however strong
+  the rest is. See "If you can't get a document" in
+  [application.md](application.md).
+
 ## The visas
 
 - **B/1** (ב/1 כללי), "temporary work permit": an unrestricted work visa,

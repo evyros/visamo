@@ -15,6 +15,7 @@ import { messagesLeftText, useChatBalance } from "./chat-balance";
 import { ChatAvatar, ChatMessage, type ChatMessageData } from "./chat-messages";
 import { usePendingChat } from "./chat-pending";
 import { BuyLink } from "./purchase";
+import { ChatArt } from "./stage-art";
 
 type Message = ChatMessageData;
 type ErrorKey = keyof Messages["app"]["chat"]["errors"];
@@ -230,23 +231,21 @@ export function ChatView({
       <div className="mx-auto flex w-full max-w-[768px] flex-1 flex-col px-4 sm:px-6">
         {empty ? (
           <div className="flex flex-1 flex-col items-center justify-center pt-6 pb-2 text-center sm:pt-16 sm:pb-10">
-            {/* On a phone the icon sits beside the greeting, to save height. */}
-            <div className="flex items-center gap-2.5 sm:flex-col sm:gap-4">
-              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-700 sm:size-12">
-                <Icon name="chat" className="size-5 sm:size-6" />
-              </span>
-              <h2 className="font-display text-2xl font-semibold text-navy-900 sm:text-3xl">{t.greeting}</h2>
+            {/* On a phone the drawing sits beside the greeting, to save height. */}
+            <div className="flex items-center gap-2.5 sm:flex-col sm:gap-5">
+              <ChatArt className="h-9 w-auto shrink-0 sm:h-20" />
+              <h2 className="font-display text-2xl font-semibold text-navy-900 sm:text-4xl">{t.greeting}</h2>
             </div>
-            <p className="mt-2 max-w-md text-slate-500 max-sm:text-[15px]">{t.greetingIntro}</p>
+            <p className="mt-2 max-w-md text-slate-500 max-sm:text-[15px] sm:mt-3">{t.greetingIntro}</p>
             {!outOfMessages && (
-              <ul className="mt-6 flex w-full max-w-xl flex-col gap-2 sm:mt-8">
+              <ul className="mt-6 flex w-full max-w-xl flex-col gap-2 sm:mt-8 sm:gap-2.5">
                 {suggestions.map((suggestion) => (
                   <li key={suggestion}>
                     <button
                       type="button"
                       onClick={() => ask(suggestion)}
                       disabled={streaming}
-                      className="w-full rounded-xl border border-line-200 bg-white px-4 py-3 text-start text-[15px] text-slate-700 transition-colors hover:border-teal-600 hover:text-navy-900"
+                      className="w-full rounded-2xl border border-line-200 bg-white px-4 py-3 text-start text-[15px] wrap-anywhere text-slate-700 transition-colors hover:border-teal-600 hover:text-navy-900 sm:px-5 sm:py-3.5 sm:text-base"
                     >
                       {suggestion}
                     </button>

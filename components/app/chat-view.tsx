@@ -6,7 +6,6 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  useSyncExternalStore,
   type FormEvent,
   type KeyboardEvent,
 } from "react";
@@ -67,7 +66,6 @@ export function ChatView({
   const outOfMessages = messagesLeft <= 0;
   // The box shows the count only once it runs low; it's always in the section menu.
   const lowOnMessages = messagesLeft < LOW_MESSAGES;
-  const disclaimerHidden = useDisclaimerHidden();
   // The character count only shows once the message is close to the limit.
   const nearLimit = input.length >= maxLength * 0.9;
   const waiting = streaming && messages.at(-1)?.role === "user";
@@ -88,10 +86,12 @@ export function ChatView({
     return () => observer.disconnect();
   }
 
-  // Open a chat at its latest message, with the cursor after a draft, to go on writing.
+  // Open a chat at its latest message, and a new one at its top (the page may
+  // still be scrolled from the chat before it), with the cursor after a draft,
+  // to go on writing.
   useLayoutEffect(() => {
     const scroller = endRef.current?.closest("main");
-    if (scroller) scroller.scrollTop = scroller.scrollHeight;
+    if (scroller) scroller.scrollTop = listRef.current ? scroller.scrollHeight : 0;
     const box = inputRef.current;
     box?.setSelectionRange(box.value.length, box.value.length);
   }, []);
@@ -221,8 +221,6 @@ export function ChatView({
     }
   }
 
-  const [before, after] = t.disclaimer.split("{terms}");
-
   return (
     <div className="flex min-h-full flex-col">
       <h1 className="sr-only">{t.nav}</h1>
@@ -231,14 +229,17 @@ export function ChatView({
           always leave a little to scroll. The list and the greeting bring their own. */}
       <div className="mx-auto flex w-full max-w-[768px] flex-1 flex-col px-4 sm:px-6">
         {empty ? (
-          <div className="flex flex-1 flex-col items-center justify-center pt-16 pb-10 text-center">
-            <span className="inline-flex size-12 items-center justify-center rounded-full bg-teal-100 text-teal-700">
-              <Icon name="chat" className="size-6" />
-            </span>
-            <h2 className="mt-4 font-display text-2xl font-semibold text-navy-900 sm:text-3xl">{t.greeting}</h2>
-            <p className="mt-2 max-w-md text-slate-500">{t.greetingIntro}</p>
+          <div className="flex flex-1 flex-col items-center justify-center pt-6 pb-2 text-center sm:pt-16 sm:pb-10">
+            {/* On a phone the icon sits beside the greeting, to save height. */}
+            <div className="flex items-center gap-2.5 sm:flex-col sm:gap-4">
+              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-700 sm:size-12">
+                <Icon name="chat" className="size-5 sm:size-6" />
+              </span>
+              <h2 className="font-display text-2xl font-semibold text-navy-900 sm:text-3xl">{t.greeting}</h2>
+            </div>
+            <p className="mt-2 max-w-md text-slate-500 max-sm:text-[15px]">{t.greetingIntro}</p>
             {!outOfMessages && (
-              <ul className="mt-8 flex w-full max-w-xl flex-col gap-2">
+              <ul className="mt-6 flex w-full max-w-xl flex-col gap-2 sm:mt-8">
                 {suggestions.map((suggestion) => (
                   <li key={suggestion}>
                     <button
@@ -253,6 +254,13 @@ export function ChatView({
                 ))}
               </ul>
             )}
+            <LegalNote
+              text={t.disclaimerShort}
+              terms={t.termsShort}
+              termsUrl={termsUrl}
+              t={t}
+              className="mt-5 text-center sm:hidden"
+            />
           </div>
         ) : (
           <ol ref={listRef} className="flex flex-col gap-6 pt-6 pb-6" aria-live="polite" aria-busy={streaming}>
@@ -275,6 +283,18 @@ export function ChatView({
               </li>
             )}
           </ol>
+        )}
+        {/* On a phone the note is part of the conversation, in line with the answer
+            above it, so it takes no room from the box. It keeps its place while an
+            answer comes in, so nothing moves when it shows. */}
+        {!empty && (
+          <LegalNote
+            text={t.disclaimerShort}
+            terms={t.termsShort}
+            termsUrl={termsUrl}
+            t={t}
+            className={`-mt-2 ps-11 pb-4 sm:hidden ${streaming ? "invisible" : ""}`}
+          />
         )}
         <div ref={spacerRef} aria-hidden="true" />
         <div ref={endRef} />
@@ -358,30 +378,14 @@ export function ChatView({
             </form>
           )}
 
-          {/* Only a phone can hide it: there it costs room, a desktop keeps it. */}
-          <div className={`mt-2 items-start justify-center gap-1 ${disclaimerHidden ? "hidden sm:flex" : "flex"}`}>
-            <p className="text-center text-xs text-slate-500">
-              {before}
-              <a
-                href={termsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-teal-700 underline underline-offset-2"
-              >
-                {t.terms}
-                <span className="sr-only"> {t.newWindow}</span>
-              </a>
-              {after}
-            </p>
-            <button
-              type="button"
-              onClick={hideDisclaimer}
-              aria-label={t.hideDisclaimer}
-              className="-mt-[3px] inline-flex size-7 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-line-200 hover:text-navy-900 sm:hidden"
-            >
-              <Icon name="x" className="size-4" />
-            </button>
-          </div>
+          {/* A phone has it in the conversation instead: here it would cost room. */}
+          <LegalNote
+            text={t.disclaimer}
+            terms={t.terms}
+            termsUrl={termsUrl}
+            t={t}
+            className="mt-2 hidden text-center sm:block"
+          />
         </div>
       </div>
     </div>
@@ -390,38 +394,36 @@ export function ChatView({
 
 const LOW_MESSAGES = 5;
 
-// On a phone the note under the box can be hidden, and stays hidden on this
-// device. It renders hidden on the server, so a returning reader never sees it flash.
-const DISCLAIMER_KEY = "visamo.chatDisclaimerHidden";
-const disclaimerListeners = new Set<() => void>();
-let disclaimerHiddenNow = false;
-
-function useDisclaimerHidden() {
-  return useSyncExternalStore(
-    (listener) => {
-      disclaimerListeners.add(listener);
-      return () => disclaimerListeners.delete(listener);
-    },
-    () => {
-      if (disclaimerHiddenNow) return true;
-      try {
-        return localStorage.getItem(DISCLAIMER_KEY) === "1";
-      } catch {
-        return false;
-      }
-    },
-    () => true,
+/** That the answers aren't legal advice, with a link to the terms in place of {terms}. */
+function LegalNote({
+  text,
+  terms,
+  termsUrl,
+  t,
+  className,
+}: {
+  text: string;
+  terms: string;
+  termsUrl: string;
+  t: Messages["app"]["chat"];
+  className: string;
+}) {
+  const [before, after] = text.split("{terms}");
+  return (
+    <p className={`text-xs text-slate-500 ${className}`}>
+      {before}
+      <a
+        href={termsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-medium text-teal-700 underline underline-offset-2"
+      >
+        {terms}
+        <span className="sr-only"> {t.newWindow}</span>
+      </a>
+      {after}
+    </p>
   );
-}
-
-function hideDisclaimer() {
-  disclaimerHiddenNow = true;
-  try {
-    localStorage.setItem(DISCLAIMER_KEY, "1");
-  } catch {
-    // Storage can be blocked; then it's hidden until the page reloads.
-  }
-  for (const listener of disclaimerListeners) listener();
 }
 
 // Smooth scrolling, unless the user asked for less motion.

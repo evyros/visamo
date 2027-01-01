@@ -49,13 +49,16 @@ export function SectionTabs({ items, label }: { items: NavItem[]; label: string 
   );
 }
 
-/** The main sections as a bottom tab bar, below `sm`. */
+/**
+ * The main sections as a bottom tab bar, below `sm`. `mt-auto` keeps it at the
+ * bottom while the page above is empty, as it is while "/" redirects to the file.
+ */
 export function BottomTabs({ items, label }: { items: NavItem[]; label: string }) {
   const pathname = usePathname();
   return (
     <nav
       aria-label={label}
-      className="flex border-t border-line-200 bg-white pb-[env(safe-area-inset-bottom)] sm:hidden"
+      className="mt-auto flex border-t border-line-200 bg-white pb-[env(safe-area-inset-bottom)] sm:hidden"
     >
       {items.map((item) => {
         const active = inSection(pathname, item.href);

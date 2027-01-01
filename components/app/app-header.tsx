@@ -39,8 +39,10 @@ export async function AppHeader({ sections = true }: { sections?: boolean }) {
       <ImpersonationBanner />
       <div className="flex h-16 items-center gap-6 px-4 sm:px-6 lg:gap-0 lg:ps-0">
         {/* From `lg` up the logo spans the sidebar's width (w-64 in
-            section-shell.tsx), so the tabs start where the sidebar ends. */}
-        <Link href="/" className="flex shrink-0 items-center self-stretch lg:w-64 lg:ps-7" aria-label="Visamo">
+            section-shell.tsx), so the tabs start where the sidebar ends. It
+            links to the file, not "/", which only redirects there: the page
+            would be blank until it does. */}
+        <Link href="/file" className="flex shrink-0 items-center self-stretch lg:w-64 lg:ps-7" aria-label="Visamo">
           <Logo />
         </Link>
         {sections && <SectionTabs items={mainSections(t)} label={t.app.shell.sections} />}

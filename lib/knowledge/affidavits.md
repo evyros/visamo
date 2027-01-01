@@ -33,9 +33,9 @@ costs.
 
 - **A lawyer who agrees to do it for free:** nothing.
 - **The magistrate's court**, at the secretariat or through the duty lawyer:
-  a fixed fee of 49 NIS per signature.
+  a fixed fee of 57 NIS per signature.
 - **A private lawyer:** usually 200–250 NIS, plus VAT.
-- **A notarial affidavit:** 200 NIS for the first affiant and 80 NIS for
+- **A notarial affidavit:** 202 NIS for the first affiant and 81 NIS for
   each additional one, plus VAT.
 
 These prices are only for confirming the signature. Writing the affidavit,

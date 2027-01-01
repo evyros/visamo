@@ -32,7 +32,7 @@ export const guidesEn: Guides = {
   },
   docs: {
     "partner-visa-israel": {
-      metaTitle: "Israel Partner Visa: The Complete Guide (2026)",
+      metaTitle: "Israel Partner Visa: The Complete Guide (2027)",
       description:
         "How the foreign partner of an Israeli gets status: the gradual process, B/1 to A/5, how long it takes for married and common-law couples, and who can apply.",
       facts: ["B/1 → A/5 → permanent status", "Married & common-law"],
@@ -473,7 +473,7 @@ export const guidesEn: Guides = {
     },
 
     "b1-visa": {
-      metaTitle: "B/1 (B1) Visa in Israel for Partners of Israelis (2026)",
+      metaTitle: "B/1 (B1) Visa in Israel for Partners of Israelis (2027)",
       description:
         "B/1 (B1) general is the first visa partners of Israelis get: work in any field, but no public health insurance. How long it lasts, what it costs, the inter-visa, and moving up to A/5.",
       facts: ["Work in any field", "Up to 6 months or 3 years"],
@@ -684,7 +684,7 @@ export const guidesEn: Guides = {
     },
 
     "partner-visa-timeline": {
-      metaTitle: "How Long Does the Israel Partner Visa Take? (2026)",
+      metaTitle: "How Long Does the Israel Partner Visa Take? (2027)",
       description:
         "Every stage of the Israel partner visa, from filing to permanent status: how long each wait usually is, for married and common-law couples, and what keeps a file from moving.",
       facts: ["Each stage, in order", "Married & common-law", "What causes delays"],
@@ -1404,7 +1404,7 @@ export const guidesEn: Guides = {
     },
 
     "partner-visa-documents": {
-      metaTitle: "Documents for the Israel Partner Visa: The Full List (2026)",
+      metaTitle: "Documents for the Israel Partner Visa: The Full List (2027)",
       description:
         "Every document Misrad Hapnim asks for to open a partner visa file, by subject: forms, identity, your relationship, civil status, the police certificate and your life together, and who needs each one.",
       facts: ["Every document, by subject", "Married & common-law", "Who needs what"],
@@ -1654,7 +1654,7 @@ export const guidesEn: Guides = {
       title: "Visiting your partner in Israel: what to expect at border control",
       answer:
         "Having an Israeli partner isn't a reason to refuse entry, but it's a common reason border control suspects a visitor means to **stay**, and sends them back on the next flight. Come with a **return ticket**, a **hotel booking** or your host's details, and **proof of your life at home**: work, studies, a lease. The safer way is a **tourist invitation**: the Israeli partner asks [Misrad Hapnim](/guide/glossary#misrad-hapnim) to approve the visit in advance. But never start the partner visa during a visit on a tourist invitation.",
-      updated: "2026-11-04",
+      updated: "2027-01-01",
       sections: [
         {
           id: "why-refused",
@@ -1782,7 +1782,7 @@ export const guidesEn: Guides = {
             "The foreign partner is flown back, and should be given a paper with the decision. Until the flight, they may be held at the detention facility at Ben Gurion airport (מתקן יהלו\"ם). The flight is often within hours, so stay calm, and if you want to fight the decision while they're still in Israel, act at once.",
             {
               list: [
-                "**Appeal within 30 days** to the Appeals Tribunal (בית הדין לעררים), even if no paper was given. The fee is 774 NIS (2026), and the appeal needs an affidavit signed before a lawyer.",
+                "**Appeal within 30 days** to the Appeals Tribunal (בית הדין לעררים), even if no paper was given. The fee is 782 NIS (2027), and the appeal needs an affidavit signed before a lawyer.",
                 "**The removal can go ahead** after you appeal, unless the tribunal orders it to stop.",
                 "**Every later visit needs approval in advance:** a visa, or a tourist invitation.",
                 "**You can still start the partner visa.** A refusal at the border doesn't close that door.",
@@ -1835,7 +1835,7 @@ export const guidesEn: Guides = {
         "Most are confirmed by **an Israeli lawyer**. One that replaces the document of their personal status needs **a notary or a consul**.",
         "**Fill it in, but never sign it before:** only in front of whoever confirms it.",
       ],
-      updated: "2026-11-29",
+      updated: "2027-01-01",
       sections: [
         {
           id: "what",
@@ -1951,7 +1951,7 @@ export const guidesEn: Guides = {
       faq: [
         {
           q: "How much does an affidavit cost?",
-          a: "Only confirming your signature: at the magistrate's court, a fixed fee of 49 NIS per signature. A private lawyer usually charges 200–250 NIS, plus VAT, and some do it for free. A notarial affidavit costs 200 NIS for the first signer and 80 NIS for each additional one, plus VAT. Writing the affidavit, or any other legal service, can cost more.",
+          a: "Only confirming your signature: at the magistrate's court, a fixed fee of 57 NIS per signature. A private lawyer usually charges 200–250 NIS, plus VAT, and some do it for free. A notarial affidavit costs 202 NIS for the first signer and 81 NIS for each additional one, plus VAT. Writing the affidavit, or any other legal service, can cost more.",
         },
         {
           q: "Can I sign the affidavit before I go?",

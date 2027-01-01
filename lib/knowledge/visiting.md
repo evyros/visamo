@@ -72,7 +72,7 @@ Ben Gurion airport (מתקן יהלו"ם). The flight back is often within hours
 an appeal made while they're still in Israel has to be made at once.
 
 They have 30 days to appeal to the Appeals Tribunal (בית הדין לעררים), even
-if they got no paper. The fee is 774 NIS (2026), and the appeal needs an
+if they got no paper. The fee is 782 NIS (2027), and the appeal needs an
 affidavit signed before a lawyer. The Authority can go on with the removal
 after you appeal, unless the tribunal orders it to stop. You can still start
 the partner process.

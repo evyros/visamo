@@ -301,7 +301,12 @@ export function ChatView({
         <div ref={endRef} />
       </div>
 
-      <div ref={composerRef} className="sticky bottom-0 bg-gradient-to-t from-sand-50 from-70% to-transparent pt-4">
+      {/* The background hides the messages that scroll under the box. It stops 8px
+          from the edges, or it would hide an iPhone's scrollbar too. */}
+      <div
+        ref={composerRef}
+        className="sticky bottom-0 bg-gradient-to-t from-sand-50 from-70% to-transparent bg-[length:calc(100%-1rem)_100%] bg-center bg-no-repeat pt-4"
+      >
         <div className="relative mx-auto w-full max-w-[768px] px-4 pb-3 sm:px-6">
           {!empty && !atEnd && (
             <button

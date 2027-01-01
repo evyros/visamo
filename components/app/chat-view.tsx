@@ -293,7 +293,7 @@ export function ChatView({
             terms={t.termsShort}
             termsUrl={termsUrl}
             t={t}
-            className={`-mt-2 ps-11 pb-4 sm:hidden ${streaming ? "invisible" : ""}`}
+            className={`ps-11 pb-4 sm:hidden ${streaming ? "invisible" : ""}`}
           />
         )}
         <div ref={spacerRef} aria-hidden="true" />

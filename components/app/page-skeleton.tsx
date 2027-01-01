@@ -5,9 +5,12 @@ import type { ReactNode } from "react";
 // the overview's, for its stage card's size, and Next.js can prefetch them. The
 // sidebar and top bar stay as they are.
 
-/** A gray bar standing in for a line of text, a number or a button. */
+/** A gray bar standing in for a line of text, a number or a button. Its corners
+    are `rounded-md` unless `className` rounds them: with both, the stylesheet's
+    order would decide, not the order here. */
 export function Bone({ className = "" }: { className?: string }) {
-  return <div className={`rounded-md bg-line-200/70 ${className}`} />;
+  const corners = className.includes("rounded") ? "" : "rounded-md";
+  return <div className={`${corners} bg-line-200/70 ${className}`} />;
 }
 
 /** The page: same widths and padding as the real ones, with a title bar. */

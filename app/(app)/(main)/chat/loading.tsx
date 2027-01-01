@@ -29,18 +29,25 @@ export default function ChatLoading() {
           <Bone className="size-6" />
           <Bone className="h-5 w-20" />
         </div>
-        <div className="mx-auto flex w-full max-w-[768px] flex-1 flex-col items-center justify-center px-4 py-10 sm:px-6">
-          <Bone className="size-12 rounded-full" />
-          <Bone className="mt-4 h-8 w-56" />
-          <Bone className="mt-3 h-5 w-full max-w-sm" />
-          <div className="mt-8 flex w-full max-w-xl flex-col gap-2">
+        <div className="mx-auto flex w-full max-w-[768px] flex-1 flex-col items-center justify-center px-4 pt-6 pb-2 sm:px-6 sm:pt-16 sm:pb-10">
+          {/* As in chat-view.tsx: on a phone the icon is beside the greeting, and
+              the legal note is under the questions instead of under the box. */}
+          <div className="flex items-center gap-2.5 sm:flex-col sm:gap-4">
+            <Bone className="size-9 shrink-0 rounded-full sm:size-12" />
+            <Bone className="h-8 w-56 sm:h-9 sm:w-72" />
+          </div>
+          <Bone className="mt-3 h-4 w-full max-w-md sm:h-5" />
+          <Bone className="mt-2 h-4 w-3/4 max-w-xs sm:h-5" />
+          <div className="mt-7 flex w-full max-w-xl flex-col gap-2 sm:mt-9">
             {[0, 1, 2].map((i) => (
-              <Bone key={i} className="h-12 w-full rounded-xl" />
+              <Bone key={i} className="h-[50px] w-full rounded-xl" />
             ))}
           </div>
+          <Bone className="mt-5 h-4 w-64 sm:hidden" />
         </div>
-        <div className="mx-auto w-full max-w-[768px] px-4 pb-3 sm:px-6">
-          <Bone className="h-14 w-full rounded-2xl" />
+        <div className="mx-auto w-full max-w-[768px] px-4 pt-4 pb-3 sm:px-6">
+          <Bone className="h-[58px] w-full rounded-2xl sm:h-[106px]" />
+          <Bone className="mx-auto mt-2 hidden h-4 w-full max-w-xl sm:block" />
         </div>
       </div>
     </div>

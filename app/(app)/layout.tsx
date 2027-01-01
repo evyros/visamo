@@ -30,7 +30,10 @@ export default async function AppRootLayout({ children }: { children: ReactNode 
 
   return (
     <html lang={locale} dir={dir} data-script={script} data-scroll-behavior="smooth" className={fontVariables}>
-      <body className="flex min-h-screen flex-col bg-sand-50 text-[17px] leading-relaxed sm:text-lg">
+      {/* dvh, like the shell in (main)/layout.tsx: min-h-screen counts a phone
+          browser's bars as hidden, so the page would be taller than the shell
+          and scroll behind it, lifting the bottom tabs off the screen's edge. */}
+      <body className="flex min-h-dvh flex-col bg-sand-50 text-[17px] leading-relaxed sm:text-lg">
         <a
           href="#main"
           className="sr-only z-[60] rounded-md bg-navy-900 px-4 py-2 text-white focus:not-sr-only focus:fixed focus:start-4 focus:top-4"

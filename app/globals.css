@@ -445,6 +445,30 @@ body {
   }
 }
 
+/* The app's background: dots along the top of every page, wide and shallow,
+   from the end corner. They're part of the page and scroll away with it: fixed,
+   they'd stay behind whatever is being read. */
+.page-dots {
+  top: 0;
+  inset-inline-end: 0;
+  width: 75%;
+  height: 110px;
+  mask-image: radial-gradient(farthest-side at 100% 0, #000 10%, rgb(0 0 0 / 0.6) 50%, transparent);
+}
+@media (width >= 64rem) {
+  .page-dots {
+    height: 165px;
+  }
+}
+/* In diagonal rows, like .footer-dots, but further apart. */
+.page-dots::before {
+  --dot: radial-gradient(circle, rgb(47 127 118 / 0.4) 1px, transparent 1.5px);
+  rotate: none;
+  background:
+    var(--dot) 0 0 / 28px 28px,
+    var(--dot) 14px 14px / 28px 28px;
+}
+
 /* The overview's documents button (components/app/nudge-arrow.tsx): its
    arrow nudges forward seven times (15 seconds), then rests, so it reads as something to tap. It moves
    with `translate`, not `transform`, which .flip-rtl uses to mirror it. */

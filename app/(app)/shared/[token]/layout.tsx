@@ -8,6 +8,7 @@ import { Logo } from "@/components/logo";
 export default function SharedChatLayout({ children }: { children: ReactNode }) {
   return (
     <>
+      <div aria-hidden="true" className="tilted-dots page-dots -z-10" />
       <header className="mx-auto flex h-[72px] w-full max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href={site.url} aria-label="Visamo">
           <Logo />

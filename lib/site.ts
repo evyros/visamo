@@ -35,12 +35,11 @@ export const prices: Record<ProductId, number> = {
 };
 
 /**
- * Products whose price was just lowered: under the price, a "New price, until
- * EOY" badge. Lowered on 2026-11-21 (Full file check ₪349 → ₪249) until the
- * end of 2026: on Jan 1, remove the entry and set the price (here and in
- * Freemius), or the badge's "until EOY" is no longer true.
+ * Products whose price was just lowered: under the price, a badge with the
+ * text in messages `pricing.newPrice.badge`. None right now. That text still
+ * says "until EOY": update it before adding a product here.
  */
-export const newPrices: ReadonlySet<ProductId> = new Set(["fileCheck"]);
+export const newPrices: ReadonlySet<ProductId> = new Set<ProductId>();
 
 /** Signup, and with `product`, what the person chose to buy on the pricing page. */
 export function signupUrl(locale: Locale, product?: ProductId) {
